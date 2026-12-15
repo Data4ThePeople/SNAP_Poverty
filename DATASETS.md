@@ -282,7 +282,7 @@ republishing the full table. Credit "Ballotpedia."
 ## Population estimates (Census Bureau)
 
 **What it is.** July 1 resident population, states and counties. Used as the
-denominator for "per 100,000 residents."
+denominator for "percent of residents."
 
 **Where it comes from.** Census Population Estimates Program flat files:
 `co-est00int-tot.csv` (2000-2010 intercensal), `co-est2020-alldata.csv`
@@ -299,7 +299,7 @@ state and county codes; we pad them. The 2020-2025 file uses Connecticut's
 planning regions.
 
 **Known quirks.** The poverty counts come from a different universe (people
-whose poverty status is known), so "poverty per 100,000 residents" runs a
+whose poverty status is known), so "poverty, % of residents" runs a
 little below Census's published poverty rate. There is no 2026 population yet;
 the partial 2026 SNAP figure is divided by the 2025 population.
 

@@ -1,0 +1,11 @@
+{
+  "title": "SNAP coverage in 2025 by state eligibility rule",
+  "caption": "People on SNAP as a percent of people under 130% of poverty, 2025. Dots are states; bars are medians. Rules as of November 2026.",
+  "source": "Census SAIPE and ACS; USDA Food and Nutrition Service",
+  "source_ids": [],
+  "alt": "Dot chart of 2025 SNAP coverage for each state, grouped by broad eligibility rule. The 9 states without broad eligibility have a median of 51%; states with a 200% income limit have a median of 84%. Wyoming is lowest at 36%.",
+  "width": "column",
+  "data_through": "2025",
+  "cadence": "yearly",
+  "method_link": null
+}

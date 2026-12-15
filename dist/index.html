@@ -440,7 +440,7 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
 <div class="wrap d4-viz" id="wrap">
   <header class="page-only">
     <p class="d4-kicker">SNAP coverage of people in or near poverty</p>
-    <p class="caption">People on SNAP compared with people in or near poverty, and each per 100,000 residents. States 2003 to 2025 (SNAP into 2026), counties 2003 to 2024.</p>
+    <p class="caption">People on SNAP compared with people in or near poverty, and each as a percent of residents. States 2003 to 2025 (SNAP into 2026), counties 2003 to 2024.</p>
   </header>
 
   <div class="d4-controls" id="controls">
@@ -458,8 +458,8 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
       <span class="d4-seg" role="radiogroup" aria-label="Measure">
         <label><input type="radio" name="measure" value="130" checked>Coverage, 130% line</label>
         <label><input type="radio" name="measure" value="100">Coverage, poverty line</label>
-        <label><input type="radio" name="measure" value="snap">SNAP per 100,000</label>
-        <label><input type="radio" name="measure" value="pov">Poverty per 100,000</label>
+        <label><input type="radio" name="measure" value="snap">SNAP, % of residents</label>
+        <label><input type="radio" name="measure" value="pov">Poverty, % of residents</label>
       </span></label>
     <label class="lab"><span>State government</span><select class="d4-menu" id="party" aria-label="State government">
       <option value="">All states</option><option value="D">Democratic trifecta</option>
@@ -512,11 +512,11 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     both legislative chambers. Nebraska's legislature is nonpartisan;
     Ballotpedia counts it by the governor's party, and so do we. <strong>Broad
     eligibility</strong> in the hover card is USDA's chart of November 2026.</p>
-    <p><strong>Per 100,000 residents.</strong> SNAP recipients and Census's
+    <p><strong>Percent of residents.</strong> SNAP recipients and Census's
     poverty count, each divided by Census's July 1 population estimate for that
     year. Census rebased its estimates on the 2020 census, so 2019 to 2020 has a
     small step.</p>
-    <p><strong>2026</strong> appears only in "SNAP per 100,000," for states: the
+    <p><strong>2026</strong> appears only in "SNAP, % of residents," for states: the
     average of the months USDA has reported so far, which USDA calls
     preliminary, divided by the 2025 population. Poverty estimates for 2026 come
     out in December 2027.</p>
@@ -548,13 +548,13 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
   const SCALE = {
     ratio: { bins: [0.5, 0.75, 0.95, 1.05, 1.25], colors: ['#8f3d00', '#d4600f', '#f4b07a', '#bfc4c9', '#7eabdf', '#0b5cab'],
              labs: ['Under 50%', '50-75', '75-95', '95-105', '105-125', '125%+'], dark: [0, 1, 5] },
-    rate:  { bins: [6000, 9000, 12000, 15000, 18000], colors: ['#dce8f5', '#b3cde8', '#86b0e0', '#4f8ccc', '#0b5cab', '#073b70'],
-             labs: ['Under 6,000', '6,000-9,000', '9,000-12,000', '12,000-15,000', '15,000-18,000', '18,000+'], dark: [4, 5] } };
+    rate:  { bins: [0.06, 0.09, 0.12, 0.15, 0.18], colors: ['#dce8f5', '#b3cde8', '#86b0e0', '#4f8ccc', '#0b5cab', '#073b70'],
+             labs: ['Under 6%', '6-9', '9-12', '12-15', '15-18', '18%+'], dark: [4, 5] } };
   const MEAS = {
     '130': { kind: 'ratio', sub: 'on SNAP, as a percent of people under 130% of poverty', desc: 'people on SNAP as a percent of people under 130% of the poverty line' },
     '100': { kind: 'ratio', sub: 'on SNAP, as a percent of people in poverty', desc: 'people on SNAP as a percent of people under the poverty line' },
-    snap:  { kind: 'rate', sub: 'people on SNAP per 100,000 residents', desc: 'people on SNAP per 100,000 residents' },
-    pov:   { kind: 'rate', sub: 'people in poverty per 100,000 residents', desc: 'people in poverty per 100,000 residents' } };
+    snap:  { kind: 'rate', sub: 'of residents on SNAP', desc: 'people on SNAP as a percent of residents' },
+    pov:   { kind: 'rate', sub: 'of residents in poverty', desc: 'people in poverty as a percent of residents' } };
   const kind = () => MEAS[S.measure].kind;
   const NODATA = '#ffffff';
   const PARTY = { D: 'Democratic trifecta', R: 'Republican trifecta', V: 'Divided government', X: 'No state government (DC)' };
@@ -566,7 +566,7 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
   const css = getComputedStyle($('wrap')); const C = k => css.getPropertyValue(k).trim();
   const pct = v => v == null || !isFinite(v) ? 'no data' : Math.round(v * 100) + '%';
   const num = v => Math.round(v).toLocaleString('en-US');
-  const fmt = (v, m) => (MEAS[m || S.measure].kind === 'ratio' ? pct(v) : (v == null || !isFinite(v) ? 'no data' : (Math.round(v / 10) * 10).toLocaleString('en-US')));
+  const fmt = (v, m) => (MEAS[m || S.measure].kind === 'ratio' ? pct(v) : (v == null || !isFinite(v) ? 'no data' : (v * 100).toFixed(1) + '%'));
   const colorFor = v => { if (v == null || !isFinite(v)) return NODATA; const sc = SCALE[kind()]; let i = 0; while (i < sc.bins.length && v >= sc.bins[i]) i++; return sc.colors[i]; };
 
   // ---- state ----
@@ -587,12 +587,12 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
   function cov(o, y, meas) {
     if (y === PY) {                                  // partial year: states, SNAP per 100,000 only
       if (meas !== 'snap' || o.f.length !== 2) return null;
-      return DATA.part.s[o.f] / o.n0[o.n0.length - 1] * 1e5;
+      return DATA.part.s[o.f] / o.n0[o.n0.length - 1];
     }
     const yrs = o.f.length === 2 ? YRS : CYRS, i = yi(yrs, y); if (i < 0) return null;
     const s = o.s[i], p = o.p[i], r = o.r[i], n = o.n0[i];
-    if (meas === 'snap') return s != null && n ? s / n * 1e5 : null;
-    if (meas === 'pov') return p != null && n ? p / n * 1e5 : null;
+    if (meas === 'snap') return s != null && n ? s / n : null;
+    if (meas === 'pov') return p != null && n ? p / n : null;
     if (s == null || p == null || p <= 0) return null;
     if (meas === '100') return s / p;
     if (r == null) return null;
@@ -600,10 +600,10 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
   }
   function usCov(y, meas) {
     const u = DATA.us;
-    if (y === PY) { if (meas !== 'snap') return null; let t = 0; for (const f in DATA.part.s) t += DATA.part.s[f]; return t / u.n0[u.n0.length - 1] * 1e5; }
+    if (y === PY) { if (meas !== 'snap') return null; let t = 0; for (const f in DATA.part.s) t += DATA.part.s[f]; return t / u.n0[u.n0.length - 1]; }
     const i = yi(YRS, y); if (i < 0) return null;
-    if (meas === 'snap') return u.s[i] / u.n0[i] * 1e5;
-    if (meas === 'pov') return u.p[i] / u.n0[i] * 1e5;
+    if (meas === 'snap') return u.s[i] / u.n0[i];
+    if (meas === 'pov') return u.p[i] / u.n0[i];
     if (meas === '100') return u.s[i] / u.p[i];
     return u.p130[i] ? u.s[i] / u.p130[i] : null;
   }
@@ -700,8 +700,8 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
     svg.style.height = H + 'px';               // drawn at true size: never scaled down to fit a short frame
     const m = { l: narrow ? 34 : 118, r: 14, t: 30, b: 8 };
     const allv = rows.flatMap(r => r.cs.map(d => d.v)), isR = kind() === 'ratio';
-    const step = isR ? 0.25 : 5000;
-    const xmax = isR ? Math.min(2.5, Math.max(1.5, Math.ceil(Math.max(...allv) * 4) / 4)) : Math.min(50000, Math.max(25000, Math.ceil(Math.max(...allv) / 5000) * 5000));
+    const step = isR ? 0.25 : 0.05;
+    const xmax = isR ? Math.min(2.5, Math.max(1.5, Math.ceil(Math.max(...allv) * 4) / 4)) : Math.min(0.5, Math.max(0.25, Math.ceil(Math.max(...allv) / 0.05) * 0.05));
     const x = v => m.l + Math.min(v, xmax) / xmax * (W - m.l - m.r);
     const g = el('g', { 'font-size': narrow ? 13 : 14, fill: C('--d4-text-muted') }, svg);
     for (let k = 0; k * step <= xmax + 1e-9; k++) {
@@ -709,7 +709,7 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
       if (narrow && k % 2) continue;
       const xx = x(v);
       el('line', { x1: xx, x2: xx, y1: m.t - 6, y2: H - m.b, stroke: isR && v === 1 ? C('--d4-text-muted') : C('--d4-grid'), 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, g);
-      const t = el('text', { x: xx, y: m.t - 12, 'text-anchor': 'middle' }, g); t.textContent = isR ? Math.round(v * 100) + '%' : (v === 0 ? '0' : (v / 1000) + 'k');
+      const t = el('text', { x: xx, y: m.t - 12, 'text-anchor': 'middle' }, g); t.textContent = Math.round(v * 100) + '%';
     }
     hit = [];
     rows.forEach((r, i) => {
@@ -889,7 +889,7 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
     const t = $('table'); t.innerHTML = '';
     const y = Math.min(effYear(), YRS[YRS.length - 1]), useCo = S.geo === 'county' && S.view === 'map' && S.focus;
     const list = useCo ? CO.filter(c => c.f.slice(0, 2) === S.focus.slice(0, 2)) : ST;
-    const head = ['Place', `Coverage ${y}, 130% line`, `Coverage ${y}, poverty line`, 'SNAP per 100,000', 'Poverty per 100,000', 'On SNAP', 'In poverty', 'State government'];
+    const head = ['Place', `Coverage ${y}, 130% line`, `Coverage ${y}, poverty line`, 'SNAP, % of residents', 'Poverty, % of residents', 'On SNAP', 'In poverty', 'State government'];
     const thead = document.createElement('thead'), hr = document.createElement('tr');
     for (const h of head) { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); }
     thead.appendChild(hr); t.appendChild(thead);
