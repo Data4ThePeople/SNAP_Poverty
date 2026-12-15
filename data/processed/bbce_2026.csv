@@ -1,0 +1,52 @@
+fips,state,bbce,bbce_limit
+01,Alabama,True,130
+02,Alaska,True,200
+04,Arizona,True,200
+05,Arkansas,True,165
+06,California,True,200
+08,Colorado,True,200
+09,Connecticut,True,200
+10,Delaware,True,200
+11,District of Columbia,True,200
+12,Florida,True,200
+13,Georgia,True,130
+15,Hawaii,True,200
+16,Idaho,False,130
+17,Illinois,True,165
+18,Indiana,False,130
+19,Iowa,True,160
+20,Kansas,False,130
+21,Kentucky,True,200
+22,Louisiana,True,200
+23,Maine,True,200
+24,Maryland,True,200
+25,Massachusetts,True,200
+26,Michigan,True,200
+27,Minnesota,True,200
+28,Mississippi,False,130
+29,Missouri,False,130
+30,Montana,True,200
+31,Nebraska,True,165
+32,Nevada,True,200
+33,New Hampshire,True,200
+34,New Jersey,True,185
+35,New Mexico,True,200
+36,New York,True,200
+37,North Carolina,True,200
+38,North Dakota,True,200
+39,Ohio,True,130
+40,Oklahoma,True,130
+41,Oregon,True,200
+42,Pennsylvania,True,200
+44,Rhode Island,True,185
+45,South Carolina,True,130
+46,South Dakota,False,130
+47,Tennessee,False,130
+48,Texas,True,165
+49,Utah,False,130
+50,Vermont,True,185
+51,Virginia,True,200
+53,Washington,True,200
+54,West Virginia,True,200
+55,Wisconsin,True,200
+56,Wyoming,False,130

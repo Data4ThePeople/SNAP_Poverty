@@ -59,8 +59,10 @@ fail_if(r_county.duplicated(["fips", "year"]).any(), "duplicate county ratio")
 tri = pd.read_csv(PROC / "trifecta.csv", dtype={"fips": str})[["fips", "year", "trifecta"]]
 pol = pd.read_excel(RAW / "ers_snap_policy_database.xlsx", sheet_name="SNAP Policy Database")
 pol["fips"] = pol.state_fips.map("{:02d}".format); pol["year"] = pol.yearmonth // 100
-pol = pol[pol.yearmonth % 100 == 12]   # December setting stands for the year
-pol = pol[["fips", "year", "bbce", "bbce_inclmt", "certearnavg", "faceini", "facerec", "oapp", "outreach", "reportsimple"]]
+# One value per state and year: the last month in that year with a reported value (fields end at
+# different months; see DATASETS.md).
+PCOLS = ["bbce", "bbce_inclmt", "certearnavg", "faceini", "facerec", "oapp", "outreach", "reportsimple"]
+pol = pol.sort_values("yearmonth").groupby(["fips", "year"])[PCOLS].last().reset_index()
 pol.loc[pol.bbce_inclmt < 0, "bbce_inclmt"] = np.nan
 
 # ---------- state table

@@ -39,3 +39,4 @@ None.
 ## Log
 
 - 2026-12-15 Step 1 opened. Plan approved. Data pulled: SAIPE 2003-2025, FNS state monthly to Aug 2026, Census county SNAP to July 2024, ACS ratio tables, ERS policy database, FNS BBCE chart, Ballotpedia trifectas.
+- 2026-12-15 Explorer built (dist/index.html): map embed 780px, spread embed 1220px, checker ok. Waiting on Eric's review before static charts and the two independent checks.

@@ -241,13 +241,19 @@ coverage.
 and its variable definitions PDF; FNS "BBCE States Chart," November 2026.
 `scripts/fetch_policy.py`.
 
-**Coverage.** ERS: January 1996 to December 2020, 50 states and DC. Nothing
-after 2020. The FNS BBCE chart is a snapshot of November 2026 only.
+**Coverage.** ERS rows run January 1996 to December 2020, 50 states and DC,
+but fields stop earlier: BBCE, its income limit and outreach spending end
+September 2020; online applications and simplified reporting February 2020;
+certification periods September 2019; interview rules (`faceini`, `facerec`)
+December 2016. For each year we take the last month with a value. The FNS BBCE
+chart is a snapshot of November 2026 only: 42 states and DC use BBCE (the
+chart's 44 include Guam and the Virgin Islands); Idaho, Indiana, Kansas,
+Mississippi, Missouri, South Dakota, Tennessee, Utah and Wyoming do not.
+Parsed by `scripts/parse_bbce.py`, keeping each state's highest income limit.
 
-**Known quirks.** For 2021 to 2025, only BBCE status is known (from the
-current chart), and only as of November 2026. Comparisons of policy and
-coverage use 2020 policy settings with 2020 coverage, or current BBCE with 2025
-coverage, and say so.
+**Known quirks.** For 2021 to 2025, only BBCE status is known, and only as of
+November 2026. Comparisons of policy and coverage use 2019 settings with 2019
+coverage, or the November 2026 BBCE chart with 2025 coverage, and say so.
 
 **License and attribution.** Public domain. Credit "USDA ERS" and "USDA FNS."
 
@@ -275,5 +281,14 @@ republishing the full table. Credit "Ballotpedia."
 
 ## Boundaries (Census Bureau)
 
-To be added with the viz: cartographic boundary files for states and counties,
-2024 vintage, simplified for the browser.
+**What it is.** Cartographic boundary files, 2024, 1:20,000,000 scale
+(`cb_2024_us_state_20m`, `cb_2024_us_county_20m`). `scripts/build_geo.py`.
+
+**How we use them.** Projected in Python to the Albers USA layout (Alaska at
+0.35 scale and Hawaii as insets, the same parameters as d3's geoAlbersUsa),
+simplified to half a pixel, and written into the page as SVG paths. Current
+geography only: places whose codes changed (Connecticut before 2022, the
+retired Alaska, Virginia and South Dakota codes) have values but no shape in
+the years before the change, and show as no data on the map.
+
+**License and attribution.** Public domain.
