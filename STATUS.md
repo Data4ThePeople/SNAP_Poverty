@@ -42,3 +42,4 @@ None.
 - 2026-12-15 Explorer built (dist/index.html): map embed 780px, spread embed 1220px, checker ok. Waiting on Eric's review before static charts and the two independent checks.
 - 2026-12-15 Eric: keep the map colors; include the SNAP drop; add a play button and per-100,000 measures; hover card modeled on the 2025 Tableau card. Done. Spread embed is now 1280px.
 - 2026-12-15 Eric: per-100,000 measures switched to percent of residents. Static charts for the post built in charts/ (01 monthly SNAP, 02 state change Aug 2025 to Aug 2026, 03 national coverage, 04 coverage by BBCE rule, 05 state map), all pass the overlap check.
+- 2026-12-15 Independent tie-out done: states, US, 2026, trifectas, BBCE, chart CSVs all matched. Fixed: county code changes in AK (2007, 2008, 2014, 2019) and SD 2014; January 2019 dropped with February; wording (sources, CT note, hover coverage sentence, AR/NY BBCE, DC in chart text, chart 01 alt). Why check next.

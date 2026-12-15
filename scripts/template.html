@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNAP coverage of people in or near poverty, by state and county</title>
-<meta name="description" content="People on SNAP compared with people under 130% of the poverty line, for every state (2003 to 2025) and county (2003 to 2024). From Census and USDA data.">
+<meta name="description" content="People on SNAP compared with people under the poverty line and under 130% of it, for every state and county, 2003 to 2025. From Census and USDA data.">
 <style>
 /* ==== d4tp_chart.css (pasted from ~/.claude/d4tp-process; do not edit here) ==== */
 /*__D4CSS__*/
@@ -101,7 +101,7 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
   </div>
 
   <p class="d4-footer" id="footer">
-    <span>Built by <b>Data 4 The People</b>. Sources: Census SAIPE and ACS, USDA FNS, Ballotpedia. <span id="through"></span></span>
+    <span>Built by <b>Data 4 The People</b>. Sources: Census SAIPE, ACS and population estimates, USDA FNS, Ballotpedia. <span id="through"></span></span>
     <span class="links">
       <button class="d4-disclose" id="notes-btn" aria-expanded="false" aria-controls="notes">Notes and disclaimers</button>
       <a href="https://github.com/Data4ThePeople/SNAP_Poverty#readme" target="_blank" rel="noopener">How we built this</a>
@@ -128,8 +128,15 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     state's counties so they add up to the state's yearly average. County
     poverty figures are model estimates with wide margins in small counties;
     the hover card shows Census's 90% range. Connecticut counties are blank in
-    2021 because the state switched to planning regions. County data end in
-    2024; states run through 2025.</p>
+    2021: the SNAP counts that year use the state's new planning regions, while
+    Census's poverty estimates still use the old counties. In years when a
+    county in Alaska or South Dakota had been renamed or split in the SNAP file
+    but not yet in the poverty estimates, we add the new county's SNAP count to
+    the county the poverty estimate uses. County data end in 2024; states run
+    through 2025.</p>
+    <p><strong>2019</strong> SNAP is the average of 10 months. During the
+    partial federal government shutdown, most February 2019 benefits were issued early, in January, and
+    USDA's person counts for both months are distorted, so we leave them out.</p>
     <p><strong>State government</strong> is Ballotpedia's record of party
     control for each year: a trifecta when one party holds the governorship and
     both legislative chambers. Nebraska's legislature is nonpartisan;
@@ -138,13 +145,16 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     <p><strong>Percent of residents.</strong> SNAP recipients and Census's
     poverty count, each divided by Census's July 1 population estimate for that
     year. Census rebased its estimates on the 2020 census, so 2019 to 2020 has a
-    small step.</p>
+    small step. Census's poverty count leaves out people in institutions such as
+    prisons and nursing homes, so the poverty share here runs a little below
+    Census's published poverty rate.</p>
     <p><strong>2026</strong> appears only in "SNAP, % of residents," for states: the
     average of the months USDA has reported so far, which USDA calls
     preliminary, divided by the 2025 population. Poverty estimates for 2026 come
     out in December 2027.</p>
-    <p>Sources: U.S. Census Bureau, Small Area Income and Poverty Estimates and
-    American Community Survey; USDA Food and Nutrition Service, SNAP data
+    <p>Sources: U.S. Census Bureau, Small Area Income and Poverty Estimates,
+    American Community Survey, Population Estimates and cartographic boundary
+    files; USDA Food and Nutrition Service, SNAP data
     tables and BBCE chart; Census SAIPE county SNAP input files; Ballotpedia.
     Arrow keys move through the places when the chart has focus.</p>
   </div>
@@ -424,13 +434,16 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
       const pv = share(o.p[i], o.n0[i]), sn = share(o.s[i], o.n0[i]);
       add('div', '', `In ${y}, ${B(p1(pv))} of residents lived in poverty, and ${B(p1(sn))} received SNAP.`);
       const c130 = cov(o, y, '130'), c100 = cov(o, y, '100');
-      if (c130 != null) add('div', '', `SNAP reached ${B(pct(c130))} of people under 130% of the poverty line (${pct(c100)} of people in poverty).`);
-      else if (c100 != null) add('div', '', `SNAP reached ${B(pct(c100))} of people in poverty.`);
+      if (c130 != null) add('div', '', `The number on SNAP equaled ${B(pct(c130))} of the number of people under 130% of the poverty line (${pct(c100)} of the number in poverty).`);
+      else if (c100 != null) add('div', '', `The number on SNAP equaled ${B(pct(c100))} of the number of people in poverty.`);
       if (o.lb && o.lb[i] != null) add('div', 'sub', `Census poverty count ${num(o.p[i])}, 90% range ${num(o.lb[i])} to ${num(o.ub[i])}.`);
     }
     const stf = f.slice(0, 2), pt = partyOf(stf, y);
     if (pt) add('div', 'sub', (isState ? '' : stBy.get(stf).n + ': ') + PARTY[pt] + ` in ${Math.min(y, YRS[YRS.length - 1])}.`);
-    if (isState) add('div', 'sub', stBy.get(stf).b ? `Broad eligibility, income limit ${stBy.get(stf).b}% of poverty (Nov 2026).` : 'No broad eligibility: federal 130% limit (Nov 2026).');
+    const BBNOTE = { '05': 'Broad eligibility: income limit 165% of poverty for elderly or disabled households, 130% for others (Nov 2026).',
+                     '36': 'Broad eligibility: income limit 200% of poverty for households with dependent-care costs, 150% for households with earnings (Nov 2026).' };
+    if (isState) add('div', 'sub', BBNOTE[stf] || (stBy.get(stf).b ? `Broad eligibility, income limit ${stBy.get(stf).b}% of poverty (Nov 2026).`
+      : 'No broad eligibility: 130% gross income limit; households with an elderly or disabled member have none (Nov 2026).'));
     const sp = spark(o, isState);
     if (sp) { add('div', 'sub', '<span class="pv">In poverty</span> and <span class="pl">on SNAP</span>, percent of residents'); tip.appendChild(sp); }
     tip.classList.add('on');

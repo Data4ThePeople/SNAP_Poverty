@@ -34,12 +34,15 @@ county counts unless noted). Status: match, differs, or open.
 | B2 | 130% straight-line estimate vs exact microdata (ratio of under-130% to under-100%), 51 states x 6 years | interpolation error alone: median 0.6%, largest 3.2%, no lean (mean -0.07%) |
 | B3 | Published table vs microdata, same bins | median 0.6% to 1.0% (microdata is a subsample) |
 | B4 | County July totals vs state calendar-year average | median gap 2.6%, 90th percentile 8.1% |
-| B5 | February 2019 national SNAP persons | 7.42M vs about 38M around it: dropped as an artifact |
+| B5 | January and February 2019 national SNAP persons | February 7.42M (artifact); January 40.56M vs 38.59M in December and 37.60M in March (inflated); both footnoted by FNS for the shutdown early issuance, both dropped; 2019 averages 10 months. US 2019 coverage 94.9% (100%), 68.4% (130%) |
 | B6 | Ballotpedia footnoted years (MS 2007, WA 2017, WV 2017) | Divided with or without the footnote |
 | B7 | Build guards | 51 states every year; no duplicate keys; 130% ratio present 2005-2025 |
 | B8 | Our 2022 coverage (130%) vs USDA participation rate among eligible people, FY2022 | rank correlation 0.70 (0.55 leaving out the 10 states USDA caps at 100%); both put Arkansas, Wyoming, Idaho, Montana, Utah near the bottom; biggest gaps Iowa and Nebraska (low on ours, 93-98% on USDA's) |
 | B9 | 130% vs 100% measure, 2025 state ranks | rank correlation 0.994 |
-| B10 | BBCE chart parse | 42 states + DC (chart's 44 include Guam, Virgin Islands); 9 without |
+| B10 | BBCE chart parse | 41 states + DC (chart's 44 include Guam, Virgin Islands); 9 without. Arkansas and New York have two limits; hover card states both |
+| B12 | County codes that change before SAIPE's (AK 2007, 2008, 2014, 2019; SD 2014) | new code's July count folded into SAIPE's older county; after the fix Dewey SD 2014 150.6% (was 164.6%), Bethel AK 2014 183.6% (was 194.0%), Anchorage 2014 103.5% (was 109.4%) on the 100% measure, matching the independent tie-out |
+| B13 | Independent tie-out (fresh agent, December 15, 2026) | states, US, 2026 partial year, trifectas 2003-2025, BBCE, all chart CSVs matched; county error in B12 found and fixed; Jan 2019 (B5) and wording fixes applied |
+| B14 | 2019 policy comparison (ERS policy data) | median 130% coverage 70.8% with BBCE vs 58.3% without; certification length rank correlation 0.32 |
 | B11 | Viz checker (`d4tp_viz_check.py`) | map embed at 780px and spread embed at 1280px: ok at 360, 600, 780, 1100 for every state tested |
 
 ## C. Numbers planned for the post (2025 unless noted)

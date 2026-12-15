@@ -10,11 +10,13 @@ def fail_if(cond, msg):
 # ---------- SNAP, state calendar-year averages
 m = pd.read_csv(PROC / "snap_state_monthly.csv", parse_dates=["month"], dtype={"fips": str})
 m["year"] = m.month.dt.year
-# February 2019: benefits were issued early in January during the shutdown, and FNS's February
-# person count (7.4 million nationally) is an artifact. 2019 is averaged over the other 11 months.
-m = m[m.month != "2019-02-01"]
+# January and February 2019: benefits for February were issued early, in January, during the
+# shutdown, and FNS footnotes both months. The February person count (7.4 million nationally) is an
+# artifact and January's (40.6 million, against 38.6 million in December) is inflated.
+# 2019 is averaged over the other 10 months.
+m = m[~m.month.isin(pd.to_datetime(["2019-01-01", "2019-02-01"]))]
 g = m.dropna(subset=["persons"]).groupby(["fips", "year"]).persons.agg(["mean", "count"])
-need = np.where(g.index.get_level_values("year") == 2019, 11, 12)
+need = np.where(g.index.get_level_values("year") == 2019, 10, 12)
 snap = g[g["count"] == need]["mean"].rename("snap").reset_index()
 
 # ---------- SAIPE
@@ -86,6 +88,21 @@ st.to_csv(PROC / "coverage_state.csv", index=False)
 
 # ---------- county table (SNAP July, raked to state yearly averages by Census)
 cs = pd.read_csv(PROC / "snap_county_july.csv", dtype={"fips": str})[["fips", "year", "snap_july"]]
+# In a few years the county SNAP file already uses a new county code while SAIPE still uses the
+# old one. Fold the new code's count into the old county so it is not dropped and then spread
+# over the state's other counties by the scaling step below. Applied only when SAIPE lacks the
+# new code that year.
+XWALK = {"46102": "46113",                       # Oglala Lakota <- Shannon, SD
+         "02158": "02270",                       # Kusilvak <- Wade Hampton, AK
+         "02105": "02232", "02230": "02232",     # Hoonah-Angoon, Skagway <- Skagway-Hoonah-Angoon
+         "02195": "02280", "02275": "02280",     # Petersburg, Wrangell <- Wrangell-Petersburg
+         "02198": "02201",                       # Prince of Wales-Hyder <- Prince of Wales-Outer Ketchikan
+         "02063": "02261", "02066": "02261"}     # Chugach, Copper River <- Valdez-Cordova
+have = set(zip(sp_county.fips, sp_county.year))
+mv = cs.fips.isin(XWALK.keys()) & ~pd.Series([k in have for k in zip(cs.fips, cs.year)], index=cs.index)
+print("county codes folded to SAIPE's older code:", cs[mv].groupby("year").fips.apply(list).to_dict())
+cs.loc[mv, "fips"] = cs.loc[mv, "fips"].map(XWALK)
+cs = cs.groupby(["fips", "year"], as_index=False).snap_july.sum(min_count=1)
 co = sp_county[sp_county.fips.str[:2].isin(STATES)].merge(cs, on=["fips", "year"], how="left") \
     .merge(r_county[["fips", "year", "r130", "r200"]], on=["fips", "year"], how="left")
 co = co.merge(pop, on=["fips", "year"], how="left")

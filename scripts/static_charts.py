@@ -47,9 +47,10 @@ chg = (nat[last_m] / nat[jul25] - 1) * 100
 d4.write_meta(OUT / "01-snap-monthly", title="People on SNAP each month, 2020 to 2026",
               caption="Millions of people, monthly. Recent months are preliminary.",
               source="USDA Food and Nutrition Service",
-              alt=(f"Line chart of people on SNAP each month from January 2020 to {mdate(last_m)}. It rose in 2020, "
-                   f"peaked near {nat.max():.0f} million, and was about {nat[jul25]:.1f} million in July 2025 before falling "
-                   f"to {nat[last_m]:.1f} million in {mdate(last_m)}, a drop of {abs(chg):.0f}%."),
+              alt=(f"Line chart of people on SNAP each month from January 2020 to {mdate(last_m)}. It rose from "
+                   f"{nat.iloc[0]:.1f} million to about 43 million in 2020, held between about 41 and 43 million through "
+                   f"{peak_m.year} (high of {nat.max():.1f} million in {mdate(peak_m)}), and was {nat[jul25]:.1f} million in "
+                   f"July 2025 before falling to {nat[last_m]:.1f} million in {mdate(last_m)}, a drop of {abs(chg):.0f}%."),
               width="column", data_through=last_m.strftime("%Y-%m"), cadence="monthly")
 
 # ---------- 02: change by state, August 2025 to August 2026
@@ -73,17 +74,17 @@ ax.axvline(0, color=d4.TEXT_MUTED, linewidth=1)
 ax.set_yticks([]); ax.set_xlim(min(-55, sel.chg.min() - 8), 14)
 ax.set_xticks(range(-50, 1, 10)); ax.set_xticklabels([f"{v}%" for v in range(-50, 1, 10)])
 gap_y = (ypos[9] + ypos[10]) / 2
-ax.text(0.6, gap_y, f"... {len(ch) - 20} states in between; median {ch.chg.median():.0f}%", ha="left", va="center",
+ax.text(0.6, gap_y, f"... {len(ch) - 21} states and DC in between; median {ch.chg.median():.0f}%", ha="left", va="center",
         fontsize=d4.NOTE_PT, color=d4.TEXT_MUTED, style="italic")
 d4.save(fig, OUT / "02-state-change.png"); plt.close(fig)
 write_csv("02-state-change", [(f"{mdate(a)} to {mdate(b)}", round(r.chg, 2), r.state) for _, r in ch.iterrows()])
 d4.write_meta(OUT / "02-state-change", title=f"Change in people on SNAP, {MON[b.month-1][:3]} 2025 to {MON[b.month-1][:3]} 2026",
-              caption=f"Percent change, {mdate(a)} to {mdate(b)}. The 10 largest and 10 smallest declines. Preliminary.",
+              caption=f"Percent change, {mdate(a)} to {mdate(b)}. The 10 largest and 10 smallest declines among the 50 states and DC. Preliminary.",
               source="USDA Food and Nutrition Service",
               alt=(f"Bar chart of the change in people on SNAP by state from {mdate(a)} to {mdate(b)}. Every state fell. "
                    f"The largest declines were {ch.state.iloc[0]} ({ch.chg.iloc[0]:.0f}%), {ch.state.iloc[1]} ({ch.chg.iloc[1]:.0f}%) "
                    f"and {ch.state.iloc[2]} ({ch.chg.iloc[2]:.0f}%); the smallest was {ch.state.iloc[-1]} ({ch.chg.iloc[-1]:.0f}%). "
-                   f"The median state fell {abs(ch.chg.median()):.0f}%."),
+                   f"The median of the 50 states and DC is a {abs(ch.chg.median()):.0f}% drop."),
               width="column", data_through=b.strftime("%Y-%m"), cadence="monthly")
 
 # ---------- 03: national coverage over time, both measures
@@ -140,7 +141,9 @@ d4.save(fig, OUT / "04-coverage-by-bbce.png"); plt.close(fig)
 write_csv("04-coverage-by-bbce", rows)
 meds = x.groupby("g").c.median()
 d4.write_meta(OUT / "04-coverage-by-bbce", title=f"SNAP coverage in {LAST} by state eligibility rule",
-              caption=f"People on SNAP as a percent of people under 130% of poverty, {LAST}. Dots are states; bars are medians. Rules as of November 2026.",
+              caption=(f"People on SNAP as a percent of people under 130% of poverty, {LAST}. Dots are the 50 states (DC is left out); bars are medians. "
+                       "Rules as of November 2026, grouped by each state's highest limit: Arkansas's 165% is for elderly or disabled "
+                       "households only, and New York's 200% is for households with dependent-care costs."),
               source="Census SAIPE and ACS; USDA Food and Nutrition Service",
               alt=(f"Dot chart of {LAST} SNAP coverage for each state, grouped by broad eligibility rule. The {int((x.g==0).sum())} states "
                    f"without broad eligibility have a median of {meds[0]:.0f}%; states with a 200% income limit have a median of "
@@ -178,6 +181,7 @@ d4.write_meta(OUT / "05-map-states", title=f"SNAP coverage by state, {LAST}",
               source="Census SAIPE and ACS; USDA Food and Nutrition Service",
               alt=(f"Map of SNAP coverage by state in {LAST}. {(y < 0.5).sum()} states are under 50%: "
                    + ", ".join(STATES[f] for f in y[y < 0.5].index) + f". Wyoming is lowest at {y['56']*100:.0f}%. "
-                   f"The highest are Oregon ({y['41']*100:.0f}%), Massachusetts ({y['25']*100:.0f}%) and New Mexico ({y['35']*100:.0f}%)."),
+                   f"The highest are Oregon ({y['41']*100:.0f}%), Massachusetts ({y['25']*100:.0f}%), the District of Columbia "
+                   f"({y['11']*100:.0f}%) and New Mexico ({y['35']*100:.0f}%)."),
               width="wide", data_through=str(LAST), cadence="yearly")
 print("charts written to", OUT)

@@ -1,9 +1,9 @@
 {
   "title": "Change in people on SNAP, Aug 2025 to Aug 2026",
-  "caption": "Percent change, August 2025 to August 2026. The 10 largest and 10 smallest declines. Preliminary.",
+  "caption": "Percent change, August 2025 to August 2026. The 10 largest and 10 smallest declines among the 50 states and DC. Preliminary.",
   "source": "USDA Food and Nutrition Service",
   "source_ids": [],
-  "alt": "Bar chart of the change in people on SNAP by state from August 2025 to August 2026. Every state fell. The largest declines were Arizona (-49%), Nebraska (-27%) and Oklahoma (-26%); the smallest was Alaska (-1%). The median state fell 10%.",
+  "alt": "Bar chart of the change in people on SNAP by state from August 2025 to August 2026. Every state fell. The largest declines were Arizona (-49%), Nebraska (-27%) and Oklahoma (-26%); the smallest was Alaska (-1%). The median of the 50 states and DC is a 10% drop.",
   "width": "column",
   "data_through": "2026-08",
   "cadence": "monthly",

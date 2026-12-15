@@ -27,6 +27,10 @@ the 5-year survey ending that year. This keeps SAIPE, the count the 2025 post
 used, as the base, and borrows from the survey only the shape of incomes just
 above the line.
 
+United States totals are sums of the 50 states and DC (SNAP, the poverty count
+and the 130% count), not Census's own US rows. The poverty sum is within 5
+people of SAIPE's US row; coverage differs by 0.01 points or less.
+
 ## SAIPE poverty estimates (Census Bureau)
 
 **What it is.** Model-based estimates of people in poverty (all ages) and the
@@ -55,7 +59,8 @@ county-equivalents over the period.
 
 **Suppressed, censored or masked values.** None.
 
-**Missing data.** None in the pulled years for current geography.
+**Missing data.** None for states. Kalawao County, Hawaii (15005) has no
+estimates in any year and is left out of the county views.
 
 **Revisions.** None. Pinned to what the API returned on December 15, 2026.
 
@@ -146,12 +151,15 @@ disaster SNAP months in a state's total; a hurricane year can show a spike.
 November 13, 2026 file.
 
 **Units and rounding.** People, monthly. We average January to December for a
-calendar-year value. February 2019 is dropped and 2019 uses the other 11
-months: during the January 2019 shutdown, February benefits were issued early,
-and FNS's February person count (7.4 million nationally, against about 38
-million in the months around it) is an artifact; FNS footnotes both months. Calendar-year averages match how the 2025 post was
-built (checked: they reproduce the post's figures exactly; fiscal-year averages
-do not). The 2025 post very likely kept February 2019 in its average.
+calendar-year value. January and February 2019 are dropped and 2019 uses the
+other 10 months. FNS's footnote on both months: "Due to the partial Federal
+government shutdown, most of the February 2019 SNAP benefits were issued early
+in the month of January 2019." February's person count (7.4 million
+nationally) is an artifact, and January's (40.6 million, against 38.6 million
+in December 2018 and 37.6 million in March 2019) is inflated. Calendar-year
+averages match how the 2025 post was built (checked: they reproduce the post's
+figures exactly; fiscal-year averages do not). The 2025 post very likely kept
+both months in its average.
 
 **Known quirks.** SNAP fell from 41.5 million in July 2025 to 35.8 million in
 August 2026. The months from November 2025 cover the federal shutdown and the
@@ -188,10 +196,19 @@ state's calendar-year average from FNS (`snap` in `coverage_county.csv`; the
 unscaled value stays as `snap_july`). County and state views then agree. This
 changes some 2025-post figures slightly (see `TIEOUT.md`).
 
+When the file already uses a new county code that SAIPE does not yet have for
+that year, we add the new code's July count to the older county SAIPE uses, so
+the count is not dropped and then spread over the state's other counties by
+the scaling. This affects Alaska in 2007, 2008, 2014 and 2019 (Hoonah-Angoon and
+Skagway to Skagway-Hoonah-Angoon; Petersburg and Wrangell to
+Wrangell-Petersburg; Prince of Wales-Hyder to Prince of Wales-Outer Ketchikan;
+Kusilvak to Wade Hampton; Chugach and Copper River to Valdez-Cordova) and South
+Dakota in 2014 (Oglala Lakota to Shannon). Found by the independent tie-out;
+before the fix, South Dakota's other counties ran about 9% high in 2014.
+
 **Changes over time.** Connecticut: the file has the 8 old counties through
-2020 and the 9 planning regions from 2022; SAIPE poverty switches in 2022 too,
-but the file has no old-county values for 2021, so Connecticut counties are
-blank in 2021. Old codes for redrawn areas (Valdez-Cordova, Skagway, Prince of
+2020 and the 9 planning regions from 2021; SAIPE poverty switches in 2022, so
+in 2021 the two do not match and Connecticut counties are blank. Old codes for redrawn areas (Valdez-Cordova, Skagway, Prince of
 Wales, Wade Hampton and Wrangell-Petersburg in Alaska; Bedford city, Clifton
 Forge and South Boston in Virginia; Shannon County SD, now Oglala Lakota 46102;
 Dade County FL 12025, now Miami-Dade 12086) are blank in the years they no
@@ -246,10 +263,14 @@ but fields stop earlier: BBCE, its income limit and outreach spending end
 September 2020; online applications and simplified reporting February 2020;
 certification periods September 2019; interview rules (`faceini`, `facerec`)
 December 2016. For each year we take the last month with a value. The FNS BBCE
-chart is a snapshot of November 2026 only: 42 states and DC use BBCE (the
+chart is a snapshot of November 2026 only: 41 states and DC use BBCE (the
 chart's 44 include Guam and the Virgin Islands); Idaho, Indiana, Kansas,
 Mississippi, Missouri, South Dakota, Tennessee, Utah and Wyoming do not.
 Parsed by `scripts/parse_bbce.py`, keeping each state's highest income limit.
+Two states have more than one limit: Arkansas, 165% for elderly or disabled
+households and 130% for others; New York, 200% for households with
+dependent-care costs and 150% for households with earnings. The explorer's
+hover card states both; chart 04 groups them by the higher limit.
 
 **Known quirks.** For 2021 to 2025, only BBCE status is known, and only as of
 November 2026. Comparisons of policy and coverage use 2019 settings with 2019
