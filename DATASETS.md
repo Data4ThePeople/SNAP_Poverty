@@ -279,6 +279,33 @@ where the two differ is listed in `TIEOUT.md`.
 **License and attribution.** Check Ballotpedia's terms of use before
 republishing the full table. Credit "Ballotpedia."
 
+## Population estimates (Census Bureau)
+
+**What it is.** July 1 resident population, states and counties. Used as the
+denominator for "per 100,000 residents."
+
+**Where it comes from.** Census Population Estimates Program flat files:
+`co-est00int-tot.csv` (2000-2010 intercensal), `co-est2020-alldata.csv`
+(vintage 2020, for 2010-2019) and `co-est2025-alldata.csv` (vintage 2025, for
+2020-2025). `scripts/fetch_pop.py`.
+
+**Version and vintage.** Each later vintage revises earlier years; we take each
+year from the vintage listed above and do not mix vintages within a year.
+
+**Changes over time.** The 2020-2025 vintage starts from the 2020 census, the
+earlier ones from the 2010 census, so 2019 to 2020 has a small step (national
+total 328.3 million to 331.6 million). The 2000s file drops leading zeros on
+state and county codes; we pad them. The 2020-2025 file uses Connecticut's
+planning regions.
+
+**Known quirks.** The poverty counts come from a different universe (people
+whose poverty status is known), so "poverty per 100,000 residents" runs a
+little below Census's published poverty rate. There is no 2026 population yet;
+the partial 2026 SNAP figure is divided by the 2025 population.
+
+**License and attribution.** Public domain. Credit "U.S. Census Bureau,
+Population Estimates."
+
 ## Boundaries (Census Bureau)
 
 **What it is.** Cartographic boundary files, 2024, 1:20,000,000 scale

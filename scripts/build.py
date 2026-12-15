@@ -69,6 +69,8 @@ pol.loc[pol.bbce_inclmt < 0, "bbce_inclmt"] = np.nan
 st = sp_state[sp_state.fips.isin(STATES)].merge(snap, on=["fips", "year"], how="left") \
     .merge(r_state, on=["fips", "year"], how="left").merge(tri, on=["fips", "year"], how="left") \
     .merge(pol, on=["fips", "year"], how="left")
+pop = pd.read_csv(PROC / "population.csv", dtype={"fips": str})[["fips", "year", "pop"]]
+st = st.merge(pop, on=["fips", "year"], how="left")
 st["state"] = st.fips.map(STATES)
 st["pov130"] = st.pov100 * st.r130
 st["cov100"] = st.snap / st.pov100
@@ -79,12 +81,14 @@ for y, x in st.groupby("year"):
     fail_if(len(x) != 51, f"{y}: {len(x)} states")
     fail_if(x.snap.isna().any(), f"{y}: missing SNAP")
     fail_if(y >= 2005 and x.r130.isna().any(), f"{y}: missing 130% ratio")
+    fail_if(x["pop"].isna().any(), f"{y}: missing population")
 st.to_csv(PROC / "coverage_state.csv", index=False)
 
 # ---------- county table (SNAP July, raked to state yearly averages by Census)
 cs = pd.read_csv(PROC / "snap_county_july.csv", dtype={"fips": str})[["fips", "year", "snap_july"]]
 co = sp_county[sp_county.fips.str[:2].isin(STATES)].merge(cs, on=["fips", "year"], how="left") \
     .merge(r_county[["fips", "year", "r130", "r200"]], on=["fips", "year"], how="left")
+co = co.merge(pop, on=["fips", "year"], how="left")
 co["st"] = co.fips.str[:2]
 co = co.merge(tri.rename(columns={"fips": "st"}), on=["st", "year"], how="left")
 co.loc[co.st == "11", "trifecta"] = "DC (no state government)"

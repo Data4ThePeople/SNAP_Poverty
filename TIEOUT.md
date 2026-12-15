@@ -40,7 +40,7 @@ county counts unless noted). Status: match, differs, or open.
 | B8 | Our 2022 coverage (130%) vs USDA participation rate among eligible people, FY2022 | rank correlation 0.70 (0.55 leaving out the 10 states USDA caps at 100%); both put Arkansas, Wyoming, Idaho, Montana, Utah near the bottom; biggest gaps Iowa and Nebraska (low on ours, 93-98% on USDA's) |
 | B9 | 130% vs 100% measure, 2025 state ranks | rank correlation 0.994 |
 | B10 | BBCE chart parse | 42 states + DC (chart's 44 include Guam, Virgin Islands); 9 without |
-| B11 | Viz checker (`d4tp_viz_check.py`) | map embed at 780px and spread embed at 1220px: ok at 360, 600, 780, 1100 for every state tested |
+| B11 | Viz checker (`d4tp_viz_check.py`) | map embed at 780px and spread embed at 1280px: ok at 360, 600, 780, 1100 for every state tested |
 
 ## C. Numbers planned for the post (2025 unless noted)
 
@@ -50,3 +50,5 @@ county counts unless noted). Status: match, differs, or open.
 | C2 | Lowest and highest states | Wyoming 35.9%; Oregon 119.2%, Massachusetts 118.9% | coverage_state.csv |
 | C3 | States without broad eligibility (Nov 2026 chart), median coverage | 50.9% (9 states) vs 84.5% for 28 states with a 200% limit | bbce_2026.csv |
 | C4 | SNAP change, August 2025 to August 2026 | 41.36M to 35.81M, -13.4%; every state fell; Arizona -48.8% | snap_state_monthly.csv (preliminary FNS data) |
+| C5 | SNAP per 100,000 residents, US | 12,367 (2024), 12,085 (2025), 10,820 (2026, January to August, preliminary, over 2025 population) | coverage_state.csv, population.csv, snap_state_monthly.csv |
+| C6 | Poverty per 100,000 residents, US | 11,869 (2024), 11,488 (2025) | same |

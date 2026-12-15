@@ -17,6 +17,14 @@ co = pd.read_csv(PROC / "coverage_county.csv", dtype={"fips": str, "st": str})
 bb = pd.read_csv(PROC / "bbce_2026.csv", dtype={"fips": str}).set_index("fips")
 geo = json.loads((PROC / "geo.json").read_text())
 YRS = sorted(st.year.unique().tolist()); CYRS = sorted(co.year.unique().tolist())
+# Partial year after the last poverty year: SNAP only, averaged over the months reported so far,
+# divided by the latest population estimate. Shown only in the "SNAP per 100,000 residents" view.
+mon = pd.read_csv(PROC / "snap_state_monthly.csv", parse_dates=["month"], dtype={"fips": str}).dropna(subset=["persons"])
+PY = YRS[-1] + 1
+part = mon[mon.month.dt.year == PY]
+PART = {"year": PY, "months": int(part.month.nunique()), "last": part.month.max().strftime("%B %Y"),
+        "s": part.groupby("fips").persons.mean().round().astype(int).to_dict()}
+assert len(PART["s"]) == 51
 
 def series(df, col, yrs, scale=1):
     s = df.set_index("year")[col].reindex(yrs)
@@ -26,18 +34,19 @@ S = []
 for f, d in st.groupby("fips"):
     S.append({"f": f, "n": STATES[f], "a": ABBR[f], "s": series(d, "snap", YRS), "p": series(d, "pov100", YRS),
               "r": series(d, "r130", YRS, 1000), "lb": series(d, "pov100_lb", YRS), "ub": series(d, "pov100_ub", YRS),
-              "t": [TRI.get(v, None) for v in d.set_index("year").trifecta.reindex(YRS)],
+              "n0": series(d, "pop", YRS), "t": [TRI.get(v, None) for v in d.set_index("year").trifecta.reindex(YRS)],
               "b": int(bb.loc[f, "bbce_limit"]) if bool(bb.loc[f, "bbce"]) else 0})
 Cs = []
 for f, d in co.groupby("fips"):
     if d.snap.notna().sum() == 0: continue
     name = d.sort_values("year").NAME.iloc[-1] + ", " + ABBR[f[:2]]
     Cs.append({"f": f, "n": name, "s": series(d, "snap", CYRS), "p": series(d, "pov100", CYRS),
-               "r": series(d, "r130", CYRS, 1000), "lb": series(d, "pov100_lb", CYRS), "ub": series(d, "pov100_ub", CYRS)})
+               "r": series(d, "r130", CYRS, 1000), "lb": series(d, "pov100_lb", CYRS), "ub": series(d, "pov100_ub", CYRS),
+               "n0": series(d, "pop", CYRS)})
 names = [c["n"] for c in Cs]
 assert len(names) == len(set(names)), "duplicate county names"
-us = st.groupby("year")[["snap", "pov100", "pov130"]].sum(min_count=51).reindex(YRS)
-US = {"s": [iv(v) for v in us.snap], "p": [iv(v) for v in us.pov100],
+us = st.groupby("year")[["snap", "pov100", "pov130", "pop"]].sum(min_count=51).reindex(YRS)
+US = {"s": [iv(v) for v in us.snap], "p": [iv(v) for v in us.pov100], "n0": [iv(v) for v in us["pop"]],
       "p130": [iv(v) if y >= 2005 else None for y, v in zip(YRS, us.pov130)]}
 
 def bbox(path):
@@ -48,7 +57,7 @@ vb = [math.floor(min(b[0] for b in allb)) - 4, math.floor(min(b[1] for b in allb
 vb += [math.ceil(max(b[2] for b in allb)) + 4 - vb[0], math.ceil(max(b[3] for b in allb)) + 4 - vb[1]]
 G = {"vb": vb, "st": geo["state"], "co": geo["county"], "bb": {f: bbox(p) for f, p in geo["state"].items()}}
 
-DATA = {"years": YRS, "cyears": CYRS, "us": US, "st": S, "co": Cs, "geo": G}
+DATA = {"years": YRS, "cyears": CYRS, "us": US, "part": PART, "st": S, "co": Cs, "geo": G}
 html = (ROOT / "scripts" / "template.html").read_text()
 html = html.replace("/*__D4CSS__*/", (ROOT / "scripts" / "d4tp_chart.css").read_text())
 html = html.replace("/*__DATA__*/", "const DATA = " + json.dumps(DATA, separators=(",", ":")) + ";")

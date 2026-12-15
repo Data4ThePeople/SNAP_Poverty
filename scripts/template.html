@@ -30,10 +30,12 @@ svg.chart text { font-family: var(--d4-font-body); }
 .chart .rowlab { fill: var(--d4-text); font-size: 13px; }
 .chart .rowlab.sel { font-weight: 700; }
 .chart .ann { fill: var(--d4-text); font-size: 13px; }
-.d4-tooltip .big { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.d4-tooltip .big { font-size: 17px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+.d4-tooltip div { margin: 2px 0; }
 .d4-tooltip .sub { color: var(--d4-text-muted); font-size: 13px; }
+.d4-viz .d4-tooltip { width: 282px; max-width: calc(100% - 8px); }
 .d4-tooltip .spark text { font-size: 11px; fill: var(--d4-text-muted); }
-.d4-tooltip .us { color: var(--d4-text-muted); font-weight: 600; }
+.d4-tooltip .pv { color: var(--d4-s2-text); font-weight: 600; }
 .d4-tooltip .pl { color: var(--d4-s1-text); font-weight: 600; }
 .d4-footer { border-top: 1px solid var(--d4-grid); padding-top: 6px; }
 .d4-footer .links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
@@ -61,7 +63,7 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
 <div class="wrap d4-viz" id="wrap">
   <header class="page-only">
     <p class="d4-kicker">SNAP coverage of people in or near poverty</p>
-    <p class="caption">People on SNAP as a percent of people under 130% of the poverty line. States 2003 to 2025, counties 2003 to 2024.</p>
+    <p class="caption">People on SNAP compared with people in or near poverty, and each per 100,000 residents. States 2003 to 2025 (SNAP into 2026), counties 2003 to 2024.</p>
   </header>
 
   <div class="d4-controls" id="controls">
@@ -74,10 +76,13 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
       <label><input type="radio" name="geo" value="county">Counties</label>
     </div>
     <label class="lab"><span>Year</span><select class="d4-menu" id="year" aria-label="Year"></select></label>
-    <label class="lab"><span>Compare with people under</span>
-      <span class="d4-seg" role="radiogroup" aria-label="Poverty line">
-        <label><input type="radio" name="measure" value="130" checked>130% of poverty</label>
-        <label><input type="radio" name="measure" value="100">100%</label>
+    <button class="d4-button" id="play" type="button" aria-pressed="false">Play years</button>
+    <label class="lab"><span>Measure</span>
+      <span class="d4-seg" role="radiogroup" aria-label="Measure">
+        <label><input type="radio" name="measure" value="130" checked>Coverage, 130% line</label>
+        <label><input type="radio" name="measure" value="100">Coverage, poverty line</label>
+        <label><input type="radio" name="measure" value="snap">SNAP per 100,000</label>
+        <label><input type="radio" name="measure" value="pov">Poverty per 100,000</label>
       </span></label>
     <label class="lab"><span>State government</span><select class="d4-menu" id="party" aria-label="State government">
       <option value="">All states</option><option value="D">Democratic trifecta</option>
@@ -130,8 +135,14 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     both legislative chambers. Nebraska's legislature is nonpartisan;
     Ballotpedia counts it by the governor's party, and so do we. <strong>Broad
     eligibility</strong> in the hover card is USDA's chart of November 2026.</p>
-    <p><strong>Not shown:</strong> 2026. SNAP fell sharply from late 2025, but
-    poverty estimates for 2026 come out in December 2027.</p>
+    <p><strong>Per 100,000 residents.</strong> SNAP recipients and Census's
+    poverty count, each divided by Census's July 1 population estimate for that
+    year. Census rebased its estimates on the 2020 census, so 2019 to 2020 has a
+    small step.</p>
+    <p><strong>2026</strong> appears only in "SNAP per 100,000," for states: the
+    average of the months USDA has reported so far, which USDA calls
+    preliminary, divided by the 2025 population. Poverty estimates for 2026 come
+    out in December 2027.</p>
     <p>Sources: U.S. Census Bureau, Small Area Income and Poverty Estimates and
     American Community Survey; USDA Food and Nutrition Service, SNAP data
     tables and BBCE chart; Census SAIPE county SNAP input files; Ballotpedia.
@@ -156,9 +167,18 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
 
   const YRS = DATA.years, CYRS = DATA.cyears, ST = DATA.st, CO = DATA.co, G = DATA.geo;
   const stBy = new Map(ST.map(s => [s.f, s])), coBy = new Map(CO.map(c => [c.f, c]));
-  const BINS = [0.5, 0.75, 0.95, 1.05, 1.25];
-  const COLORS = ['#8f3d00', '#d4600f', '#f4b07a', '#bfc4c9', '#7eabdf', '#0b5cab'];
-  const KEYLAB = ['Under 50%', '50-75', '75-95', '95-105', '105-125', '125%+'];
+  const PY = DATA.part.year;                // partial year: SNAP only
+  const SCALE = {
+    ratio: { bins: [0.5, 0.75, 0.95, 1.05, 1.25], colors: ['#8f3d00', '#d4600f', '#f4b07a', '#bfc4c9', '#7eabdf', '#0b5cab'],
+             labs: ['Under 50%', '50-75', '75-95', '95-105', '105-125', '125%+'], dark: [0, 1, 5] },
+    rate:  { bins: [6000, 9000, 12000, 15000, 18000], colors: ['#dce8f5', '#b3cde8', '#86b0e0', '#4f8ccc', '#0b5cab', '#073b70'],
+             labs: ['Under 6,000', '6,000-9,000', '9,000-12,000', '12,000-15,000', '15,000-18,000', '18,000+'], dark: [4, 5] } };
+  const MEAS = {
+    '130': { kind: 'ratio', sub: 'on SNAP, as a percent of people under 130% of poverty', desc: 'people on SNAP as a percent of people under 130% of the poverty line' },
+    '100': { kind: 'ratio', sub: 'on SNAP, as a percent of people in poverty', desc: 'people on SNAP as a percent of people under the poverty line' },
+    snap:  { kind: 'rate', sub: 'people on SNAP per 100,000 residents', desc: 'people on SNAP per 100,000 residents' },
+    pov:   { kind: 'rate', sub: 'people in poverty per 100,000 residents', desc: 'people in poverty per 100,000 residents' } };
+  const kind = () => MEAS[S.measure].kind;
   const NODATA = '#ffffff';
   const PARTY = { D: 'Democratic trifecta', R: 'Republican trifecta', V: 'Divided government', X: 'No state government (DC)' };
 
@@ -169,7 +189,8 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
   const css = getComputedStyle($('wrap')); const C = k => css.getPropertyValue(k).trim();
   const pct = v => v == null || !isFinite(v) ? 'no data' : Math.round(v * 100) + '%';
   const num = v => Math.round(v).toLocaleString('en-US');
-  const colorFor = v => { if (v == null || !isFinite(v)) return NODATA; let i = 0; while (i < BINS.length && v >= BINS[i]) i++; return COLORS[i]; };
+  const fmt = (v, m) => (MEAS[m || S.measure].kind === 'ratio' ? pct(v) : (v == null || !isFinite(v) ? 'no data' : (Math.round(v / 10) * 10).toLocaleString('en-US')));
+  const colorFor = v => { if (v == null || !isFinite(v)) return NODATA; const sc = SCALE[kind()]; let i = 0; while (i < sc.bins.length && v >= sc.bins[i]) i++; return sc.colors[i]; };
 
   // ---- state ----
   const S = { view: 'map', geo: 'state', measure: '130', year: YRS[YRS.length - 1], party: '', focus: null };
@@ -177,7 +198,7 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     const q = new URLSearchParams(location.search);
     if (q.get('view') === 'spread') S.view = 'spread';
     if (q.get('geo') === 'county') S.geo = 'county';
-    if (q.get('measure') === '100') S.measure = '100';
+    if (MEAS[q.get('measure')]) S.measure = q.get('measure');
     if (q.get('party') && PARTY[q.get('party')]) S.party = q.get('party');
     if (q.get('year')) S.year = +q.get('year');
     if (q.get('place')) S.focus = q.get('place');
@@ -185,30 +206,43 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
 
   // Values. Index into the year arrays.
   const yi = (yrs, y) => yrs.indexOf(y);
+  // The value of a measure for a place and year (null when not available).
   function cov(o, y, meas) {
+    if (y === PY) {                                  // partial year: states, SNAP per 100,000 only
+      if (meas !== 'snap' || o.f.length !== 2) return null;
+      return DATA.part.s[o.f] / o.n0[o.n0.length - 1] * 1e5;
+    }
     const yrs = o.f.length === 2 ? YRS : CYRS, i = yi(yrs, y); if (i < 0) return null;
-    const s = o.s[i], p = o.p[i], r = o.r[i];
+    const s = o.s[i], p = o.p[i], r = o.r[i], n = o.n0[i];
+    if (meas === 'snap') return s != null && n ? s / n * 1e5 : null;
+    if (meas === 'pov') return p != null && n ? p / n * 1e5 : null;
     if (s == null || p == null || p <= 0) return null;
     if (meas === '100') return s / p;
     if (r == null) return null;
     return s / (p * r / 1000);
   }
   function usCov(y, meas) {
-    const i = yi(YRS, y); const u = DATA.us;
+    const u = DATA.us;
+    if (y === PY) { if (meas !== 'snap') return null; let t = 0; for (const f in DATA.part.s) t += DATA.part.s[f]; return t / u.n0[u.n0.length - 1] * 1e5; }
+    const i = yi(YRS, y); if (i < 0) return null;
+    if (meas === 'snap') return u.s[i] / u.n0[i] * 1e5;
+    if (meas === 'pov') return u.p[i] / u.n0[i] * 1e5;
     if (meas === '100') return u.s[i] / u.p[i];
     return u.p130[i] ? u.s[i] / u.p130[i] : null;
   }
-  const partyOf = (stf, y) => { const s = stBy.get(stf); const i = yi(YRS, y); return i < 0 ? null : s.t[i]; };
-  const effYear = () => (S.geo === 'county' || S.view === 'spread') ? Math.min(S.year, CYRS[CYRS.length - 1]) : S.year;
+  const partyOf = (stf, y) => { const s = stBy.get(stf); const i = yi(YRS, Math.min(y, YRS[YRS.length - 1])); return i < 0 ? null : s.t[i]; };
+  const countyMode = () => S.geo === 'county' || S.view === 'spread';
+  const lastYear = () => countyMode() ? CYRS[CYRS.length - 1] : (S.measure === 'snap' ? PY : YRS[YRS.length - 1]);
+  const effYear = () => Math.min(S.year, lastYear());
   const firstYear = () => S.measure === '130' ? (S.geo === 'county' || S.view === 'spread' ? 2009 : 2005) : 2003;
 
   // ---- controls ----
   const yearSel = $('year');
   function fillYears() {
-    const last = (S.geo === 'county' || S.view === 'spread') ? CYRS[CYRS.length - 1] : YRS[YRS.length - 1];
+    const last = lastYear();
     const keep = Math.max(firstYear(), Math.min(S.year, last));
     yearSel.innerHTML = '';
-    for (let y = last; y >= firstYear(); y--) { const o = document.createElement('option'); o.value = y; o.textContent = y; yearSel.appendChild(o); }
+    for (let y = last; y >= firstYear(); y--) { const o = document.createElement('option'); o.value = y; o.textContent = y === PY ? `${y} (Jan to ${DATA.part.last.split(' ')[0].slice(0, 3)})` : y; yearSel.appendChild(o); }
     S.year = keep; yearSel.value = keep;
   }
   const dl = $('places');
@@ -227,11 +261,13 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
   // ---- key ----
   function drawKey() {
     const k = $('key'); k.innerHTML = '';
-    COLORS.forEach((c, i) => { const s = document.createElement('span'); s.style.background = c; s.className = i === 0 || i === 1 || i === 5 ? 'dk' : 'lt'; s.textContent = KEYLAB[i]; k.appendChild(s); });
+    const sc = SCALE[kind()];
+    sc.colors.forEach((c, i) => { const s = document.createElement('span'); s.style.background = c; s.className = sc.dark.includes(i) ? 'dk' : 'lt'; s.textContent = sc.labs[i]; k.appendChild(s); });
     const y = effYear(), u = usCov(y, S.measure);
     const ny = S.year !== y ? ` County data end in ${y}.` : '';
-    $('keynote').textContent = S.view === 'map' ? `United States, ${y}: ${pct(u)}. White: no data.${ny}`
-      : `Each dot is a county; the dark bar is the state; the box holds the middle half of its counties. United States, ${y}: ${pct(u)}.${ny}`;
+    const py = y === PY ? ` ${PY} is the average of January to ${DATA.part.last}, preliminary, over ${PY - 1} population.` : '';
+    $('keynote').textContent = (S.view === 'map' ? `United States, ${y}: ${fmt(u)}. White: no data.`
+      : `Each dot is a county; the dark bar is the state; the box holds the middle half of its counties. United States, ${y}: ${fmt(u)}.`) + ny + py;
   }
 
   // ---- layout and drawing ----
@@ -286,15 +322,17 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     svg.setAttribute('width', W); svg.setAttribute('height', H);
     svg.style.height = H + 'px';               // drawn at true size: never scaled down to fit a short frame
     const m = { l: narrow ? 34 : 118, r: 14, t: 30, b: 8 };
-    const allv = rows.flatMap(r => r.cs.map(d => d.v));
-    const xmax = Math.min(2.5, Math.max(1.5, Math.ceil(Math.max(...allv) * 4) / 4));
+    const allv = rows.flatMap(r => r.cs.map(d => d.v)), isR = kind() === 'ratio';
+    const step = isR ? 0.25 : 5000;
+    const xmax = isR ? Math.min(2.5, Math.max(1.5, Math.ceil(Math.max(...allv) * 4) / 4)) : Math.min(50000, Math.max(25000, Math.ceil(Math.max(...allv) / 5000) * 5000));
     const x = v => m.l + Math.min(v, xmax) / xmax * (W - m.l - m.r);
     const g = el('g', { 'font-size': narrow ? 13 : 14, fill: C('--d4-text-muted') }, svg);
-    for (let v = 0; v <= xmax + 1e-9; v += 0.25) {
-      if (narrow && Math.round(v * 100) % 50) continue;
+    for (let k = 0; k * step <= xmax + 1e-9; k++) {
+      const v = k * step;
+      if (narrow && k % 2) continue;
       const xx = x(v);
-      el('line', { x1: xx, x2: xx, y1: m.t - 6, y2: H - m.b, stroke: v === 1 ? C('--d4-text-muted') : C('--d4-grid'), 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, g);
-      const t = el('text', { x: xx, y: m.t - 12, 'text-anchor': 'middle' }, g); t.textContent = Math.round(v * 100) + '%';
+      el('line', { x1: xx, x2: xx, y1: m.t - 6, y2: H - m.b, stroke: isR && v === 1 ? C('--d4-text-muted') : C('--d4-grid'), 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, g);
+      const t = el('text', { x: xx, y: m.t - 12, 'text-anchor': 'middle' }, g); t.textContent = isR ? Math.round(v * 100) + '%' : (v === 0 ? '0' : (v / 1000) + 'k');
     }
     hit = [];
     rows.forEach((r, i) => {
@@ -324,10 +362,9 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     const y = effYear();
     const vals = (S.geo === 'state' || S.view === 'spread' ? ST : CO).map(o => ({ o, v: cov(o, S.view === 'spread' ? y : y, S.measure) })).filter(d => d.v != null).sort((a, b) => a.v - b.v);
     const what = S.view === 'spread' ? 'Dot chart of counties within each state' : `Map of ${S.geo === 'state' ? 'states' : 'counties'}`;
-    const line = S.measure === '130' ? '130% of the poverty line' : 'the poverty line';
-    $('chart-desc').textContent = `${what}: people on SNAP as a percent of people under ${line}, ${y}. ` +
-      (vals.length ? `Lowest ${vals[0].o.n}, ${pct(vals[0].v)}; highest ${vals[vals.length - 1].o.n}, ${pct(vals[vals.length - 1].v)}. ` : '') +
-      `United States ${pct(usCov(y, S.measure))}.`;
+    $('chart-desc').textContent = `${what}: ${MEAS[S.measure].desc}, ${y}. ` +
+      (vals.length ? `Lowest ${vals[0].o.n}, ${fmt(vals[0].v)}; highest ${vals[vals.length - 1].o.n}, ${fmt(vals[vals.length - 1].v)}. ` : '') +
+      `United States ${fmt(usCov(y, S.measure))}.`;
     $('through').textContent = `Data through ${YRS[YRS.length - 1]} (states) and ${CYRS[CYRS.length - 1]} (counties).`;
   }
 
@@ -342,49 +379,60 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
   }
 
   // ---- hover card ----
+  // Hover card: plain sentences, then poverty and SNAP as a share of residents over time
+  // (the layout of the 2025 Tableau card).
+  const share = (num_, den) => num_ != null && den ? num_ / den : null;
+  const p1 = v => v == null || !isFinite(v) ? 'no data' : (v * 100).toFixed(1) + '%';
   function spark(o, isState) {
-    const yrs = isState ? YRS : CYRS, w = 236, h = 76, l = 38, r = 6, t = 6, b = 16;
-    const fy = S.measure === '130' ? (isState ? 2005 : 2009) : 2003;
-    const pts = yrs.map(y => ({ y, v: cov(o, y, S.measure), u: usCov(y, S.measure) })).filter(d => d.y >= fy);
-    const vs = pts.flatMap(d => [d.v, d.u]).filter(v => v != null && isFinite(v));
+    const yrs = isState ? YRS : CYRS, w = 250, h = 92, l = 36, r = 8, t = 8, b = 18;
+    const pts = yrs.map((y, i) => ({ y, pov: share(o.p[i], o.n0[i]), snap: share(o.s[i], o.n0[i]) }));
+    if (isState) pts.push({ y: PY, pov: null, snap: share(DATA.part.s[o.f], o.n0[o.n0.length - 1]), part: true });
+    const vs = pts.flatMap(d => [d.pov, d.snap]).filter(v => v != null && isFinite(v));
     if (vs.length < 2) return null;
-    const hi = Math.max(1.0, ...vs), lo = Math.min(0, ...vs);
-    const X = y => l + (y - pts[0].y) / (pts[pts.length - 1].y - pts[0].y) * (w - l - r), Y = v => t + (hi - v) / (hi - lo) * (h - t - b);
+    const stepv = Math.max(...vs) > 0.3 ? 0.1 : 0.05, hi = Math.ceil(Math.max(...vs) / stepv) * stepv;
+    const X = y => l + (y - pts[0].y) / (pts[pts.length - 1].y - pts[0].y) * (w - l - r), Y = v => t + (hi - v) / hi * (h - t - b);
     const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', w); s.setAttribute('height', h); s.setAttribute('class', 'spark');
-    el('line', { x1: l, x2: w - r, y1: Y(1), y2: Y(1), stroke: C('--d4-grid') }, s);
-    const t1 = el('text', { x: l - 4, y: Y(1) + 4, 'text-anchor': 'end' }, s); t1.textContent = '100%';
-    const t0 = el('text', { x: l - 4, y: Y(lo) + 4, 'text-anchor': 'end' }, s); t0.textContent = Math.round(lo * 100) + '%';
-    for (const yy of [pts[0].y, pts[pts.length - 1].y]) { const tt = el('text', { x: X(yy), y: h - 2, 'text-anchor': yy === pts[0].y ? 'start' : 'end' }, s); tt.textContent = yy; }
-    const path = k => { let d = '', pen = false; for (const p of pts) { const v = p[k]; if (v == null || !isFinite(v)) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(p.y).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; } return d; };
-    el('path', { d: path('u'), fill: 'none', stroke: C('--d4-context'), 'stroke-width': 1.5 }, s);
-    el('path', { d: path('v'), fill: 'none', stroke: C('--d4-s1'), 'stroke-width': 2 }, s);
-    const cur = pts.find(p => p.y === effYear());
-    if (cur && cur.v != null) el('circle', { cx: X(cur.y), cy: Y(cur.v), r: 3, fill: C('--d4-s1') }, s);
+    for (let v = 0; v <= hi + 1e-9; v += stepv) {
+      el('line', { x1: l, x2: w - r, y1: Y(v), y2: Y(v), stroke: C('--d4-grid') }, s);
+      const tt = el('text', { x: l - 4, y: Y(v) + 4, 'text-anchor': 'end' }, s); tt.textContent = Math.round(v * 100) + '%';
+    }
+    for (const yy of [pts[0].y, pts[pts.length - 1].y]) { const tt = el('text', { x: X(yy), y: h - 3, 'text-anchor': yy === pts[0].y ? 'start' : 'end' }, s); tt.textContent = yy; }
+    const path = (k, keep) => { let d = '', pen = false; for (const p of pts) { const v = p[k]; if (v == null || !isFinite(v) || !keep(p)) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(p.y).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; } return d; };
+    el('path', { d: path('pov', () => true), fill: 'none', stroke: C('--d4-s2'), 'stroke-width': 2 }, s);
+    el('path', { d: path('snap', p => !p.part), fill: 'none', stroke: C('--d4-s1'), 'stroke-width': 2 }, s);
+    const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+    if (last.part && last.snap != null && prev.snap != null) {       // the partial year, dashed
+      el('path', { d: `M${X(prev.y)} ${Y(prev.snap)}L${X(last.y)} ${Y(last.snap)}`, fill: 'none', stroke: C('--d4-s1'), 'stroke-width': 2, 'stroke-dasharray': '3 3' }, s);
+    }
+    const y = effYear(), cur = pts.find(p => p.y === y);
+    if (cur) for (const [k, col] of [['pov', '--d4-s2'], ['snap', '--d4-s1']]) if (cur[k] != null) el('circle', { cx: X(y), cy: Y(cur[k]), r: 3, fill: C(col) }, s);
     return s;
   }
 
   function showPlace(f, pinned, px, py) {
     const isState = f.length === 2, o = isState ? stBy.get(f) : coBy.get(f);
     if (!o) return;
-    const y = isState && S.view === 'map' && S.geo === 'state' ? S.year : effYear();
+    const y = effYear();
     const yrs = isState ? YRS : CYRS, i = yi(yrs, y);
-    const v = cov(o, y, S.measure);
     tip.innerHTML = '';
-    const add = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; tip.appendChild(e); return e; };
-    add('b', '', `${o.n}, ${y}`);
-    add('div', 'big', pct(v));
-    add('div', 'sub', S.measure === '130' ? 'on SNAP, as a percent of people under 130% of poverty' : 'on SNAP, as a percent of people in poverty');
-    if (i >= 0 && o.s[i] != null) {
-      const p = o.p[i], r = o.r[i];
-      const den = S.measure === '130' && r != null ? p * r / 1000 : p;
-      add('div', '', `${num(o.s[i])} on SNAP; ${num(den)} under ${S.measure === '130' ? '130% of' : ''} the poverty line`.replace('under  the', 'under the'));
-      if (o.lb && o.lb[i] != null) add('div', 'sub', `Census poverty count ${num(p)} (90% range ${num(o.lb[i])} to ${num(o.ub[i])})`);
+    const add = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; tip.appendChild(e); return e; };
+    const B = v => `<strong>${v}</strong>`;
+    add('div', 'big', o.n);
+    if (y === PY) {
+      add('div', '', `From January to ${DATA.part.last}, ${B(p1(share(DATA.part.s[o.f], o.n0[o.n0.length - 1])))} of residents received SNAP (preliminary). Poverty figures for ${PY} are not out yet.`);
+    } else if (i >= 0) {
+      const pv = share(o.p[i], o.n0[i]), sn = share(o.s[i], o.n0[i]);
+      add('div', '', `In ${y}, ${B(p1(pv))} of residents lived in poverty, and ${B(p1(sn))} received SNAP.`);
+      const c130 = cov(o, y, '130'), c100 = cov(o, y, '100');
+      if (c130 != null) add('div', '', `SNAP reached ${B(pct(c130))} of people under 130% of the poverty line (${pct(c100)} of people in poverty).`);
+      else if (c100 != null) add('div', '', `SNAP reached ${B(pct(c100))} of people in poverty.`);
+      if (o.lb && o.lb[i] != null) add('div', 'sub', `Census poverty count ${num(o.p[i])}, 90% range ${num(o.lb[i])} to ${num(o.ub[i])}.`);
     }
     const stf = f.slice(0, 2), pt = partyOf(stf, y);
-    if (pt) add('div', 'sub', (isState ? '' : stBy.get(stf).n + ': ') + PARTY[pt] + ` in ${y}`);
-    if (isState) add('div', 'sub', stBy.get(stf).b ? `Broad eligibility, income limit ${stBy.get(stf).b}% of poverty (Nov 2026)` : 'No broad eligibility: federal 130% limit (Nov 2026)');
+    if (pt) add('div', 'sub', (isState ? '' : stBy.get(stf).n + ': ') + PARTY[pt] + ` in ${Math.min(y, YRS[YRS.length - 1])}.`);
+    if (isState) add('div', 'sub', stBy.get(stf).b ? `Broad eligibility, income limit ${stBy.get(stf).b}% of poverty (Nov 2026).` : 'No broad eligibility: federal 130% limit (Nov 2026).');
     const sp = spark(o, isState);
-    if (sp) { const k = add('div', 'sub', ''); k.innerHTML = '<span class="pl">' + (isState ? 'State' : 'County') + '</span> and <span class="us">United States</span>, by year'; tip.appendChild(sp); }
+    if (sp) { add('div', 'sub', '<span class="pv">In poverty</span> and <span class="pl">on SNAP</span>, percent of residents'); tip.appendChild(sp); }
     tip.classList.add('on');
     // Position: beside the pointer (or the place), flipped and held inside the box.
     const bw = box.clientWidth, bh = box.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -393,7 +441,9 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
       if (node) { const r = node.getBoundingClientRect(), b = box.getBoundingClientRect(); px = r.left - b.left + r.width / 2; py = r.top - b.top + r.height / 2; } else { px = bw / 2; py = 40; }
     }
     let left = px + 16; if (left + tw > bw - 4) left = px - tw - 16; left = Math.max(4, Math.min(left, bw - tw - 4));
-    let top = py - th / 2; top = Math.max(4, Math.min(top, bh - th - 4));
+    // Held inside the frame (it may sit over the controls when the chart area is short).
+    const bt = box.getBoundingClientRect().top, minTop = framed ? 4 - bt : 4, maxTop = (framed ? window.innerHeight - bt : bh) - th - 4;
+    let top = py - th / 2; top = Math.max(minTop, Math.min(top, maxTop));
     tip.style.left = left + 'px'; tip.style.top = top + 'px';
   }
   function hide() { tip.classList.remove('on'); }
@@ -435,7 +485,20 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
   };
   const update = () => { syncControls(); render(); setURL(); };
   for (const n of ['view', 'geo', 'measure']) document.querySelectorAll(`input[name=${n}]`).forEach(r => r.addEventListener('change', () => { S[n] = r.value; update(); }));
-  yearSel.addEventListener('change', () => { S.year = +yearSel.value; update(); });
+  yearSel.addEventListener('change', () => { stopPlay(); S.year = +yearSel.value; update(); });
+  // Play through the years, one step a second; stops at the last year or on any other change.
+  const playBtn = $('play'); let timer = null;
+  function stopPlay() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = 'Play years'; playBtn.setAttribute('aria-pressed', 'false'); }
+  playBtn.addEventListener('click', () => {
+    if (timer) { stopPlay(); return; }
+    if (S.year >= lastYear()) S.year = firstYear() - 1;
+    playBtn.textContent = 'Pause'; playBtn.setAttribute('aria-pressed', 'true');
+    const step = () => { if (S.year >= lastYear()) { stopPlay(); return; } S.year++; update(); };
+    step(); timer = setInterval(step, 1000);
+  });
+  for (const id of ['party', 'search', 'reset']) $(id).addEventListener('change', stopPlay);
+  $('reset').addEventListener('click', stopPlay);
+  document.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', stopPlay));
   $('party').addEventListener('change', () => { S.party = $('party').value; update(); });
   $('search').addEventListener('change', () => {
     const f = byName.get($('search').value.trim().toLowerCase()); if (!f) return;
@@ -447,9 +510,9 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
   // ---- table (standalone page) ----
   function drawTable() {
     const t = $('table'); t.innerHTML = '';
-    const y = effYear(), useCo = S.geo === 'county' && S.view === 'map' && S.focus;
+    const y = Math.min(effYear(), YRS[YRS.length - 1]), useCo = S.geo === 'county' && S.view === 'map' && S.focus;
     const list = useCo ? CO.filter(c => c.f.slice(0, 2) === S.focus.slice(0, 2)) : ST;
-    const head = ['Place', `Coverage ${y}, under 130%`, `Coverage ${y}, under 100%`, 'On SNAP', 'Under 100% of poverty', 'State government'];
+    const head = ['Place', `Coverage ${y}, 130% line`, `Coverage ${y}, poverty line`, 'SNAP per 100,000', 'Poverty per 100,000', 'On SNAP', 'In poverty', 'State government'];
     const thead = document.createElement('thead'), hr = document.createElement('tr');
     for (const h of head) { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); }
     thead.appendChild(hr); t.appendChild(thead);
@@ -457,7 +520,7 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     for (const o of list.slice().sort((a, b) => (cov(a, y, '130') ?? -1) < (cov(b, y, '130') ?? -1) ? 1 : -1)) {
       const yrs = o.f.length === 2 ? YRS : CYRS, i = yi(yrs, y); if (i < 0) continue;
       const tr = document.createElement('tr');
-      for (const v of [o.n, pct(cov(o, y, '130')), pct(cov(o, y, '100')), o.s[i] == null ? '' : num(o.s[i]), o.p[i] == null ? '' : num(o.p[i]), PARTY[partyOf(o.f.slice(0, 2), y)] || '']) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
+      for (const v of [o.n, pct(cov(o, y, '130')), pct(cov(o, y, '100')), fmt(cov(o, y, 'snap'), 'snap'), fmt(cov(o, y, 'pov'), 'pov'), o.s[i] == null ? '' : num(o.s[i]), o.p[i] == null ? '' : num(o.p[i]), PARTY[partyOf(o.f.slice(0, 2), y)] || '']) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
       tb.appendChild(tr);
     }
     t.appendChild(tb);
