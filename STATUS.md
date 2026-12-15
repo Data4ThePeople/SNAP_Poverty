@@ -1,0 +1,41 @@
+# Status
+
+Project: SNAP coverage of people in or near poverty, rebuilt (2025 post and its four Tableau pages)
+Process: ~/.claude/d4tp-process/PROCESS.md
+
+## Current
+
+Post: none yet (a new "one year later" post, plus the December 18, 2025 post's embeds swapped)
+Step: 1
+Since: 2026-12-15
+
+## Decisions (Eric, December 15, 2026)
+
+- Both: a new post, and the old post's four Tableau embeds replaced by the new viz.
+- One explorer file, embedded twice (state map; county spread within each state).
+- Lead with state policy. Trifecta stays as a neutral filter, described in plain facts.
+- Denominator switches to people under 130% of poverty (method in DATASETS.md).
+
+## Steps
+
+| Step | What | Confirmed | Notes |
+|---|---|---|---|
+| 1  | Exploration and analysis | | |
+| 2a | Draft with brackets resolved | | |
+| 2b | Eric's edit, Claude's look-over | | |
+| 2c | Slice markup | | |
+| 2d | Hero 1680x1080 + alt text | | |
+| 2e | SEO | | |
+| 2f | Pushed to Prismic (draft) | | |
+| 2g | Mailchimp teaser | | |
+| 3  | Social posts | | |
+| 4a | Outreach list | | |
+| 4b | Outreach drafts in Gmail | | |
+
+## Stale
+
+None.
+
+## Log
+
+- 2026-12-15 Step 1 opened. Plan approved. Data pulled: SAIPE 2003-2025, FNS state monthly to Aug 2026, Census county SNAP to July 2024, ACS ratio tables, ERS policy database, FNS BBCE chart, Ballotpedia trifectas.
