@@ -2,12 +2,12 @@ date,value,series
 2025,35.94,No broad eligibility: Wyoming
 2025,42.37,No broad eligibility: Utah
 2025,43.78,No broad eligibility: Kansas
-2025,46.83,No broad eligibility: Idaho
 2025,50.91,No broad eligibility: Mississippi
-2025,53.0,No broad eligibility: Indiana
 2025,54.75,No broad eligibility: Tennessee
 2025,55.63,No broad eligibility: South Dakota
 2025,66.95,No broad eligibility: Missouri
+2025,46.83,"Broad eligibility, 130% limit: Idaho"
+2025,53.0,"Broad eligibility, 130% limit: Indiana"
 2025,58.06,"Broad eligibility, 130% limit: South Carolina"
 2025,72.52,"Broad eligibility, 130% limit: Alabama"
 2025,74.79,"Broad eligibility, 130% limit: Ohio"
@@ -17,6 +17,7 @@ date,value,series
 2025,55.39,"Broad eligibility, 160-185% limit: Nebraska"
 2025,56.09,"Broad eligibility, 160-185% limit: Iowa"
 2025,62.97,"Broad eligibility, 160-185% limit: Texas"
+2025,68.24,"Broad eligibility, 160-185% limit: Arizona"
 2025,73.07,"Broad eligibility, 160-185% limit: New Jersey"
 2025,79.78,"Broad eligibility, 160-185% limit: Vermont"
 2025,92.4,"Broad eligibility, 160-185% limit: Rhode Island"
@@ -27,7 +28,6 @@ date,value,series
 2025,62.36,"Broad eligibility, 200% limit: Kentucky"
 2025,63.06,"Broad eligibility, 200% limit: Alaska"
 2025,64.03,"Broad eligibility, 200% limit: Minnesota"
-2025,68.24,"Broad eligibility, 200% limit: Arizona"
 2025,72.38,"Broad eligibility, 200% limit: Virginia"
 2025,75.41,"Broad eligibility, 200% limit: West Virginia"
 2025,76.2,"Broad eligibility, 200% limit: Louisiana"

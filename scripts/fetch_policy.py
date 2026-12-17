@@ -7,6 +7,8 @@ FILES = {
     "ers_snap_policy_database.xlsx": ERS + "/media/6472/snap-policy-database.xlsx",
     "ers_snap_policy_definitions.pdf": ERS + "/media/6474/snap-policy-database-variable-definitions-and-coding-descriptions.pdf",
     "fns_bbce_chart_nov2026.pdf": FNS + "snap-BBCEstatesChart-Nov2026.pdf",
+    # BBCE web page as updated December 29, 2025 (the rule at the end of 2025), Wayback capture of June 1, 2026
+    "fns_bbce_page_dec2025.html": "https://web.archive.org/web/20260601100556id_/https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
     "fns_participation_rates_2022.pdf": FNS + "ear-SNAP-Participation-Rates-2022.pdf",
     "fns_reaching_those_in_need_2022.pdf": FNS + "ear-snap-Reaching-Those-in-Need-2022.pdf",
 }

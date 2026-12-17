@@ -21,8 +21,8 @@ mdate = lambda ts: f"{MON[ts.month - 1]} {ts.year}"
 
 st = pd.read_csv(PROC / "coverage_state.csv", dtype={"fips": str})
 mon = pd.read_csv(PROC / "snap_state_monthly.csv", parse_dates=["month"], dtype={"fips": str}).dropna(subset=["persons"])
-bb = pd.read_csv(PROC / "bbce_2026.csv", dtype={"fips": str})
 LAST = int(st.year.max())
+bb = pd.read_csv(PROC / f"bbce_{LAST}.csv", dtype={"fips": str})   # the rule in force in the chart's year
 
 
 def write_csv(name, rows):
@@ -44,12 +44,15 @@ ax.xaxis.set_major_locator(matplotlib.dates.YearLocator()); ax.xaxis.set_major_f
 d4.save(fig, OUT / "01-snap-monthly.png"); plt.close(fig)
 write_csv("01-snap-monthly", [(m_.strftime("%Y-%m"), round(v * 1e6), "People on SNAP, United States") for m_, v in nat.items()])
 chg = (nat[last_m] / nat[jul25] - 1) * 100
+assert peak_m == pd.Timestamp("2024-10-01"), "the alt text ties the high to the fall 2024 hurricanes"
 d4.write_meta(OUT / "01-snap-monthly", title="People on SNAP each month, 2020 to 2026",
-              caption="Millions of people, monthly. Recent months are preliminary.",
+              caption=("Millions of people, monthly, in the 50 states and DC. USDA's national total also counts Guam "
+                       "and the Virgin Islands. Recent months are preliminary."),
               source="USDA Food and Nutrition Service",
               alt=(f"Line chart of people on SNAP each month from January 2020 to {mdate(last_m)}. It rose from "
                    f"{nat.iloc[0]:.1f} million to about 43 million in 2020, held between about 41 and 43 million through "
-                   f"{peak_m.year} (high of {nat.max():.1f} million in {mdate(peak_m)}), and was {nat[jul25]:.1f} million in "
+                   f"{peak_m.year} (a high of {nat.max():.1f} million in {mdate(peak_m)}, when Georgia, North Carolina and Florida were "
+                   f"running disaster SNAP after Hurricanes Helene and Milton), and was {nat[jul25]:.1f} million in "
                    f"July 2025 before falling to {nat[last_m]:.1f} million in {mdate(last_m)}, a drop of {abs(chg):.0f}%."),
               width="column", data_through=last_m.strftime("%Y-%m"), cadence="monthly")
 
@@ -103,7 +106,8 @@ d4.save(fig, OUT / "03-coverage-national.png"); plt.close(fig)
 write_csv("03-coverage-national", [(y, round(v, 2), "SNAP as % of people under the poverty line") for y, v in c100.items()] +
           [(y, round(v, 2), "SNAP as % of people under 130% of the poverty line") for y, v in c130.dropna().items()])
 d4.write_meta(OUT / "03-coverage-national", title=f"SNAP coverage nationally, 2003 to {LAST}",
-              caption="People on SNAP as a percent of people under the poverty line and under 130% of it, yearly.",
+              caption=("People on SNAP as a percent of people under the poverty line and under 130% of it, yearly, "
+                       "50 states and DC. Census advises against comparing poverty estimates for 2004 and 2005."),
               source="Census SAIPE and ACS; USDA Food and Nutrition Service",
               alt=(f"Line chart of national SNAP coverage. Against people under the poverty line it rose from "
                    f"{c100[2003]:.0f}% in 2003 to {c100[LAST]:.0f}% in {LAST}. Against people under 130% of the line it rose "
@@ -142,8 +146,9 @@ write_csv("04-coverage-by-bbce", rows)
 meds = x.groupby("g").c.median()
 d4.write_meta(OUT / "04-coverage-by-bbce", title=f"SNAP coverage in {LAST} by state eligibility rule",
               caption=(f"People on SNAP as a percent of people under 130% of poverty, {LAST}. Dots are the 50 states (DC is left out); bars are medians. "
-                       "Rules as of November 2026, grouped by each state's highest limit: Arkansas's 165% is for elderly or disabled "
-                       "households only, and New York's 200% is for households with dependent-care costs."),
+                       f"Rules in force at the end of {LAST} (USDA, December {LAST}), grouped by each state's highest limit: Arkansas's 165% is "
+                       "for elderly or disabled households only, and New York's 200% is for households with dependent-care costs. "
+                       "Alaska began broad eligibility in July 2025. Idaho and Indiana ended theirs on July 1, 2026."),
               source="Census SAIPE and ACS; USDA Food and Nutrition Service",
               alt=(f"Dot chart of {LAST} SNAP coverage for each state, grouped by broad eligibility rule. The {int((x.g==0).sum())} states "
                    f"without broad eligibility have a median of {meds[0]:.0f}%; states with a 200% income limit have a median of "

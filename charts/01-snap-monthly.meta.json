@@ -1,9 +1,9 @@
 {
   "title": "People on SNAP each month, 2020 to 2026",
-  "caption": "Millions of people, monthly. Recent months are preliminary.",
+  "caption": "Millions of people, monthly, in the 50 states and DC. USDA's national total also counts Guam and the Virgin Islands. Recent months are preliminary.",
   "source": "USDA Food and Nutrition Service",
   "source_ids": [],
-  "alt": "Line chart of people on SNAP each month from January 2020 to August 2026. It rose from 37.0 million to about 43 million in 2020, held between about 41 and 43 million through 2024 (high of 43.2 million in October 2024), and was 41.5 million in July 2025 before falling to 35.8 million in August 2026, a drop of 14%.",
+  "alt": "Line chart of people on SNAP each month from January 2020 to August 2026. It rose from 37.0 million to about 43 million in 2020, held between about 41 and 43 million through 2024 (a high of 43.2 million in October 2024, when Georgia, North Carolina and Florida were running disaster SNAP after Hurricanes Helene and Milton), and was 41.5 million in July 2025 before falling to 35.8 million in August 2026, a drop of 14%.",
   "width": "column",
   "data_through": "2026-08",
   "cadence": "monthly",

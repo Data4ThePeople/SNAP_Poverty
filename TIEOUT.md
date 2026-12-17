@@ -55,7 +55,7 @@ States: 1,100 state-years, 2003 to 2024. Counties: 65,967 county-years, 2003 to 
 | B7 | Build guards | 51 states every year; no duplicate keys; 130% ratio present 2005-2025 |
 | B8 | Our 2022 coverage (130%) vs USDA participation rate among eligible people, FY2022 | rank correlation 0.70 (0.55 leaving out the 10 states USDA caps at 100%); both put Arkansas, Wyoming, Idaho, Montana, Utah near the bottom; biggest gaps Iowa and Nebraska (low on ours, 93-98% on USDA's) |
 | B9 | 130% vs 100% measure, 2025 state ranks | rank correlation 0.994 |
-| B10 | BBCE chart parse | 41 states + DC (chart's 44 include Guam, Virgin Islands); 9 without. Arkansas and New York have two limits; hover card states both |
+| B10 | BBCE parse | November 2026 chart: 41 states + DC (chart's 44 include Guam, Virgin Islands); 9 without. December 2025 page: 43 states + DC (page's 46); 7 without. Differences: Idaho, Indiana (130% in 2025, none in 2026), Arizona (185% to 200%). The August 2025 PDF chart omits New Hampshire; the page and ERS list it. Arkansas and New York have two limits; hover card states both |
 | B12 | County codes that change before SAIPE's (AK 2007, 2008, 2014, 2019; SD 2014) | new code's July count folded into SAIPE's older county; after the fix Dewey SD 2014 150.6% (was 164.6%), Bethel AK 2014 183.6% (was 194.0%), Anchorage 2014 103.5% (was 109.4%) on the 100% measure, matching the independent tie-out |
 | B13 | Independent tie-out (fresh agent, December 15, 2026) | states, US, 2026 partial year, trifectas 2003-2025, BBCE, all chart CSVs matched; county error in B12 found and fixed; Jan 2019 (B5) and wording fixes applied |
 | B14 | 2019 policy comparison (ERS policy data) | median 130% coverage 70.8% with BBCE vs 58.3% without; certification length rank correlation 0.32 |
@@ -67,7 +67,7 @@ States: 1,100 state-years, 2003 to 2024. Counties: 65,967 county-years, 2003 to 
 |---|---|---|---|
 | C1 | National coverage, people under 130% | 77.7% (41.3M on SNAP; 53.1M under 130%) | build.py, state sums |
 | C2 | Lowest and highest states | Wyoming 35.9%; Oregon 119.2%, Massachusetts 118.9% | coverage_state.csv |
-| C3 | States without broad eligibility (Nov 2026 chart), median coverage | 50.9% (9 states) vs 84.5% for 28 states with a 200% limit | bbce_2026.csv |
+| C3 | States without broad eligibility at the end of 2025 (Dec 2025 page), median 2025 coverage | 50.9% (7 states) vs 84.6% for 27 states with a 200% limit | bbce_2025.csv |
 | C4 | SNAP change, August 2025 to August 2026 | 41.36M to 35.81M, -13.4%; every state fell; Arizona -48.8% | snap_state_monthly.csv (preliminary FNS data) |
 | C5 | SNAP, % of residents, US | 12.4% (2024), 12.1% (2025), 10.8% (2026, January to August, preliminary, over 2025 population) | coverage_state.csv, population.csv, snap_state_monthly.csv |
 | C6 | Poverty, % of residents, US | 11.9% (2024), 11.5% (2025) | same |

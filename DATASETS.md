@@ -162,8 +162,11 @@ figures exactly; fiscal-year averages do not). The 2025 post very likely kept
 both months in its average.
 
 **Known quirks.** SNAP fell from 41.5 million in July 2025 to 35.8 million in
-August 2026. The months from November 2025 cover the federal shutdown and the
-start of the 2025 law's changes to work rules and noncitizen eligibility.
+August 2026. The 2025 law's changes to work rules and noncitizen eligibility
+took effect at signing, July 4, 2025; FNS gave states until November 1, 2025
+before errors under the new work rules counted against them. The federal
+shutdown (October 1 to November 12, 2025) delayed or cut November benefits in
+about two-thirds of states, but the person counts show no break like 2019's.
 Calendar 2026 is incomplete and has no poverty estimate yet, so 2026 is shown as
 SNAP alone, never as coverage.
 
@@ -194,7 +197,12 @@ any 12-month window of either the FNS or the Census state file.
 **How we use it.** We scale each state's July county counts so they add to that
 state's calendar-year average from FNS (`snap` in `coverage_county.csv`; the
 unscaled value stays as `snap_july`). County and state views then agree. This
-changes some 2025-post figures slightly (see `TIEOUT.md`).
+changes some 2025-post figures slightly (see `TIEOUT.md`, A2 and A21). In nine
+state-years the scaling moves every county 15% or more (Louisiana 2005 and
+2008, Mississippi 2005: disaster SNAP after July; Missouri 2006 and 2007, Utah
+2008, Idaho and Rhode Island 2009, Alaska 2022: July county totals well above
+the state average, cause not found). We keep the scaling there and name those
+state-years in the explorer's notes.
 
 When the file already uses a new county code that SAIPE does not yet have for
 that year, we add the new code's July count to the older county SAIPE uses, so
@@ -247,7 +255,7 @@ estimates too. Used only to check whether our ratio ranks states the same way.
 
 **License and attribution.** Public domain. Credit "USDA FNS."
 
-## State SNAP policies (USDA ERS SNAP Policy Database; FNS BBCE chart)
+## State SNAP policies (USDA ERS SNAP Policy Database; FNS BBCE chart and page)
 
 **What it is.** Monthly state policy settings: broad-based categorical
 eligibility (BBCE) and its income limit, certification periods, interviews,
@@ -255,26 +263,36 @@ online applications, simplified reporting, outreach spending, noncitizen
 coverage.
 
 **Where it comes from.** ERS `snap-policy-database.xlsx` (updated May 6, 2025)
-and its variable definitions PDF; FNS "BBCE States Chart," November 2026.
-`scripts/fetch_policy.py`.
+and its variable definitions PDF; FNS "BBCE States Chart," November 2026; FNS
+BBCE web page updated December 29, 2025 (Wayback capture June 1, 2026,
+`data/raw/fns_bbce_page_dec2025.html`). `scripts/fetch_policy.py`.
 
 **Coverage.** ERS rows run January 1996 to December 2020, 50 states and DC,
 but fields stop earlier: BBCE, its income limit and outreach spending end
 September 2020; online applications and simplified reporting February 2020;
 certification periods September 2019; interview rules (`faceini`, `facerec`)
 December 2016. For each year we take the last month with a value. The FNS BBCE
-chart is a snapshot of November 2026 only: 41 states and DC use BBCE (the
-chart's 44 include Guam and the Virgin Islands); Idaho, Indiana, Kansas,
-Mississippi, Missouri, South Dakota, Tennessee, Utah and Wyoming do not.
-Parsed by `scripts/parse_bbce.py`, keeping each state's highest income limit.
+chart is a snapshot of November 2026: 41 states and DC use BBCE (the chart's
+44 include Guam and the Virgin Islands); Idaho, Indiana, Kansas, Mississippi,
+Missouri, South Dakota, Tennessee, Utah and Wyoming do not. The December 2025
+page gives the rule at the end of 2025: 43 states and DC (its 46 include Guam
+and the Virgin Islands). Idaho and Indiana were on BBCE at a 130% limit and
+ended it July 1, 2026, by state law (Idaho H 730, Indiana SEA 1); Arizona's
+limit was 185% (200% in November 2026). Alaska began BBCE in July 2025. FNS's
+August 2025 PDF chart leaves out New Hampshire, which both FNS web pages list
+and the ERS database has on BBCE since May 2009, so we use the page. Both are
+parsed by `scripts/parse_bbce.py` (`bbce_2025.csv`, `bbce_2026.csv`), keeping
+each state's highest income limit.
 Two states have more than one limit: Arkansas, 165% for elderly or disabled
 households and 130% for others; New York, 200% for households with
 dependent-care costs and 150% for households with earnings. The explorer's
 hover card states both; chart 04 groups them by the higher limit.
 
-**Known quirks.** For 2021 to 2025, only BBCE status is known, and only as of
-November 2026. Comparisons of policy and coverage use 2019 settings with 2019
-coverage, or the November 2026 BBCE chart with 2025 coverage, and say so.
+**Known quirks.** For 2021 to 2024, BBCE status is not in the data. Comparisons
+of policy and coverage use 2019 settings with 2019 coverage, or the December
+2025 BBCE page with 2025 coverage (chart 04), and say so. The explorer's hover
+card shows the November 2026 rule, dated, and notes Idaho's and Indiana's
+2026 change.
 
 **License and attribution.** Public domain. Credit "USDA ERS" and "USDA FNS."
 

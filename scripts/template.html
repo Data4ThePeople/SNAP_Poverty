@@ -133,15 +133,23 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     county in Alaska or South Dakota had been renamed or split in the SNAP file
     but not yet in the poverty estimates, we add the new county's SNAP count to
     the county the poverty estimate uses. County data end in 2024; states run
-    through 2025.</p>
+    through 2025. In nine state-years the scaling moves every county in the
+    state by 15% or more, so read those with care: Louisiana 2005 and 2008 and
+    Mississippi 2005, when disaster SNAP after hurricanes came after July; and
+    Missouri 2006 and 2007, Utah 2008, Idaho and Rhode Island 2009, and Alaska
+    2022, where the July county counts add up to well above the state's yearly
+    average.</p>
     <p><strong>2019</strong> SNAP is the average of 10 months. During the
     partial federal government shutdown, most February 2019 benefits were issued early, in January, and
     USDA's person counts for both months are distorted, so we leave them out.</p>
+    <p><strong>2004 to 2005.</strong> Census switched its poverty model from one
+    survey to another in 2005 and advises against comparing 2004 with 2005.</p>
     <p><strong>State government</strong> is Ballotpedia's record of party
     control for each year: a trifecta when one party holds the governorship and
     both legislative chambers. Nebraska's legislature is nonpartisan;
     Ballotpedia counts it by the governor's party, and so do we. <strong>Broad
-    eligibility</strong> in the hover card is USDA's chart of November 2026.</p>
+    eligibility</strong> in the hover card is USDA's chart of November 2026.
+    Idaho and Indiana ended theirs on July 1, 2026.</p>
     <p><strong>Percent of residents.</strong> SNAP recipients and Census's
     poverty count, each divided by Census's July 1 population estimate for that
     year. Census rebased its estimates on the 2020 census, so 2019 to 2020 has a
@@ -440,7 +448,8 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     }
     const stf = f.slice(0, 2), pt = partyOf(stf, y);
     if (pt) add('div', 'sub', (isState ? '' : stBy.get(stf).n + ': ') + PARTY[pt] + ` in ${Math.min(y, YRS[YRS.length - 1])}.`);
-    const BBNOTE = { '05': 'Broad eligibility: income limit 165% of poverty for elderly or disabled households, 130% for others (Nov 2026).',
+    const ENDED = 'No broad eligibility: 130% gross income limit; households with an elderly or disabled member have none (Nov 2026). Broad eligibility at a 130% limit ended July 1, 2026, by state law.';
+    const BBNOTE = { '16': ENDED, '18': ENDED, '05': 'Broad eligibility: income limit 165% of poverty for elderly or disabled households, 130% for others (Nov 2026).',
                      '36': 'Broad eligibility: income limit 200% of poverty for households with dependent-care costs, 150% for households with earnings (Nov 2026).' };
     if (isState) add('div', 'sub', BBNOTE[stf] || (stBy.get(stf).b ? `Broad eligibility, income limit ${stBy.get(stf).b}% of poverty (Nov 2026).`
       : 'No broad eligibility: 130% gross income limit; households with an elderly or disabled member have none (Nov 2026).'));
