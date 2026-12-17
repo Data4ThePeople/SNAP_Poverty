@@ -11,7 +11,13 @@ Since: 2026-12-15
 
 ## Decisions (Eric, December 15, 2026)
 
-- Both: a new post, and the old post's four Tableau embeds replaced by the new viz.
+- Both: a new post, and a refresh of the December 18, 2025 post (changed December 17, below).
+
+## Decisions (Eric, December 17, 2026)
+
+- The 2025 post stays up at its slug (snap-poverty-initiation). Its four Tableau embeds become static charts rebuilt per CHARTS.md "Rebuilding an older chart" (same 100% measure and years, images/v2/), plus a one-line pointer to the new post that Eric writes. The live explorer goes only in the new post.
+- The four 2025 viz pages: snap-state-map-viz keeps its URL and gets the explorer and its notes in place of the Tableau embed. snap-state-box-whisker, snap-county-heat-map and snap-county-box-whisker redirect to it, ideally with matching view settings (state map with trifecta filter; geo=county; view=spread) if Prismic redirects carry them. Eric makes the Prismic changes.
+- The Tableau Public workbooks stay up.
 - One explorer file, embedded twice (state map; county spread within each state).
 - Lead with state policy. Trifecta stays as a neutral filter, described in plain facts.
 - Denominator switches to people under 130% of poverty (method in DATASETS.md).
@@ -43,3 +49,4 @@ None.
 - 2026-12-15 Eric: keep the map colors; include the SNAP drop; add a play button and per-100,000 measures; hover card modeled on the 2025 Tableau card. Done. Spread embed is now 1280px.
 - 2026-12-15 Eric: per-100,000 measures switched to percent of residents. Static charts for the post built in charts/ (01 monthly SNAP, 02 state change Aug 2025 to Aug 2026, 03 national coverage, 04 coverage by BBCE rule, 05 state map), all pass the overlap check.
 - 2026-12-15 Independent tie-out done: states, US, 2026, trifectas, BBCE, chart CSVs all matched. Fixed: county code changes in AK (2007, 2008, 2014, 2019) and SD 2014; January 2019 dropped with February; wording (sources, CT note, hover coverage sentence, AR/NY BBCE, DC in chart text, chart 01 alt). Why check next.
+- 2026-12-17 Why check researched; numbered edits 1-13 sent to Eric, waiting on his picks. Plan for the 2025 post and viz pages decided (above). 2025 Tableau extracts compared row by row with the rebuild (TIEOUT A2): states match except 2019 and 18 trifecta cells the 2025 table had wrong; counties differ by the July-to-annual scaling; scaling outliers (A22) open for Eric.

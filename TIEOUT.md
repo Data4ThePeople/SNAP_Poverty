@@ -17,7 +17,7 @@ county counts unless noted). Status: match, differs, or open.
 | A5 | 2023: half the states under 100% | 25 of 50 | match |
 | A6 | 2023: 17 states under 80% | 16 (the post's own bar chart shows 16) | differs: text slip in 2025 post |
 | A7 | 2023: 7 states under 70% | 7 | match |
-| A8 | SNAP in divided states: 21.6M of 41.5M (2010) | 21.3M of 41.5M | differs by 0.3M: likely one state coded differently in the hand-built 2025 trifecta table; open |
+| A8 | SNAP in divided states: 21.6M of 41.5M (2010) | 21.3M of 41.5M | differs by 0.3M: the 2025 table coded Iowa 2010 as divided (it was a Democratic trifecta); see A16 |
 | A9 | 12.1M of 45.2M (2011); 8.2M of 41.7M (2023) | 12.1M of 45.2M; 8.2M of 41.7M | match |
 | A10 | 2022: 1,971 of 3,142 counties under 100% (63%) | 1,972 of 3,143 (62.7%) unscaled; 2,023 of 3,143 scaled | differs by 1 county unscaled (file vintage); scaling moves it more |
 | A11 | Miami-Dade 2022: 158.4%; 381,423 in poverty; 604,250 on SNAP | 158.4%; 381,423; 604,250 (unscaled); 154.2% scaled | match unscaled |
@@ -25,6 +25,22 @@ county counts unless noted). Status: match, differs, or open.
 | A13 | Miami-Dade highest of counties with more than 100,000 in poverty | yes (Milwaukee 154.0%, Suffolk 153.5% next) | match |
 | A14 | Florida 2022 without Miami-Dade: 97% | 96.6% the 2025 way (state total minus county value, two sources); 100.0% from county sums alone; 97.3% scaled | open: the result depends on mixing sources; the gap to 100% is within the county-file noise |
 | A15 | 2022: 12% of Democratic-trifecta and 44% of Republican-trifecta counties under 75% | 12.4%, 44.4% | match |
+
+## A2. The 2025 Tableau data, row by row (100% measure)
+
+The four 2025 workbooks were downloaded from Tableau Public and their data
+extracts read in full (`data/raw/old_tableau/`, `scripts/compare_2025.py`).
+States: 1,100 state-years, 2003 to 2024. Counties: 65,967 county-years, 2003 to 2023.
+
+| # | Check | Result | Status |
+|---|---|---|---|
+| A16 | Trifecta, 1,100 state-years | 18 differ. The 2025 table had Iowa 2007-2010, Louisiana 2004-2007, Oklahoma 2003-2004, New Hampshire 2003-2004 and Nevada 2015-2016 as divided (all were one-party trifectas), and Kansas 2003-2006 as Republican (a Democratic governor, so divided). The rebuild (Ballotpedia) is right in all 18. | 2025 table wrong |
+| A17 | State poverty counts | all 1,100 identical | match |
+| A18 | State coverage | identical except 2019 (46 states, the January and February 2019 drop; Washington -10.3 pts, Michigan -8.2, Vermont -7.7, Delaware -1.2, the rest under 1 pt) and Maryland 2023 (+0.5 pt, FNS revised the counts) | explained |
+| A19 | SNAP as % of residents | the 2025 denominator ran 2.7% below the Census July 1 population (median), so the 2025 percentages ran about 0.3 pt higher | method change |
+| A20 | County poverty and July SNAP counts | identical, except Kalawao (2025 had 0 in poverty, the rebuild leaves it blank) and 6 county-years in AK and SD that were blank in 2025 and are filled by the county code fix (B12) | match |
+| A21 | County coverage | the rebuild scales July counts to the state calendar-year average; the 2025 work used July as is. Median change 2.1 pts; 2,113 county-years move 10 pts or more. Counties under 100% change by -167 (2017) to +419 (2009). | method change |
+| A22 | State-years where scaling moves every county 15% or more | LA 2005 (+37%), MS 2005 (+17%), LA 2008 (+15%): hurricane disaster SNAP after July. MO 2007 (-22%), MO 2006 (-18%), ID 2009, UT 2008, RI 2009, AK 2022 (-15% to -16%): county July totals well above the state's yearly average; cause not found | open, for Eric |
 
 ## B. Method checks
 
