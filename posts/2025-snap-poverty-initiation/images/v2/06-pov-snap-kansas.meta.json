@@ -1,0 +1,11 @@
+{
+  "title": "Poverty and SNAP as a percent of population, Kansas",
+  "caption": "Kansas, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service",
+  "source_ids": [],
+  "alt": "Line chart for Kansas, 2003 to 2023. The share of people in poverty went from 10.4% to 11.2%, and the share on SNAP from 6.1% to 6.5%. SNAP stays below poverty in every year.",
+  "width": "column",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}

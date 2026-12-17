@@ -1,0 +1,11 @@
+{
+  "title": "SNAP coverage of the poverty population, Florida, 2022",
+  "caption": "People on SNAP in July as a percent of people in poverty, 2022. Orange is under 100%, blue is 100% or more.",
+  "source": "U.S. Census Bureau (SAIPE and SAIPE model inputs)",
+  "source_ids": [],
+  "alt": "Map of Florida's 67 counties colored by SNAP coverage of the poverty population in 2022. 34 counties are under 100%. Miami-Dade, at the southern tip, is 158.4%, among the highest in the state.",
+  "width": "column",
+  "data_through": "2022",
+  "cadence": "yearly",
+  "method_link": null
+}

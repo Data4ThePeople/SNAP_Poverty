@@ -1,0 +1,11 @@
+{
+  "title": "SNAP coverage of the poverty population by state, 2003",
+  "caption": "People on SNAP as a percent of people in poverty, 2003. The line marks 100%.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service",
+  "source_ids": [],
+  "alt": "Bar chart of SNAP coverage of the poverty population by state in 2003, sorted from highest to lowest. Maine is highest at 98.8% and California lowest at 35.8%. 50 of 50 states are under 100%. Bars are blue at 100% or more and orange below it.",
+  "width": "column",
+  "data_through": "2003",
+  "cadence": "yearly",
+  "method_link": null
+}

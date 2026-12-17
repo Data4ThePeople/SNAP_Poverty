@@ -1,0 +1,11 @@
+{
+  "title": "Poverty and SNAP as a percent of population, Massachusetts",
+  "caption": "Massachusetts, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service",
+  "source_ids": [],
+  "alt": "Line chart for Massachusetts, 2003 to 2023. The share of people in poverty went from 9.5% to 10.5%, and the share on SNAP from 4.9% to 16.1%. SNAP first matched or passed poverty in 2009.",
+  "width": "column",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}

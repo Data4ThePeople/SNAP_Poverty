@@ -1,0 +1,11 @@
+{
+  "title": "SNAP coverage of the poverty population by state, 2023",
+  "caption": "People on SNAP as a percent of people in poverty, 2023. Orange is under 100%, blue is 100% or more.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service",
+  "source_ids": [],
+  "alt": "Map of SNAP coverage of the poverty population by state in 2023. 25 of 50 states are under 100%, shown in orange, mostly in the Plains, the Mountain West and the South. Wyoming is lowest at 49.5%. Massachusetts (153.8%) and Oregon (146.0%) are highest.",
+  "width": "wide",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}

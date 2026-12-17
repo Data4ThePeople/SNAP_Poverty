@@ -1,0 +1,11 @@
+{
+  "title": "Poverty and SNAP as a percent of population, California",
+  "caption": "California, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service",
+  "source_ids": [],
+  "alt": "Line chart for California, 2003 to 2023. The share of people in poverty went from 13.7% to 12.0%, and the share on SNAP from 4.9% to 13.7%. SNAP first matched or passed poverty in 2022.",
+  "width": "column",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}

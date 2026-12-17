@@ -1,0 +1,1396 @@
+{
+  "page_title": "SNAP Coverage of People in or Near Poverty, by State and County: An Interactive Map, 2003 to 2026",
+  "page_subtitle": "A free, interactive map comparing the number of people on SNAP with the number of people under 130% of the poverty line, for every state since 2005 and every county since 2009, with the earlier poverty-line measure back to 2003.",
+  "published_date": "2025-12-18",
+  "updated_date": "2025-12-18",
+  "make_this_main_post": false,
+  "slices": [
+    {
+      "slice_type": "html_embed",
+      "slice_label": null,
+      "variation": "fullWidth",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "html_content": [
+          {
+            "type": "preformatted",
+            "text": "<style>html,body{margin:0;padding:0;overflow:hidden}iframe{display:block}</style><iframe src=\"https://data4thepeople.github.io/SNAP_Poverty/dist/?v=20261217\" width=\"100%\" height=\"1280\" loading=\"lazy\" style=\"border:0\" title=\"SNAP coverage of people in or near poverty, by state and county: interactive map, 2003 to 2026\"></iframe>",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ],
+        "embed_height": "1280px"
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "40px"
+      }
+    },
+    {
+      "slice_type": "highlited_page_blurb",
+      "slice_label": null,
+      "variation": "noTitle",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Open the full visualization for the full notes and a table of every number.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 27,
+                "type": "strong"
+              },
+              {
+                "start": 0,
+                "end": 27,
+                "type": "hyperlink",
+                "data": {
+                  "link_type": "Web",
+                  "url": "https://data4thepeople.github.io/SNAP_Poverty/dist/",
+                  "target": "_blank"
+                }
+              },
+              {
+                "start": 28,
+                "end": 75,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "Purpose",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "paragraph",
+            "text": "In December 2025, we published Has America given up fighting the War on Poverty? with four separate interactive maps and charts. They compared the number of people on SNAP with the number of people living in poverty, state by state and county by county. This page replaces all four with one map, built from newer data.",
+            "spans": [
+              {
+                "start": 31,
+                "end": 80,
+                "type": "hyperlink",
+                "data": {
+                  "link_type": "Web",
+                  "url": "https://www.data4thepeople.com/p/snap-poverty-initiation",
+                  "target": "_blank"
+                }
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "The new map changes what it compares against. SNAP's gross income limit for most households is 130% of the poverty line, not 100%. So the map now divides the number of people on SNAP by the number of people under 130% of the poverty line. The earlier measure, people under the poverty line itself, is still one click away, so you can compare the two.",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "The map covers every state from 2005 to 2025 and every county from 2009 to 2024 on the 130% measure, and back to 2003 on the poverty-line measure. It also shows SNAP and poverty as a percent of all residents, with SNAP counts for states through August 2026. It is free to use and needs no sign-in, and the data and code are on GitHub.",
+            "spans": [
+              {
+                "start": 327,
+                "end": 333,
+                "type": "hyperlink",
+                "data": {
+                  "link_type": "Web",
+                  "url": "https://github.com/Data4ThePeople/SNAP_Poverty",
+                  "target": "_blank"
+                }
+              }
+            ],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "highlited_page_blurb",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "title": "Read this first",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "This is not the share of eligible people who get SNAP. SNAP serves some people above 130% of the poverty line: 43 states and DC used broad eligibility rules at the end of 2025, with income limits up to 200%. Some people under 130% cannot get SNAP, because of asset limits, rules for many noncitizens, and rules for most college students. A state above 100% is not necessarily serving everyone in need, and a state below 100% is not necessarily turning eligible people away. County poverty figures are model estimates with wide margins in small counties.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "Using the visualization",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "highlited_page_blurb",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "title": "Observe",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "First, look at the map. Each state or county is colored by its coverage for the year shown: the number of people on SNAP, averaged over the year, as a percent of the number of people under 130% of the poverty line.",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Dark orange is under 50%",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Orange is 50% to 75%",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Light orange is 75% to 95%",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Gray is 95% to 105%, about one person on SNAP for each person under the line",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Light blue is 105% to 125%",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Blue is 125% or more",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "30px"
+      }
+    },
+    {
+      "slice_type": "highlited_page_blurb",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "title": "Hover",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Next, hover over or tap any state or county. A card shows:",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "o-list-item",
+            "text": "The percent of residents living in poverty and the percent receiving SNAP that year",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "o-list-item",
+            "text": "Coverage on the 130% measure and on the poverty-line measure",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "o-list-item",
+            "text": "Census's poverty count and its 90% range",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "o-list-item",
+            "text": "Which party held the governor's office and both chambers of the legislature",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "o-list-item",
+            "text": "For a state, its broad eligibility rule",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "o-list-item",
+            "text": "A small chart of poverty and SNAP as a percent of residents, every year",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Click a place to keep its card open. In the county map, clicking a county zooms to its state.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "30px"
+      }
+    },
+    {
+      "slice_type": "highlited_page_blurb",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "title": "Filter and play",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Last, use the controls above the map.",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "States or Counties switches the map between the two.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Counties in each state replaces the map with a chart: one row per state, one dot per county, so you can see how far apart counties in the same state are.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 22,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Year picks a year. Play years steps through every year, one per second.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 4,
+                "type": "strong"
+              },
+              {
+                "start": 19,
+                "end": 29,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Measure switches between coverage at the 130% line, coverage at the poverty line, SNAP as a percent of residents, and poverty as a percent of residents.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 7,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "State government shows only states with a Democratic trifecta, a Republican trifecta or a divided government that year.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 16,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Find a state or county jumps to a place by name.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 22,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "What it shows right now",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "In 2025, an average of 41.3 million people were on SNAP each month in the 50 states and DC, and 53.1 million people lived under 130% of the poverty line. That puts national coverage at 77.7%, the highest since the 130% measure starts in 2005. Coverage on the poverty-line measure was 105.2%.",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Coverage was under 100% in 46 states. It was lowest in Wyoming (35.9%), Arkansas (38.8%) and Utah (42.4%), and highest in Oregon (119.2%) and Massachusetts (118.9%). In 2024, the latest year for counties, 2,908 of 3,143 counties were under 100%, and 939 were under 50%.",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Since then, the number of people on SNAP has fallen. It went from 41.4 million in August 2025 to 35.8 million in August 2026, a drop of 13.4%, and it fell in every state. Arizona fell the most, by 48.8%. These counts are preliminary. Census's poverty estimates for 2026 come out in December 2027, so the map shows 2026 only as SNAP as a percent of residents: 10.8% from January to August, down from 12.1% in 2025.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "What this page is",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "paragraph",
+            "text": "Every chart we publish should be something you can check, question and rebuild yourself. This page gives a short summary of how we built this one. The full documentation, with every source, definition and check, is in the public repository: DATASETS.md.",
+            "spans": [
+              {
+                "start": 241,
+                "end": 252,
+                "type": "hyperlink",
+                "data": {
+                  "link_type": "Web",
+                  "url": "https://github.com/Data4ThePeople/SNAP_Poverty/blob/main/DATASETS.md",
+                  "target": "_blank"
+                }
+              }
+            ],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "The data sources",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "paragraph",
+            "text": "SNAP participation, USDA Food and Nutrition Service. People on SNAP in each state, every month, from the national data tables.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 52,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "County SNAP counts, Census Bureau. The July count of people on SNAP in each county, from the input files for Census's poverty estimates.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 34,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Small Area Income and Poverty Estimates (SAIPE), Census Bureau. The number of people in poverty in every state and county, each year from 2003.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 63,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "American Community Survey, Census Bureau. The ratio of people under 130% of the poverty line to people under 100%, which turns the poverty count into a 130% count.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 41,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Population estimates and boundary files, Census Bureau. Residents on July 1 of each year, and the state and county shapes.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 55,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Broad eligibility rules, USDA. The Food and Nutrition Service's broad eligibility chart and the Economic Research Service's SNAP Policy Database.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 30,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "State government, Ballotpedia. Party control of the governor's office and the legislature, each year.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 30,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "How we built it, in short",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "list-item",
+            "text": "Coverage. People on SNAP, averaged over the calendar year, divided by the number of people under 130% of the poverty line. The 130% count is Census's poverty count times the survey's ratio of people under 130% to people under 100%. States use the one-year survey; counties use the five-year survey, so the 130% measure starts in 2005 for states and 2009 for counties.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 9,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Counties. County SNAP counts are for July. We scale each state's counties so they add up to the state's yearly average, so the county and state maps agree.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 9,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "2019. During the partial federal government shutdown, most February 2019 benefits were issued early, in January, and USDA's counts for both months are distorted. The 2019 average uses the other 10 months.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 5,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Percent of residents. SNAP recipients and Census's poverty count, each divided by Census's July 1 population estimate.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 21,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "We check the numbers. A script recomputes every number from the source files. A separate check, written from scratch without our code, pulled the data again and compared its results with the map. We also compared the map with the data behind our 2025 maps, row by row. The results and every difference are in TIEOUT.md.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 21,
+                "type": "strong"
+              },
+              {
+                "start": 309,
+                "end": 318,
+                "type": "hyperlink",
+                "data": {
+                  "link_type": "Web",
+                  "url": "https://github.com/Data4ThePeople/SNAP_Poverty/blob/main/TIEOUT.md",
+                  "target": "_blank"
+                }
+              }
+            ],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "Updating",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "paragraph",
+            "text": "Census releases new poverty estimates each December, and USDA posts SNAP counts each month. We plan to add 2026 coverage when Census releases its 2026 estimates in December 2027.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "Honest notes and limitations",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "paragraph",
+            "text": "These are the main limits. The full list is in DATASETS.md and under \"Notes and disclaimers\" at the bottom of the map.",
+            "spans": [
+              {
+                "start": 47,
+                "end": 58,
+                "type": "hyperlink",
+                "data": {
+                  "link_type": "Web",
+                  "url": "https://github.com/Data4ThePeople/SNAP_Poverty/blob/main/DATASETS.md",
+                  "target": "_blank"
+                }
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Coverage is not a participation rate. See \"Read this first\" above. USDA publishes its own estimate of the share of eligible people who get SNAP, by state, most recently for 2022.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 37,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "County poverty figures are estimates. In small counties the 90% range can be wide, and the card shows it.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 37,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "County SNAP counts are for one month. In most years, scaling them to the state's yearly average changes a county's coverage by a few points. In nine state-years it moves every county in the state by 15% or more: Louisiana 2005 and 2008 and Mississippi 2005, after hurricanes; and Missouri 2006 and 2007, Utah 2008, Idaho and Rhode Island 2009, and Alaska 2022.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 37,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Census changed its poverty model in 2005 and advises against comparing 2004 with 2005.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 40,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "Some counties are blank. Connecticut counties are blank in 2021, when the SNAP counts used the state's new planning regions and the poverty estimates still used the old counties. Kalawao County, Hawaii, has no poverty estimate.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 24,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          },
+          {
+            "type": "list-item",
+            "text": "2026 is preliminary and incomplete. It runs from January to August, and it is divided by the 2025 population.",
+            "spans": [
+              {
+                "start": 0,
+                "end": 35,
+                "type": "strong"
+              }
+            ],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "Reproduce it yourself",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "paragraph",
+            "text": "The code, the data and the full method are at our public GitHub repository. Every step is in the scripts, in order. If you get a different number from us, tell us, and we will look.",
+            "spans": [
+              {
+                "start": 46,
+                "end": 74,
+                "type": "hyperlink",
+                "data": {
+                  "link_type": "Web",
+                  "url": "https://github.com/Data4ThePeople/SNAP_Poverty",
+                  "target": "_blank"
+                }
+              }
+            ],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "divider_dots",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {}
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading2",
+            "text": "Common questions",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "5px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "What share of people near poverty get SNAP in my state?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Hover over your state on the map. The card shows the number of people on SNAP as a percent of the number of people under 130% of the poverty line, and as a percent of the number under the poverty line itself. Neither is the share of eligible people who get SNAP, because SNAP's rules include some people above 130% and leave out some below it.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "Which states have the lowest SNAP coverage?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "In 2025, Wyoming (35.9%), Arkansas (38.8%) and Utah (42.4%), measured against people under 130% of the poverty line.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "Which states have the highest SNAP coverage?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "In 2025, Oregon (119.2%) and Massachusetts (118.9%). A number over 100% means more people got SNAP than lived under 130% of the poverty line. That can happen in states whose broad eligibility rules let households up to 200% of the poverty line qualify.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "How many people are on SNAP?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "An average of 41.3 million people a month in 2025, in the 50 states and DC. In August 2026 the count was 35.8 million, according to USDA's preliminary figures.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "Why use 130% of the poverty line?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "It is SNAP's federal gross income limit for most households. Our 2025 maps used the poverty line itself, because we had not found a reliable count of people under 130%. The map still shows that measure.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "What is broad eligibility?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "A choice states make. It lets households qualify for SNAP through a small benefit paid for with federal welfare (TANF) or related state funds, which lets a state raise SNAP's gross income limit and drop or raise its asset limit. At the end of 2025, 43 states and DC used it. Idaho and Indiana ended theirs on July 1, 2026.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "Why are some counties blank?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Connecticut counties are blank in 2021 because the SNAP counts and the poverty estimates use different county lines that year. Kalawao County, Hawaii, has no poverty estimate in any year, and two other counties are blank for a single year.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "Where does the data come from?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "SNAP counts come from the USDA Food and Nutrition Service and the Census Bureau. Poverty counts come from the Census Bureau's Small Area Income and Poverty Estimates and American Community Survey. Party control comes from Ballotpedia.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "slice_type": "spacer",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "spacer_value": "20px"
+      }
+    },
+    {
+      "slice_type": "paragarph_text",
+      "slice_label": null,
+      "variation": "default",
+      "version": "initial",
+      "items": [],
+      "primary": {
+        "paragraph_text": [
+          {
+            "type": "heading3",
+            "text": "Is the map free to use?",
+            "spans": [],
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "text": "Yes. It is free to use and needs no sign-in.",
+            "spans": [],
+            "direction": "ltr"
+          }
+        ]
+      }
+    }
+  ],
+  "schema": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"Dataset\",\n      \"@id\": \"https://www.data4thepeople.com/p/snap-state-map-viz#dataset\",\n      \"name\": \"SNAP Coverage of People in or Near Poverty, by State and County: An Interactive Map, 2003 to 2026\",\n      \"description\": \"\",\n      \"url\": \"https://www.data4thepeople.com/p/snap-state-map-viz\",\n      \"license\": \"https://www.data4thepeople.com/terms-of-use\",\n      \"isAccessibleForFree\": true,\n      \"creator\": {\n        \"@type\": \"Person\",\n        \"name\": \"Eric Pachman\",\n        \"url\": \"https://www.data4thepeople.com/authors/eric-pachman\"\n      },\n      \"publisher\": {\n        \"@type\": \"Organization\",\n        \"name\": \"Data 4 The People\",\n        \"url\": \"https://data4thepeople.com\"\n      },\n      \"inLanguage\": \"en-US\",\n      \"datePublished\": \"2025-12-18T07:00:00-04:00\",\n      \"dateModified\": \"2025-12-18T07:00:00-04:00\"\n    },\n    {\n      \"@type\": \"WebPage\",\n      \"@id\": \"https://www.data4thepeople.com/p/snap-state-map-viz\",\n      \"url\": \"https://www.data4thepeople.com/p/snap-state-map-viz\",\n      \"name\": \"\",\n      \"description\": \"\",\n      \"isPartOf\": {\n        \"@type\": \"WebSite\",\n        \"name\": \"Data 4 The People\",\n        \"url\": \"https://www.data4thepeople.com\"\n      },\n      \"about\": {\n        \"@id\": \"https://www.data4thepeople.com/p/snap-state-map-viz#dataset\"\n      },\n      \"inLanguage\": \"en-US\",\n      \"datePublished\": \"2025-12-18T07:00:00-04:00\",\n      \"dateModified\": \"2025-12-18T07:00:00-04:00\"\n    },\n    {\n      \"@type\": \"FAQPage\",\n      \"@id\": \"https://www.data4thepeople.com/p/snap-state-map-viz#faq\",\n      \"mainEntity\": [\n        {\n          \"@type\": \"Question\",\n          \"name\": \"What share of people near poverty get SNAP in my state?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Hover over your state on the map. The card shows the number of people on SNAP as a percent of the number of people under 130% of the poverty line, and as a percent of the number under the poverty line itself. Neither is the share of eligible people who get SNAP, because SNAP's rules include some people above 130% and leave out some below it.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Which states have the lowest SNAP coverage?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"In 2025, Wyoming (35.9%), Arkansas (38.8%) and Utah (42.4%), measured against people under 130% of the poverty line.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Which states have the highest SNAP coverage?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"In 2025, Oregon (119.2%) and Massachusetts (118.9%). A number over 100% means more people got SNAP than lived under 130% of the poverty line. That can happen in states whose broad eligibility rules let households up to 200% of the poverty line qualify.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"How many people are on SNAP?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"An average of 41.3 million people a month in 2025, in the 50 states and DC. In August 2026 the count was 35.8 million, according to USDA's preliminary figures.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Why use 130% of the poverty line?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"It is SNAP's federal gross income limit for most households. Our 2025 maps used the poverty line itself, because we had not found a reliable count of people under 130%. The map still shows that measure.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"What is broad eligibility?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"A choice states make. It lets households qualify for SNAP through a small benefit paid for with federal welfare (TANF) or related state funds, which lets a state raise SNAP's gross income limit and drop or raise its asset limit. At the end of 2025, 43 states and DC used it. Idaho and Indiana ended theirs on July 1, 2026.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Why are some counties blank?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Connecticut counties are blank in 2021 because the SNAP counts and the poverty estimates use different county lines that year. Kalawao County, Hawaii, has no poverty estimate in any year, and two other counties are blank for a single year.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Where does the data come from?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"SNAP counts come from the USDA Food and Nutrition Service and the Census Bureau. Poverty counts come from the Census Bureau's Small Area Income and Poverty Estimates and American Community Survey. Party control comes from Ballotpedia.\"\n          }\n        },\n        {\n          \"@type\": \"Question\",\n          \"name\": \"Is the map free to use?\",\n          \"acceptedAnswer\": {\n            \"@type\": \"Answer\",\n            \"text\": \"Yes. It is free to use and needs no sign-in.\"\n          }\n        }\n      ]\n    },\n    {\n      \"@type\": \"BreadcrumbList\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"Home\",\n          \"item\": \"https://www.data4thepeople.com\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"SNAP Coverage of People in or Near Poverty, by State and County: An Interactive Map, 2003 to 2026\",\n          \"item\": \"https://www.data4thepeople.com/p/snap-state-map-viz\"\n        }\n      ]\n    }\n  ]\n}"
+}

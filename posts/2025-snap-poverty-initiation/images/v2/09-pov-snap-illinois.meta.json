@@ -1,0 +1,11 @@
+{
+  "title": "Poverty and SNAP as a percent of population, Illinois",
+  "caption": "Illinois, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service",
+  "source_ids": [],
+  "alt": "Line chart for Illinois, 2003 to 2023. The share of people in poverty went from 11.4% to 11.6%, and the share on SNAP from 7.8% to 16.3%. SNAP first matched or passed poverty in 2012.",
+  "width": "column",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}
