@@ -1,118 +1,200 @@
 ---
-title: SNAP Coverage of the Poverty Population by State
-subtitle: An interactive heat map showing SNAP coverage in your state
+title: "SNAP Coverage of People in or Near Poverty, by State and County: An Interactive Map, 2003 to 2026"
+subtitle: A free, interactive map comparing the number of people on SNAP with the number of people under 130% of the poverty line, for every state since 2005 and every county since 2009, with the earlier poverty-line measure back to 2003.
 slug: snap-state-map-viz
 prismic_id: aTwh_BIAACQAgmoN
 date: 2025-12-18
-updated: 2026-02-01
-meta_title: SNAP Coverage of the Poverty Population by State
-description: An interactive heat map showing SNAP coverage in your state
-hero: images/statemapvizpicture.png
+section: Visualization
+hero: images/snap-state-map-viz-hero-1680x1080.png
+hero_alt:
+meta_title:
+description:
+keywords:
+schema_type: dataset
+drop_cap: false
+heading_spacer: 20px
+caption_spacer: 20px
+dividers: false
 ---
 
-# SNAP Coverage of the Poverty Population by State
+# SNAP Coverage of People in or Near Poverty, by State and County: An Interactive Map, 2003 to 2026
 
-::: blurb-full
-*This post includes an interactive data visualization, which is best viewed on a computer or tablet. However, if you must use your phone, at least turn it landscape.*
+<iframe src="https://data4thepeople.github.io/SNAP_Poverty/dist/?v=20261217" width="100%" height="1280" loading="lazy" style="border:0" title="SNAP coverage of people in or near poverty, by state and county: interactive map, 2003 to 2026"></iframe>
+
+::: spacer 40px
+
+::: blurb
+**[Open the full visualization](https://data4thepeople.github.io/SNAP_Poverty/dist/)** **for the full notes and a table of every number.**
 :::
 
-::: divider
+::: spacer
 
-::: tableau State-levelSNAPParticipationHeatMap/Dashboard1
+## Purpose
 
-::: divider
+::: spacer 5px
 
-## How to use
+In December 2025, we published [Has America given up fighting the War on Poverty?](https://www.data4thepeople.com/p/snap-poverty-initiation) with four separate interactive maps and charts. They compared the number of people on SNAP with the number of people living in poverty, state by state and county by county. This page replaces all four with one map, built from newer data.
+
+The new map changes what it compares against. SNAP's gross income limit for most households is 130% of the poverty line, not 100%. So the map now divides the number of people on SNAP by the number of people under 130% of the poverty line. The earlier measure, people under the poverty line itself, is still one click away, so you can compare the two.
+
+The map covers every state from 2005 to 2025 and every county from 2009 to 2024 on the 130% measure, and back to 2003 on the poverty-line measure. It also shows SNAP and poverty as a percent of all residents, with SNAP counts for states through August 2026. It is free to use and needs no sign-in, and the data and code are on [GitHub](https://github.com/Data4ThePeople/SNAP_Poverty).
+
+::: blurb Read this first
+This is not the share of eligible people who get SNAP. SNAP serves some people above 130% of the poverty line: 43 states and DC used broad eligibility rules at the end of 2025, with income limits up to 200%. Some people under 130% cannot get SNAP, because of asset limits, rules for many noncitizens, and rules for most college students. A state above 100% is not necessarily serving everyone in need, and a state below 100% is not necessarily turning eligible people away. County poverty figures are model estimates with wide margins in small counties.
+:::
+
+::: spacer
+
+## Using the visualization
 
 ::: spacer 5px
 
 ::: blurb Observe
-First, just observe the visualization.
+First, look at the map. Each state or county is colored by its coverage for the year shown: the number of people on SNAP, averaged over the year, as a percent of the number of people under 130% of the poverty line.
 
-The color scale shows the SNAP Coverage of the Poverty Population, which I calculate by dividing the Number of People receiving SNAP benefits (from the USDA) by the Estimated Number of People living in Poverty (from the SAIPE dataset at Census.gov). Note that the color scale is divided into equal 25 point increments from a minimum of 25% to a maximum of 150%. 
-
-- Red is a rate between 25% and 50%
-- Orange is a rate between 50% and 75%
-- Yellow is a rate between 75% and 100%
-- Light green is a rate between 100% and 125%
-- Dark green is a rate between 125% and 150%
+- Dark orange is under 50%
+- Orange is 50% to 75%
+- Light orange is 75% to 95%
+- Gray is 95% to 105%, about one person on SNAP for each person under the line
+- Light blue is 105% to 125%
+- Blue is 125% or more
 :::
 
 ::: spacer 30px
 
 ::: blurb Hover
-Next, hover over any state to bring up a tooltip showing several statistics on SNAP and poverty in that state. The tooltip will show:
+Next, hover over or tap any state or county. A card shows:
 
-1. The percentage of the state's population living in poverty
-1. The percentage of the state's population receiving SNAP benefits
-1. The SNAP Coverage of the Poverty Population
-1. A historical trend chart showing the comparison of #1 and #2 from 2003 to 2023
+1. The percent of residents living in poverty and the percent receiving SNAP that year
+1. Coverage on the 130% measure and on the poverty-line measure
+1. Census's poverty count and its 90% range
+1. Which party held the governor's office and both chambers of the legislature
+1. For a state, its broad eligibility rule
+1. A small chart of poverty and SNAP as a percent of residents, every year
+
+Click a place to keep its card open. In the county map, clicking a county zooms to its state.
 :::
 
 ::: spacer 30px
 
-::: blurb Filter
-Last, there are two filters you can use.
+::: blurb Filter and play
+Last, use the controls above the map.
 
-To see Hawaii or Alaska, use the "Continental U.S. / Alaska / Hawaii" dropdown filter.
-
-To change the visualization to display SNAP Coverage of the Poverty Population rates for different years, use the "Select Year" slider filter.
+- **States or Counties** switches the map between the two.
+- **Counties in each state** replaces the map with a chart: one row per state, one dot per county, so you can see how far apart counties in the same state are.
+- **Year** picks a year. **Play years** steps through every year, one per second.
+- **Measure** switches between coverage at the 130% line, coverage at the poverty line, SNAP as a percent of residents, and poverty as a percent of residents.
+- **State government** shows only states with a Democratic trifecta, a Republican trifecta or a divided government that year.
+- **Find a state or county** jumps to a place by name.
 :::
 
-::: divider
+::: spacer
 
-## Methodology
+### What it shows right now
+
+In 2025, an average of 41.3 million people were on SNAP each month in the 50 states and DC, and 53.1 million people lived under 130% of the poverty line. That puts national coverage at 77.7%, the highest since the 130% measure starts in 2005. Coverage on the poverty-line measure was 105.2%.
+
+Coverage was under 100% in 46 states. It was lowest in Wyoming (35.9%), Arkansas (38.8%) and Utah (42.4%), and highest in Oregon (119.2%) and Massachusetts (118.9%). In 2024, the latest year for counties, 2,908 of 3,143 counties were under 100%, and 939 were under 50%.
+
+Since then, the number of people on SNAP has fallen. It went from 41.4 million in August 2025 to 35.8 million in August 2026, a drop of 13.4%, and it fell in every state. Arizona fell the most, by 48.8%. These counts are preliminary. Census's poverty estimates for 2026 come out in December 2027, so the map shows 2026 only as SNAP as a percent of residents: 10.8% from January to August, down from 12.1% in 2025.
+
+## What this page is
 
 ::: spacer 5px
 
-::: blurb Prepare the SNAP data
-1. Download the SNAP data from the [USDA](https://www.fns.usda.gov/pd/supplemental-nutrition-assistance-program-snap). The zip file is called "FY 69 through FY 25," and it is in the National and/or State Level Monthly and/or Annual Data section. 
-1. Stitch together the files and clean up all the blank rows to make the data readable by your data program of choice (I used Tableau). 
-1. Keep the "Participation Persons" data field. You will not need the other fields for the visualization. 
-1. Average all months of data for each state and year combination to get the annual average Participation Persons on SNAP for these two dimensions.
-:::
+Every chart we publish should be something you can check, question and rebuild yourself. This page gives a short summary of how we built this one. The full documentation, with every source, definition and check, is in the public repository: [DATASETS.md](https://github.com/Data4ThePeople/SNAP_Poverty/blob/main/DATASETS.md).
 
-::: spacer 30px
+## The data sources
 
-::: blurb Prepare the SAIPE poverty data
-1. Download the SAIPE State and County Estimates. [This link](https://www.census.gov/data/datasets/2023/demo/saipe/2023-state-and-county.html) will get you to the 2024 page. When on the page, download the file called, "US and All States and Counties.xls." 
-1. Navigate the SAIPE datasets to get all years back to 2003. You can also use an API to save time. 
-1. Clean-up all files to remove blank rows and ensure headers are the same. 
-1. Calculate the field "Year" by extracting the two-digit year from the middle of the File Path field. Make sure it is in date format. 
-1. Create a calculated field called "Location Type." Set it to "U.S." if the "County FIPS Code" is "000" and the "State FIPS Code" is "00." Set it to "State" if the "County FIPS Code" = "000." All other FIPS codes should be assigned to "County."
-1. Download the [2020 Census codes for State and State Equivalents reference file](https://www.census.gov/library/reference/code-lists/ansi.html#states) (scroll down to "State and State Equivalents" section)
-1. Join this file to the output of Step 5 by setting "StateFP" equal to "State FIPS Code." We are doing this to bring in full state names rather than working with just two-letter postal codes.
-1. Keep only "Location Type" = "State"
-1. Remove extra numerical data fields that are not needed. The only fields I kept were, "Poverty Estimate, All Ages" and "Poverty Percent ."
-:::
+::: spacer 5px
 
-::: spacer 30px
+**SNAP participation, USDA Food and Nutrition Service.** People on SNAP in each state, every month, from the national data tables.
 
-::: blurb Join poverty and SNAP data
-1. Join the SAIPE poverty DB with the SNAP DB on State Name. Important: before you do this, make sure there are no abbreviations in the SNAP DB. Fix these to the full state name in the raw data before you join. If you missed any, check the join to make sure that you have all 50 states.
-:::
+**County SNAP counts, Census Bureau.** The July count of people on SNAP in each county, from the input files for Census's poverty estimates.
 
-::: spacer 30px
+**Small Area Income and Poverty Estimates (SAIPE), Census Bureau.** The number of people in poverty in every state and county, each year from 2003.
 
-::: blurb Finalize database
-1. Create a calculated field called "SNAP Coverage of Poverty Population" by dividing "SNAP Participation Persons" by "Poverty Estimate, All Ages"
-1. Create a calculated field called "SNAP Percent of Population" and set equal to, "SNAP Participation Persons" / ("Poverty Estimate, All Ages" / "Poverty Percent")
-1. Remove any other extraneous fields to keep the final database nice and tidy and then output the database
-:::
+**American Community Survey, Census Bureau.** The ratio of people under 130% of the poverty line to people under 100%, which turns the poverty count into a 130% count.
 
-::: spacer 30px
+**Population estimates and boundary files, Census Bureau.** Residents on July 1 of each year, and the state and county shapes.
 
-::: blurb Create Tableau visualization
-*I'm assuming you know the basics of Tableau in these instructions*
+**Broad eligibility rules, USDA.** The Food and Nutrition Service's broad eligibility chart and the Economic Research Service's SNAP Policy Database.
 
-1. Connect Tableau desktop to the finished database
-1. Make sure "State Name" is a geographic data type
-1. Drag Longitude to columns and Latitude to rows
-1. Drag "State Name" to detail card
-1. Drag "SNAP Percent of Poverty Population" to the color card. Choose your color scheme. I used temperature diverging.
-1. Drag "Year" to the Filter pane. Make sure it is discrete data type (not continuous)
-1. Create a group using "State Name" with the 48 contiguous states grouped. Add this group to the Filter pane. 
-1. Create a new worksheet. Drag "Year" to columns (make sure it is continuous data type). Drag "Poverty Percent" to Rows. Change chart type to line chart. Drag "SNAP Percent" over the y-axis to add to chart. Format as you wish.
-1. Go back to the heat map. Click on the tooltip card. Add the data and text, and also the new historical trend chart created in Step 8.
-1. Add some flair! Add your logo, change color scheme... make it yours!
-:::
+**State government, Ballotpedia.** Party control of the governor's office and the legislature, each year.
+
+## How we built it, in short
+
+::: spacer 5px
+
+- **Coverage.** People on SNAP, averaged over the calendar year, divided by the number of people under 130% of the poverty line. The 130% count is Census's poverty count times the survey's ratio of people under 130% to people under 100%. States use the one-year survey; counties use the five-year survey, so the 130% measure starts in 2005 for states and 2009 for counties.
+- **Counties.** County SNAP counts are for July. We scale each state's counties so they add up to the state's yearly average, so the county and state maps agree.
+- **2019.** During the partial federal government shutdown, most February 2019 benefits were issued early, in January, and USDA's counts for both months are distorted. The 2019 average uses the other 10 months.
+- **Percent of residents.** SNAP recipients and Census's poverty count, each divided by Census's July 1 population estimate.
+- **We check the numbers.** A script recomputes every number from the source files. A separate check, written from scratch without our code, pulled the data again and compared its results with the map. We also compared the map with the data behind our 2025 maps, row by row. The results and every difference are in [TIEOUT.md](https://github.com/Data4ThePeople/SNAP_Poverty/blob/main/TIEOUT.md).
+
+## Updating
+
+::: spacer 5px
+
+Census releases new poverty estimates each December, and USDA posts SNAP counts each month. We plan to add 2026 coverage when Census releases its 2026 estimates in December 2027.
+
+## Honest notes and limitations
+
+::: spacer 5px
+
+These are the main limits. The full list is in [DATASETS.md](https://github.com/Data4ThePeople/SNAP_Poverty/blob/main/DATASETS.md) and under "Notes and disclaimers" at the bottom of the map.
+
+- **Coverage is not a participation rate.** See "Read this first" above. USDA publishes its own estimate of the share of eligible people who get SNAP, by state, most recently for 2022.
+- **County poverty figures are estimates.** In small counties the 90% range can be wide, and the card shows it.
+- **County SNAP counts are for one month.** In most years, scaling them to the state's yearly average changes a county's coverage by a few points. In nine state-years it moves every county in the state by 15% or more: Louisiana 2005 and 2008 and Mississippi 2005, after hurricanes; and Missouri 2006 and 2007, Utah 2008, Idaho and Rhode Island 2009, and Alaska 2022.
+- **Census changed its poverty model in 2005** and advises against comparing 2004 with 2005.
+- **Some counties are blank.** Connecticut counties are blank in 2021, when the SNAP counts used the state's new planning regions and the poverty estimates still used the old counties. Kalawao County, Hawaii, has no poverty estimate.
+- **2026 is preliminary and incomplete.** It runs from January to August, and it is divided by the 2025 population.
+
+## Reproduce it yourself
+
+::: spacer 5px
+
+The code, the data and the full method are at [our public GitHub repository](https://github.com/Data4ThePeople/SNAP_Poverty). Every step is in the scripts, in order. If you get a different number from us, tell us, and we will look.
+
+::: divider
+
+## Common questions
+
+::: spacer 5px
+
+### What share of people near poverty get SNAP in my state?
+
+Hover over your state on the map. The card shows the number of people on SNAP as a percent of the number of people under 130% of the poverty line, and as a percent of the number under the poverty line itself. Neither is the share of eligible people who get SNAP, because SNAP's rules include some people above 130% and leave out some below it.
+
+### Which states have the lowest SNAP coverage?
+
+In 2025, Wyoming (35.9%), Arkansas (38.8%) and Utah (42.4%), measured against people under 130% of the poverty line.
+
+### Which states have the highest SNAP coverage?
+
+In 2025, Oregon (119.2%) and Massachusetts (118.9%). A number over 100% means more people got SNAP than lived under 130% of the poverty line. That can happen in states whose broad eligibility rules let households up to 200% of the poverty line qualify.
+
+### How many people are on SNAP?
+
+An average of 41.3 million people a month in 2025, in the 50 states and DC. In August 2026 the count was 35.8 million, according to USDA's preliminary figures.
+
+### Why use 130% of the poverty line?
+
+It is SNAP's federal gross income limit for most households. Our 2025 maps used the poverty line itself, because we had not found a reliable count of people under 130%. The map still shows that measure.
+
+### What is broad eligibility?
+
+A choice states make. It lets households qualify for SNAP through a small benefit paid for with federal welfare (TANF) or related state funds, which lets a state raise SNAP's gross income limit and drop or raise its asset limit. At the end of 2025, 43 states and DC used it. Idaho and Indiana ended theirs on July 1, 2026.
+
+### Why are some counties blank?
+
+Connecticut counties are blank in 2021 because the SNAP counts and the poverty estimates use different county lines that year. Kalawao County, Hawaii, has no poverty estimate in any year, and two other counties are blank for a single year.
+
+### Where does the data come from?
+
+SNAP counts come from the USDA Food and Nutrition Service and the Census Bureau. Poverty counts come from the Census Bureau's Small Area Income and Poverty Estimates and American Community Survey. Party control comes from Ballotpedia.
+
+### Is the map free to use?
+
+Yes. It is free to use and needs no sign-in.
