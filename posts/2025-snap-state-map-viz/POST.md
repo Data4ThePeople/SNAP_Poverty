@@ -3,7 +3,7 @@ title: "SNAP Coverage of People in or Near Poverty, by State and County: An Inte
 subtitle: A free, interactive map comparing the number of people on SNAP with the number of people under 130% of the poverty line, for every state since 2005 and every county since 2009, with the earlier poverty-line measure back to 2003.
 slug: snap-state-map-viz
 prismic_id: aTwh_BIAACQAgmoN
-date: 2025-12-18
+date: 2026-12-18
 section: Visualization
 hero: images/snap-state-map-viz-hero-1680x1080.png
 hero_alt:
