@@ -1,0 +1,11 @@
+{
+  "title": "SNAP coverage of the poverty population by county and state, 2022",
+  "caption": "Each dot is a county, sized by its number of people in poverty and colored by the state's party control. Boxes show the middle half of each state's counties; states are sorted by their median county.",
+  "source": "U.S. Census Bureau (SAIPE and SAIPE model inputs); Ballotpedia",
+  "source_ids": [],
+  "alt": "Box plot of county SNAP coverage of the poverty population within each state in 2022, sorted by the median county. Oregon has the highest median county (151.1%) and South Dakota the lowest (40.2%). Most states have counties both above and below 100%.",
+  "width": "full",
+  "data_through": "2022",
+  "cadence": "yearly",
+  "method_link": null
+}

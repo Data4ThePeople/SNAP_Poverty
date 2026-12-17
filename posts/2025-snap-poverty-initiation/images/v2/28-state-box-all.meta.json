@@ -1,0 +1,11 @@
+{
+  "title": "State SNAP coverage of the poverty population, 2003 to 2023",
+  "caption": "Each dot is a state, colored by party control that year. Boxes show the middle half of states; the line in each box is the median.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service; Ballotpedia",
+  "source_ids": [],
+  "alt": "Box plot by year of SNAP coverage of the poverty population in the 50 states, 2003 to 2023, with each state colored by party control. The median state rose from 62.9% in 2003 to 99.9% in 2023.",
+  "width": "column",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}

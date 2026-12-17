@@ -1,0 +1,11 @@
+{
+  "title": "State SNAP coverage of the poverty population, divided governments",
+  "caption": "Each dot is a state with a divided government that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service; Ballotpedia",
+  "source_ids": [],
+  "alt": "Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a divided government. There were 28 such states in 2003, with a median of 64.1%, and 11 in 2023, with a median of 106.0%.",
+  "width": "column",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}

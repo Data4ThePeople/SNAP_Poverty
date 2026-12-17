@@ -1,0 +1,11 @@
+{
+  "title": "SNAP coverage of the poverty population by state, 2022",
+  "caption": "People on SNAP as a percent of people in poverty, 2022, colored by each state's party control. The line marks 100%.",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service; Ballotpedia",
+  "source_ids": [],
+  "alt": "Bar chart of SNAP coverage of the poverty population by state in 2022, colored by party control. Massachusetts is highest at 149.0% and Wyoming lowest at 47.4%. 19 of 23 Republican trifecta states and 1 of 14 Democratic trifecta states are under 100%.",
+  "width": "column",
+  "data_through": "2022",
+  "cadence": "yearly",
+  "method_link": null
+}

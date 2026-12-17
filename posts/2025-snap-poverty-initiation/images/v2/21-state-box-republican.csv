@@ -1,0 +1,396 @@
+date,value,series
+2003,75.4,Republican trifecta: Alaska
+2003,48.2,Republican trifecta: Colorado
+2003,47.9,Republican trifecta: Florida
+2003,52.8,Republican trifecta: Idaho
+2003,57.0,Republican trifecta: Montana
+2003,61.0,Republican trifecta: Nebraska
+2003,55.6,Republican trifecta: New Hampshire
+2003,62.1,Republican trifecta: North Dakota
+2003,73.6,Republican trifecta: Ohio
+2003,82.0,Republican trifecta: South Carolina
+2003,56.1,Republican trifecta: South Dakota
+2003,55.6,Republican trifecta: Texas
+2003,46.8,Republican trifecta: Utah
+2004,82.1,Republican trifecta: Alaska
+2004,52.8,Republican trifecta: Colorado
+2004,65.1,Republican trifecta: Florida
+2004,57.5,Republican trifecta: Idaho
+2004,62.7,Republican trifecta: Montana
+2004,66.8,Republican trifecta: Nebraska
+2004,58.3,Republican trifecta: New Hampshire
+2004,61.2,Republican trifecta: North Dakota
+2004,73.3,Republican trifecta: Ohio
+2004,81.1,Republican trifecta: South Carolina
+2004,55.3,Republican trifecta: South Dakota
+2004,64.3,Republican trifecta: Texas
+2004,50.4,Republican trifecta: Utah
+2005,81.0,Republican trifecta: Alaska
+2005,65.2,Republican trifecta: Florida
+2005,73.9,Republican trifecta: Georgia
+2005,50.1,Republican trifecta: Idaho
+2005,76.3,Republican trifecta: Indiana
+2005,89.1,Republican trifecta: Missouri
+2005,63.3,Republican trifecta: Nebraska
+2005,60.3,Republican trifecta: North Dakota
+2005,70.9,Republican trifecta: Ohio
+2005,82.0,Republican trifecta: South Carolina
+2005,56.5,Republican trifecta: South Dakota
+2005,65.9,Republican trifecta: Texas
+2005,52.7,Republican trifecta: Utah
+2006,80.1,Republican trifecta: Alaska
+2006,54.8,Republican trifecta: Florida
+2006,70.2,Republican trifecta: Georgia
+2006,49.0,Republican trifecta: Idaho
+2006,75.2,Republican trifecta: Indiana
+2006,85.8,Republican trifecta: Missouri
+2006,61.7,Republican trifecta: Nebraska
+2006,60.1,Republican trifecta: North Dakota
+2006,72.5,Republican trifecta: Ohio
+2006,81.6,Republican trifecta: South Carolina
+2006,57.2,Republican trifecta: South Dakota
+2006,65.0,Republican trifecta: Texas
+2006,47.8,Republican trifecta: Utah
+2007,58.5,Republican trifecta: Florida
+2007,71.8,Republican trifecta: Georgia
+2007,49.9,Republican trifecta: Idaho
+2007,88.7,Republican trifecta: Missouri
+2007,63.3,Republican trifecta: Nebraska
+2007,64.1,Republican trifecta: North Dakota
+2007,85.4,Republican trifecta: South Carolina
+2007,60.0,Republican trifecta: South Dakota
+2007,64.0,Republican trifecta: Texas
+2007,48.9,Republican trifecta: Utah
+2008,65.1,Republican trifecta: Florida
+2008,76.9,Republican trifecta: Georgia
+2008,57.2,Republican trifecta: Idaho
+2008,92.6,Republican trifecta: Missouri
+2008,65.2,Republican trifecta: Nebraska
+2008,69.3,Republican trifecta: North Dakota
+2008,89.4,Republican trifecta: South Carolina
+2008,65.3,Republican trifecta: South Dakota
+2008,71.6,Republican trifecta: Texas
+2008,54.4,Republican trifecta: Utah
+2009,82.6,Republican trifecta: Arizona
+2009,78.5,Republican trifecta: Florida
+2009,86.5,Republican trifecta: Georgia
+2009,68.9,Republican trifecta: Idaho
+2009,66.7,Republican trifecta: Nebraska
+2009,75.7,Republican trifecta: North Dakota
+2009,95.4,Republican trifecta: South Carolina
+2009,72.2,Republican trifecta: South Dakota
+2009,73.4,Republican trifecta: Texas
+2009,62.2,Republican trifecta: Utah
+2010,93.6,Republican trifecta: Arizona
+2010,97.0,Republican trifecta: Georgia
+2010,84.5,Republican trifecta: Idaho
+2010,74.3,Republican trifecta: Nebraska
+2010,74.6,Republican trifecta: North Dakota
+2010,100.0,Republican trifecta: South Carolina
+2010,85.2,Republican trifecta: South Dakota
+2010,84.4,Republican trifecta: Texas
+2010,72.3,Republican trifecta: Utah
+2011,104.1,Republican trifecta: Alabama
+2011,90.6,Republican trifecta: Arizona
+2011,98.8,Republican trifecta: Florida
+2011,99.0,Republican trifecta: Georgia
+2011,90.7,Republican trifecta: Idaho
+2011,88.6,Republican trifecta: Indiana
+2011,78.1,Republican trifecta: Kansas
+2011,98.3,Republican trifecta: Louisiana
+2011,136.3,Republican trifecta: Maine
+2011,113.4,Republican trifecta: Michigan
+2011,76.1,Republican trifecta: Nebraska
+2011,76.6,Republican trifecta: North Dakota
+2011,97.3,Republican trifecta: Ohio
+2011,96.9,Republican trifecta: Oklahoma
+2011,103.4,Republican trifecta: Pennsylvania
+2011,99.9,Republican trifecta: South Carolina
+2011,91.5,Republican trifecta: South Dakota
+2011,111.5,Republican trifecta: Tennessee
+2011,87.3,Republican trifecta: Texas
+2011,75.8,Republican trifecta: Utah
+2011,112.0,Republican trifecta: Wisconsin
+2011,56.5,Republican trifecta: Wyoming
+2012,101.7,Republican trifecta: Alabama
+2012,93.8,Republican trifecta: Arizona
+2012,105.4,Republican trifecta: Florida
+2012,104.5,Republican trifecta: Georgia
+2012,92.4,Republican trifecta: Idaho
+2012,92.8,Republican trifecta: Indiana
+2012,78.7,Republican trifecta: Kansas
+2012,106.9,Republican trifecta: Louisiana
+2012,135.3,Republican trifecta: Maine
+2012,108.1,Republican trifecta: Michigan
+2012,96.6,Republican trifecta: Mississippi
+2012,76.6,Republican trifecta: Nebraska
+2012,77.6,Republican trifecta: North Dakota
+2012,99.8,Republican trifecta: Ohio
+2012,96.6,Republican trifecta: Oklahoma
+2012,106.3,Republican trifecta: Pennsylvania
+2012,104.1,Republican trifecta: South Carolina
+2012,94.7,Republican trifecta: South Dakota
+2012,117.0,Republican trifecta: Tennessee
+2012,88.1,Republican trifecta: Texas
+2012,74.2,Republican trifecta: Utah
+2012,98.5,Republican trifecta: Virginia
+2012,113.8,Republican trifecta: Wisconsin
+2012,53.0,Republican trifecta: Wyoming
+2013,102.7,Republican trifecta: Alabama
+2013,124.9,Republican trifecta: Alaska
+2013,90.9,Republican trifecta: Arizona
+2013,108.8,Republican trifecta: Florida
+2013,106.1,Republican trifecta: Georgia
+2013,91.0,Republican trifecta: Idaho
+2013,91.7,Republican trifecta: Indiana
+2013,80.7,Republican trifecta: Kansas
+2013,102.9,Republican trifecta: Louisiana
+2013,106.6,Republican trifecta: Michigan
+2013,96.5,Republican trifecta: Mississippi
+2013,76.8,Republican trifecta: Nebraska
+2013,97.3,Republican trifecta: North Carolina
+2013,68.5,Republican trifecta: North Dakota
+2013,101.4,Republican trifecta: Ohio
+2013,99.9,Republican trifecta: Oklahoma
+2013,106.1,Republican trifecta: Pennsylvania
+2013,101.6,Republican trifecta: South Carolina
+2013,90.6,Republican trifecta: South Dakota
+2013,118.8,Republican trifecta: Tennessee
+2013,88.4,Republican trifecta: Texas
+2013,68.1,Republican trifecta: Utah
+2013,100.1,Republican trifecta: Virginia
+2013,113.6,Republican trifecta: Wisconsin
+2013,61.0,Republican trifecta: Wyoming
+2014,99.4,Republican trifecta: Alabama
+2014,104.6,Republican trifecta: Alaska
+2014,86.5,Republican trifecta: Arizona
+2014,110.3,Republican trifecta: Florida
+2014,105.2,Republican trifecta: Georgia
+2014,87.4,Republican trifecta: Idaho
+2014,90.7,Republican trifecta: Indiana
+2014,74.9,Republican trifecta: Kansas
+2014,96.6,Republican trifecta: Louisiana
+2014,105.4,Republican trifecta: Michigan
+2014,102.7,Republican trifecta: Mississippi
+2014,76.6,Republican trifecta: Nebraska
+2014,96.1,Republican trifecta: North Carolina
+2014,67.5,Republican trifecta: North Dakota
+2014,97.2,Republican trifecta: Ohio
+2014,96.5,Republican trifecta: Oklahoma
+2014,107.2,Republican trifecta: Pennsylvania
+2014,98.1,Republican trifecta: South Carolina
+2014,86.5,Republican trifecta: South Dakota
+2014,111.4,Republican trifecta: Tennessee
+2014,84.2,Republican trifecta: Texas
+2014,66.8,Republican trifecta: Utah
+2014,113.4,Republican trifecta: Wisconsin
+2014,54.1,Republican trifecta: Wyoming
+2015,100.9,Republican trifecta: Alabama
+2015,85.2,Republican trifecta: Arizona
+2015,85.4,Republican trifecta: Arkansas
+2015,116.9,Republican trifecta: Florida
+2015,104.5,Republican trifecta: Georgia
+2015,81.4,Republican trifecta: Idaho
+2015,87.7,Republican trifecta: Indiana
+2015,73.6,Republican trifecta: Kansas
+2015,97.3,Republican trifecta: Louisiana
+2015,101.5,Republican trifecta: Michigan
+2015,98.6,Republican trifecta: Mississippi
+2015,77.7,Republican trifecta: Nebraska
+2015,100.8,Republican trifecta: Nevada
+2015,101.8,Republican trifecta: North Carolina
+2015,67.9,Republican trifecta: North Dakota
+2015,99.3,Republican trifecta: Ohio
+2015,98.9,Republican trifecta: Oklahoma
+2015,104.6,Republican trifecta: South Carolina
+2015,87.8,Republican trifecta: South Dakota
+2015,111.3,Republican trifecta: Tennessee
+2015,87.4,Republican trifecta: Texas
+2015,67.8,Republican trifecta: Utah
+2015,115.7,Republican trifecta: Wisconsin
+2015,53.8,Republican trifecta: Wyoming
+2016,102.8,Republican trifecta: Alabama
+2016,86.1,Republican trifecta: Arizona
+2016,83.0,Republican trifecta: Arkansas
+2016,112.1,Republican trifecta: Florida
+2016,106.1,Republican trifecta: Georgia
+2016,79.7,Republican trifecta: Idaho
+2016,80.4,Republican trifecta: Indiana
+2016,72.6,Republican trifecta: Kansas
+2016,100.0,Republican trifecta: Michigan
+2016,93.0,Republican trifecta: Mississippi
+2016,84.5,Republican trifecta: Nebraska
+2016,108.1,Republican trifecta: Nevada
+2016,101.4,Republican trifecta: North Carolina
+2016,70.7,Republican trifecta: North Dakota
+2016,96.8,Republican trifecta: Ohio
+2016,99.8,Republican trifecta: Oklahoma
+2016,102.5,Republican trifecta: South Carolina
+2016,88.6,Republican trifecta: South Dakota
+2016,106.7,Republican trifecta: Tennessee
+2016,89.1,Republican trifecta: Texas
+2016,70.8,Republican trifecta: Utah
+2016,108.4,Republican trifecta: Wisconsin
+2016,54.6,Republican trifecta: Wyoming
+2017,99.1,Republican trifecta: Alabama
+2017,88.0,Republican trifecta: Arizona
+2017,80.8,Republican trifecta: Arkansas
+2017,119.0,Republican trifecta: Florida
+2017,104.2,Republican trifecta: Georgia
+2017,79.1,Republican trifecta: Idaho
+2017,76.2,Republican trifecta: Indiana
+2017,109.9,Republican trifecta: Iowa
+2017,68.3,Republican trifecta: Kansas
+2017,88.0,Republican trifecta: Kentucky
+2017,98.4,Republican trifecta: Michigan
+2017,92.5,Republican trifecta: Mississippi
+2017,95.3,Republican trifecta: Missouri
+2017,87.7,Republican trifecta: Nebraska
+2017,90.5,Republican trifecta: New Hampshire
+2017,72.4,Republican trifecta: North Dakota
+2017,93.8,Republican trifecta: Ohio
+2017,99.7,Republican trifecta: Oklahoma
+2017,94.1,Republican trifecta: South Carolina
+2017,85.5,Republican trifecta: South Dakota
+2017,105.4,Republican trifecta: Tennessee
+2017,100.4,Republican trifecta: Texas
+2017,68.3,Republican trifecta: Utah
+2017,106.5,Republican trifecta: Wisconsin
+2017,52.1,Republican trifecta: Wyoming
+2018,94.3,Republican trifecta: Alabama
+2018,84.0,Republican trifecta: Arizona
+2018,74.6,Republican trifecta: Arkansas
+2018,105.6,Republican trifecta: Florida
+2018,103.6,Republican trifecta: Georgia
+2018,76.7,Republican trifecta: Idaho
+2018,71.8,Republican trifecta: Indiana
+2018,99.0,Republican trifecta: Iowa
+2018,63.3,Republican trifecta: Kansas
+2018,82.6,Republican trifecta: Kentucky
+2018,91.6,Republican trifecta: Michigan
+2018,86.2,Republican trifecta: Mississippi
+2018,92.3,Republican trifecta: Missouri
+2018,81.5,Republican trifecta: Nebraska
+2018,84.0,Republican trifecta: New Hampshire
+2018,66.4,Republican trifecta: North Dakota
+2018,89.7,Republican trifecta: Ohio
+2018,97.8,Republican trifecta: Oklahoma
+2018,85.4,Republican trifecta: South Carolina
+2018,77.8,Republican trifecta: South Dakota
+2018,94.6,Republican trifecta: Tennessee
+2018,87.0,Republican trifecta: Texas
+2018,65.0,Republican trifecta: Utah
+2018,103.5,Republican trifecta: West Virginia
+2018,102.7,Republican trifecta: Wisconsin
+2018,47.5,Republican trifecta: Wyoming
+2019,96.3,Republican trifecta: Alabama
+2019,81.8,Republican trifecta: Arizona
+2019,74.7,Republican trifecta: Arkansas
+2019,103.7,Republican trifecta: Florida
+2019,99.1,Republican trifecta: Georgia
+2019,74.7,Republican trifecta: Idaho
+2019,73.6,Republican trifecta: Indiana
+2019,92.8,Republican trifecta: Iowa
+2019,75.2,Republican trifecta: Kentucky
+2019,79.5,Republican trifecta: Mississippi
+2019,89.2,Republican trifecta: Missouri
+2019,85.4,Republican trifecta: Nebraska
+2019,62.2,Republican trifecta: North Dakota
+2019,93.6,Republican trifecta: Ohio
+2019,99.2,Republican trifecta: Oklahoma
+2019,84.8,Republican trifecta: South Carolina
+2019,79.0,Republican trifecta: South Dakota
+2019,96.7,Republican trifecta: Tennessee
+2019,86.4,Republican trifecta: Texas
+2019,60.4,Republican trifecta: Utah
+2019,108.6,Republican trifecta: West Virginia
+2019,46.4,Republican trifecta: Wyoming
+2020,104.6,Republican trifecta: Alabama
+2020,90.7,Republican trifecta: Arizona
+2020,83.5,Republican trifecta: Arkansas
+2020,127.7,Republican trifecta: Florida
+2020,113.1,Republican trifecta: Georgia
+2020,80.0,Republican trifecta: Idaho
+2020,81.7,Republican trifecta: Indiana
+2020,98.4,Republican trifecta: Iowa
+2020,79.4,Republican trifecta: Mississippi
+2020,99.9,Republican trifecta: Missouri
+2020,91.2,Republican trifecta: Nebraska
+2020,61.5,Republican trifecta: North Dakota
+2020,99.5,Republican trifecta: Ohio
+2020,109.9,Republican trifecta: Oklahoma
+2020,85.7,Republican trifecta: South Carolina
+2020,77.9,Republican trifecta: South Dakota
+2020,95.8,Republican trifecta: Tennessee
+2020,94.5,Republican trifecta: Texas
+2020,70.1,Republican trifecta: Utah
+2020,111.5,Republican trifecta: West Virginia
+2020,51.9,Republican trifecta: Wyoming
+2021,95.5,Republican trifecta: Alabama
+2021,94.1,Republican trifecta: Arizona
+2021,71.2,Republican trifecta: Arkansas
+2021,113.0,Republican trifecta: Florida
+2021,107.7,Republican trifecta: Georgia
+2021,64.3,Republican trifecta: Idaho
+2021,79.9,Republican trifecta: Indiana
+2021,82.8,Republican trifecta: Iowa
+2021,76.4,Republican trifecta: Mississippi
+2021,89.9,Republican trifecta: Missouri
+2021,73.0,Republican trifecta: Montana
+2021,77.8,Republican trifecta: Nebraska
+2021,69.1,Republican trifecta: New Hampshire
+2021,61.0,Republican trifecta: North Dakota
+2021,99.4,Republican trifecta: Ohio
+2021,104.5,Republican trifecta: Oklahoma
+2021,83.0,Republican trifecta: South Carolina
+2021,70.9,Republican trifecta: South Dakota
+2021,92.8,Republican trifecta: Tennessee
+2021,81.3,Republican trifecta: Texas
+2021,56.2,Republican trifecta: Utah
+2021,103.8,Republican trifecta: West Virginia
+2021,49.8,Republican trifecta: Wyoming
+2022,95.8,Republican trifecta: Alabama
+2022,94.0,Republican trifecta: Arizona
+2022,54.8,Republican trifecta: Arkansas
+2022,105.2,Republican trifecta: Florida
+2022,117.2,Republican trifecta: Georgia
+2022,62.0,Republican trifecta: Idaho
+2022,73.9,Republican trifecta: Indiana
+2022,80.9,Republican trifecta: Iowa
+2022,74.7,Republican trifecta: Mississippi
+2022,83.9,Republican trifecta: Missouri
+2022,67.7,Republican trifecta: Montana
+2022,73.0,Republican trifecta: Nebraska
+2022,69.3,Republican trifecta: New Hampshire
+2022,55.3,Republican trifecta: North Dakota
+2022,96.3,Republican trifecta: Ohio
+2022,108.7,Republican trifecta: Oklahoma
+2022,85.8,Republican trifecta: South Carolina
+2022,65.2,Republican trifecta: South Dakota
+2022,88.8,Republican trifecta: Tennessee
+2022,84.5,Republican trifecta: Texas
+2022,56.5,Republican trifecta: Utah
+2022,105.6,Republican trifecta: West Virginia
+2022,47.4,Republican trifecta: Wyoming
+2023,98.7,Republican trifecta: Alabama
+2023,53.9,Republican trifecta: Arkansas
+2023,111.0,Republican trifecta: Florida
+2023,100.8,Republican trifecta: Georgia
+2023,64.4,Republican trifecta: Idaho
+2023,73.9,Republican trifecta: Indiana
+2023,75.7,Republican trifecta: Iowa
+2023,76.6,Republican trifecta: Mississippi
+2023,91.1,Republican trifecta: Missouri
+2023,64.1,Republican trifecta: Montana
+2023,78.9,Republican trifecta: Nebraska
+2023,76.2,Republican trifecta: New Hampshire
+2023,60.0,Republican trifecta: North Dakota
+2023,92.2,Republican trifecta: Ohio
+2023,109.5,Republican trifecta: Oklahoma
+2023,84.7,Republican trifecta: South Carolina
+2023,71.3,Republican trifecta: South Dakota
+2023,76.8,Republican trifecta: Tennessee
+2023,80.4,Republican trifecta: Texas
+2023,52.8,Republican trifecta: Utah
+2023,104.9,Republican trifecta: West Virginia
+2023,49.5,Republican trifecta: Wyoming

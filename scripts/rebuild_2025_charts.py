@@ -221,4 +221,293 @@ d4.write_meta(OUT / "16-map-florida-2022", title="SNAP coverage of the poverty p
                    f"{int((f22 < 1).sum())} counties are under 100%. Miami-Dade, at the southern tip, is {md*100:.1f}%, "
                    f"among the highest in the state."),
               width="column", data_through="2022", cadence="yearly")
+
+
+# ---------- party charts. Trifectas are Ballotpedia's, from the rebuild (data/processed/coverage_state.csv), which
+# corrects 18 state-years the 2025 table had wrong (TIEOUT.md, A16). Colors (Eric, December 17, 2026):
+# Democratic D4TP blue, Republican pink, divided gray.
+tri = pd.read_csv(PROC / "coverage_state.csv", dtype={"fips": str})[["fips", "year", "trifecta"]]
+st = st.drop(columns="trifecta").merge(tri, on=["fips", "year"], how="left", validate="1:1")
+co["sf"] = co.fips.str[:2]
+co = co.drop(columns="trifecta").merge(tri.rename(columns={"fips": "sf"}), on=["sf", "year"], how="left")
+assert st.trifecta.notna().all() and co.trifecta.notna().all()
+PARTIES = ["Republican", "Democratic", "Divided"]
+PC = {"Democratic": "#0b5cab", "Republican": "#cc79a7", "Divided": "#8a939d"}
+PT = {"Democratic": "#0b5cab", "Republican": "#bc4f8b", "Divided": d4.TEXT_MUTED}
+PNAME = {"Democratic": "Democratic trifecta", "Republican": "Republican trifecta", "Divided": "Divided government"}
+YRS = list(range(2003, 2024))
+s23 = st[st.year <= 2023]
+
+
+def party_key(ax, x, y, parties=("Democratic", "Republican", "Divided"), transform=None, step=None, h=0.028,
+              colors=None, names=None, tcolors=None):
+    """A legend row of color boxes and names, spaced by the measured width of each name."""
+    tr = transform or ax.transAxes
+    colors, names, tcolors = colors or PC, names or PNAME, tcolors or PT
+    fig = ax.figure; r = fig.canvas.get_renderer(); axw = ax.get_window_extent(r).width
+    for p in parties:
+        ax.add_patch(plt.Rectangle((x, y), 0.022, h, transform=tr, facecolor=colors[p], edgecolor="none", clip_on=False))
+        tx = ax.text(x + 0.03, y + h / 2, names.get(p, p), transform=tr, va="center", fontsize=d4.NOTE_PT,
+                     color=tcolors.get(p, d4.TEXT))
+        x += 0.03 + tx.get_window_extent(r).width / axw + 0.04
+
+
+def stacked(name, values, fmt, inside):
+    fig, ax = d4.figure(1800, 1200)
+    bottom = np.zeros(len(YRS))
+    for p in PARTIES:
+        v = np.array([values.get((y, p), 0) for y in YRS], dtype=float)
+        ax.bar(YRS, v, bottom=bottom, color=PC[p], width=0.78)
+        for x, b, h in zip(YRS, bottom, v):
+            if h >= inside:
+                ax.text(x, b + h / 2, fmt(h), ha="center", va="center", rotation=90, fontsize=d4.NOTE_PT - 2,
+                        color="white" if p == "Democratic" else d4.TEXT)
+        bottom += v
+    ax.set_xticks(YRS); ax.set_xticklabels(YRS, rotation=90); ax.set_xlim(2002.4, 2023.6)
+    party_key(ax, 0.0, 1.04)
+    return fig, ax, bottom
+
+
+# 17: number of trifectas by party
+cnt = s23.groupby(["year", "trifecta"]).size().to_dict()
+fig, ax, _ = stacked("17-trifectas-by-party", cnt, lambda h: f"{h:.0f}", 2)
+ax.set_ylim(0, 50); ax.set_yticks(range(0, 51, 10))
+d4.save(fig, OUT / "17-trifectas-by-party.png"); plt.close(fig)
+write_csv("17-trifectas-by-party", [(y, cnt.get((y, p), 0), PNAME[p]) for y in YRS for p in PARTIES])
+d4.write_meta(OUT / "17-trifectas-by-party", title="Number of state government trifectas, by party, 2003 to 2023",
+              caption="States by party control each year: a trifecta when one party holds the governorship and both chambers. 50 states.",
+              source="Ballotpedia",
+              alt=(f"Stacked bar chart of the 50 states by party control, 2003 to 2023. Republican trifectas went from "
+                   f"{cnt.get((2003,'Republican'),0)} in 2003 and {cnt.get((2010,'Republican'),0)} in 2010 to {cnt.get((2011,'Republican'),0)} in 2011 "
+                   f"and {cnt.get((2023,'Republican'),0)} in 2023. Democratic trifectas went from {cnt.get((2003,'Democratic'),0)} in 2003 to "
+                   f"{cnt.get((2023,'Democratic'),0)} in 2023. Divided governments fell from {cnt.get((2003,'Divided'),0)} to "
+                   f"{cnt.get((2023,'Divided'),0)}."),
+              width="wide", data_through="2023", cadence="yearly")
+
+# 18: people on SNAP by trifecta party
+pp = (s23.groupby(["year", "trifecta"]).snap.sum() / 1e6).to_dict()
+fig, ax, tot = stacked("18-snap-by-party", pp, lambda h: f"{h:.1f}M", 4.5)
+ax.set_ylim(0, 50); ax.set_yticks(range(0, 51, 10)); ax.set_yticklabels([f"{v}M" for v in range(0, 51, 10)])
+d4.save(fig, OUT / "18-snap-by-party.png"); plt.close(fig)
+write_csv("18-snap-by-party", [(y, round(pp.get((y, p), 0) * 1e6), PNAME[p]) for y in YRS for p in PARTIES])
+d4.write_meta(OUT / "18-snap-by-party", title="People on SNAP by state trifecta party, 2003 to 2023",
+              caption="Average monthly SNAP participants in the 50 states, grouped by each state's party control that year, in millions.",
+              source="USDA Food and Nutrition Service; Ballotpedia",
+              alt=(f"Stacked bar chart of people on SNAP by state party control, 2003 to 2023. In 2010, {pp[(2010,'Divided')]:.1f} million "
+                   f"of {tot[YRS.index(2010)]:.1f} million lived in states with divided governments. In 2011, {pp[(2011,'Republican')]:.1f} million lived "
+                   f"in Republican trifecta states, up from {pp[(2010,'Republican')]:.1f} million in 2010. In 2023, {pp[(2023,'Democratic')]:.1f} million "
+                   f"lived in Democratic trifecta states, {pp[(2023,'Republican')]:.1f} million in Republican ones and {pp[(2023,'Divided')]:.1f} million "
+                   f"in divided ones."),
+              width="wide", data_through="2023", cadence="yearly")
+
+
+def boxstats(v):
+    v = np.sort(np.asarray(v, dtype=float))
+    q1, med, q3 = np.percentile(v, [25, 50, 75], method="hazen")
+    iqr = q3 - q1
+    return q1, med, q3, v[v >= q1 - 1.5 * iqr].min(), v[v <= q3 + 1.5 * iqr].max()
+
+
+def draw_box(ax, x, v, w=0.5, color="#c9ced3"):
+    q1, med, q3, lo, hi = boxstats(v)
+    ax.add_patch(plt.Rectangle((x - w / 2, q1), w, q3 - q1, facecolor=color, edgecolor="none", alpha=0.7, zorder=2))
+    ax.plot([x - w / 2, x + w / 2], [med, med], color=d4.TEXT, linewidth=2.2, zorder=5)
+    for a, b in ((lo, q1), (q3, hi)):
+        ax.plot([x, x], [a, b], color=d4.TEXT_MUTED, linewidth=1.2, zorder=2)
+    for e in (lo, hi):
+        ax.plot([x - w / 4, x + w / 4], [e, e], color=d4.TEXT_MUTED, linewidth=1.2, zorder=2)
+
+
+def year_axes(ax):
+    ax.set_xticks(YRS); ax.set_xticklabels(YRS, rotation=90); ax.set_xlim(2002.3, 2023.7)
+    ax.set_ylim(0, 165); ax.set_yticks(range(0, 161, 20)); ax.set_yticklabels([f"{v}%" for v in range(0, 161, 20)])
+    ax.axhline(100, color=d4.TEXT_MUTED, linewidth=1, zorder=1)
+
+
+# 19-21: state coverage by year, one chart per party
+for k, p in enumerate(["Democratic", "Divided", "Republican"]):
+    name = f"{19 + k}-state-box-{p.lower()}"
+    fig, ax = d4.figure(1600, 1400)
+    rows = []
+    for y in YRS:
+        v = s23[(s23.year == y) & (s23.trifecta == p)].coverage * 100
+        if len(v) == 0: continue
+        if len(v) >= 3: draw_box(ax, y, v)
+        ax.scatter(np.full(len(v), y), v, s=60, color=PC[p], edgecolor="white", linewidth=0.8, zorder=4)
+        rows += [(y, round(x, 1), f"{PNAME[p]}: {n}") for x, n in zip(v, s23[(s23.year == y) & (s23.trifecta == p)].state)]
+    year_axes(ax)
+    d4.save(fig, OUT / f"{name}.png"); plt.close(fig)
+    write_csv(name, rows)
+    med = {y: np.median([r[1] for r in rows if r[0] == y]) for y in (2003, 2023) if any(r[0] == y for r in rows)}
+    n03 = sum(r[0] == 2003 for r in rows); n23 = sum(r[0] == 2023 for r in rows)
+    d4.write_meta(OUT / name, title=f"State SNAP coverage of the poverty population, {PNAME[p].lower()}s",
+                  caption=f"Each dot is a state with a {PNAME[p].lower()} that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023.",
+                  source=SRC + "; Ballotpedia",
+                  alt=(f"Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a {PNAME[p].lower()}. "
+                       f"There were {n03} such states in 2003, with a median of {med[2003]:.1f}%, and {n23} in 2023, with a median of {med[2023]:.1f}%."),
+                  width="column", data_through="2023", cadence="yearly")
+
+# 22: Arkansas against every state
+fig, ax = d4.figure(1600, 1400)
+for p in PARTIES:
+    d = s23[s23.trifecta == p]
+    ax.scatter(d.year, d.coverage * 100, s=60, color=PC[p], alpha=0.22, edgecolor="none", zorder=2)
+ar = s23[s23.state == "Arkansas"].sort_values("year")
+ax.plot(ar.year, ar.coverage * 100, color=d4.TEXT_MUTED, linewidth=1.2, zorder=3)
+ax.scatter(ar.year, ar.coverage * 100, s=110, color=[PC[p] for p in ar.trifecta], edgecolor=d4.TEXT, linewidth=1.2, zorder=4)
+year_axes(ax)
+a14, a23 = ar.set_index("year").coverage[2014], ar.set_index("year").coverage[2023]
+ax.annotate(f"Arkansas, {a14*100:.1f}% in 2014", (2014, a14 * 100), xytext=(2006, 22), textcoords="data", ha="left",
+            fontsize=d4.LABEL_PT, fontweight="semibold", color=d4.TEXT, bbox=dict(facecolor="white", edgecolor="none", pad=2),
+            arrowprops=dict(arrowstyle="-", color=d4.TEXT_MUTED), zorder=6)
+ax.annotate(f"{a23*100:.1f}%", (2023, a23 * 100), xytext=(0, -24), textcoords="offset points", ha="right",
+            fontsize=d4.LABEL_PT, fontweight="semibold", color=d4.TEXT)
+party_key(ax, 0.0, 1.03)
+d4.save(fig, OUT / "22-arkansas.png"); plt.close(fig)
+write_csv("22-arkansas", [(int(r.year), round(r.coverage * 100, 1), f"Arkansas ({PNAME[r.trifecta]})") for _, r in ar.iterrows()])
+d4.write_meta(OUT / "22-arkansas", title="Arkansas' SNAP coverage of the poverty population, 2003 to 2023",
+              caption="Arkansas (outlined dots, colored by party control that year) against every other state (faded dots).",
+              source=SRC + "; Ballotpedia",
+              alt=(f"Dot chart of every state's SNAP coverage of the poverty population by year, with Arkansas highlighted. Arkansas "
+                   f"was {ar.coverage.iloc[0]*100:.1f}% in 2003 and peaked at {a14*100:.1f}% in 2014, then fell to {a23*100:.1f}% in 2023, "
+                   f"among the lowest of any state. It had a Republican trifecta from 2015."),
+              width="column", data_through="2023", cadence="yearly")
+
+# 23: 2022 state bars colored by party
+d = st[st.year == 2022].sort_values("coverage")
+fig, ax = d4.figure(1600, 3400)
+ax.grid(axis="y", visible=False); ax.grid(axis="x", visible=True)
+y = np.arange(len(d))
+ax.barh(y, d.coverage * 100, color=[PC[p] for p in d.trifecta], height=0.74)
+for yy, (_, r) in zip(y, d.iterrows()):
+    ax.text(r.coverage * 100 + 1, yy, f"{r.coverage * 100:.1f}%", va="center", fontsize=d4.NOTE_PT - 1, color=d4.TEXT,
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5), zorder=3)
+ax.set_yticks(y); ax.set_yticklabels(d.state, fontsize=d4.NOTE_PT - 1, color=d4.TEXT)
+ax.axvline(100, color=d4.TEXT_MUTED, linewidth=1.2, zorder=1)
+ax.set_xlim(0, 165); ax.set_ylim(-0.7, len(d) - 0.3)
+ax.set_xticks(range(0, 161, 20)); ax.set_xticklabels([f"{v}%" for v in range(0, 161, 20)]); ax.xaxis.tick_top()
+party_key(ax, 0.0, 1.03, h=0.012)
+d4.save(fig, OUT / "23-coverage-2022-party.png"); plt.close(fig)
+write_csv("23-coverage-2022-party", [(2022, round(r.coverage * 100, 1), f"{r.state} ({PNAME[r.trifecta]})") for _, r in d.iterrows()])
+nr = d[d.trifecta == "Republican"]; nd = d[d.trifecta == "Democratic"]
+d4.write_meta(OUT / "23-coverage-2022-party", title="SNAP coverage of the poverty population by state, 2022",
+              caption="People on SNAP as a percent of people in poverty, 2022, colored by each state's party control. The line marks 100%.",
+              source=SRC + "; Ballotpedia",
+              alt=(f"Bar chart of SNAP coverage of the poverty population by state in 2022, colored by party control. "
+                   f"{d.iloc[-1].state} is highest at {d.iloc[-1].coverage*100:.1f}% and {d.iloc[0].state} lowest at {d.iloc[0].coverage*100:.1f}%. "
+                   f"{int((nr.coverage < 1).sum())} of {len(nr)} Republican trifecta states and {int((nd.coverage < 1).sum())} of {len(nd)} "
+                   f"Democratic trifecta states are under 100%."),
+              width="column", data_through="2022", cadence="yearly")
+
+# 24: share of counties below each threshold, 2022, by party
+c22d = co[(co.year == 2022)].dropna(subset=["coverage"])
+TH = [1.25, 1.0, 0.75, 0.5]
+groups = [("Democratic", c22d[c22d.trifecta == "Democratic"]), ("Divided", c22d[c22d.trifecta == "Divided"]),
+          ("Republican", c22d[c22d.trifecta == "Republican"]), ("All counties", c22d)]
+GC = {**PC, "All counties": "#000000"}
+fig, ax = d4.figure(1800, 1250)
+rows = []
+for gi, (g, dd) in enumerate(groups):
+    vals = [(dd.coverage < th).mean() * 100 for th in TH]
+    xs = np.arange(len(TH)) + (gi - 1.5) * 0.2
+    ax.bar(xs, vals, width=0.18, color=GC[g])
+    for x, v in zip(xs, vals):
+        ax.text(x, v + 1.2, f"{v:.0f}%", ha="center", va="bottom", fontsize=d4.NOTE_PT - 2, color=d4.TEXT)
+    rows += [(f"under {int(th*100)}%", round(v, 1), g) for th, v in zip(TH, vals)]
+ax.set_xticks(range(len(TH))); ax.set_xticklabels([f"Under {int(th*100)}%" for th in TH])
+ax.set_ylim(0, 105); ax.set_yticks(range(0, 101, 20)); ax.set_yticklabels([f"{v}%" for v in range(0, 101, 20)])
+party_key(ax, 0.0, 1.04, parties=[g for g, _ in groups], colors=GC)
+d4.save(fig, OUT / "24-counties-below-thresholds.png"); plt.close(fig)
+write_csv("24-counties-below-thresholds", rows)
+v = {(r[2], r[0]): r[1] for r in rows}
+d4.write_meta(OUT / "24-counties-below-thresholds", title="Share of counties below each coverage level, by state party, 2022",
+              caption="Percent of counties whose SNAP coverage of the poverty population is under 125%, 100%, 75% and 50%, by the state's party control, 2022.",
+              source="U.S. Census Bureau (SAIPE and SAIPE model inputs); Ballotpedia",
+              alt=(f"Grouped bar chart of the share of counties below four SNAP coverage levels in 2022. Under 100%: "
+                   f"{v[('Democratic','under 100%')]:.0f}% of counties in Democratic trifecta states, {v[('Divided','under 100%')]:.0f}% in divided states, "
+                   f"{v[('Republican','under 100%')]:.0f}% in Republican trifecta states and {v[('All counties','under 100%')]:.0f}% of all counties. "
+                   f"Under 75%: {v[('Democratic','under 75%')]:.0f}%, {v[('Divided','under 75%')]:.0f}%, {v[('Republican','under 75%')]:.0f}% and "
+                   f"{v[('All counties','under 75%')]:.0f}%."),
+              width="wide", data_through="2022", cadence="yearly")
+
+
+# 25-27: counties within each state, 2022 (the Tableau chart; then with Ohio, then Florida, picked out)
+order = c22d.groupby("State").coverage.median().sort_values(ascending=False).index.tolist()
+SIZE = lambda pov: 8 + 900 * np.sqrt(pov / 1_400_000)
+
+
+def county_box(name, focus=None):
+    fig, ax = d4.figure(2400, 1400)
+    for i, s_ in enumerate(order):
+        dd = c22d[c22d.State == s_]
+        v = dd.coverage * 100
+        draw_box(ax, i, v, w=0.62)
+        faded = focus is not None and s_ != focus
+        ax.scatter(np.full(len(v), i) + (np.random.default_rng(i).random(len(v)) - 0.5) * 0.3, v,
+                   s=SIZE(dd.poverty.values), color=[PC[p] for p in dd.trifecta], alpha=0.12 if faded else 0.6,
+                   edgecolor="white", linewidth=0.4, zorder=4)
+    if focus is not None:
+        ax.axvspan(order.index(focus) - 0.5, order.index(focus) + 0.5, color="#e9f1fa", zorder=0)
+    ax.set_xticks(range(len(order))); ax.set_xticklabels(order, rotation=90, fontsize=d4.NOTE_PT - 1)
+    ax.set_xlim(-0.7, len(order) - 0.3)
+    ax.set_ylim(0, 260); ax.set_yticks(range(0, 251, 50)); ax.set_yticklabels([f"{v}%" for v in range(0, 251, 50)])
+    ax.axhline(100, color=d4.TEXT_MUTED, linewidth=1, zorder=1)
+    party_key(ax, 0.0, 1.04)
+    return fig, ax
+
+
+fig, ax = county_box("25-county-box-2022")
+d4.save(fig, OUT / "25-county-box-2022.png"); plt.close(fig)
+write_csv("25-county-box-2022", [(2022, round(r.coverage * 100, 1), f"{r.county} ({r.State})") for _, r in c22d.iterrows()])
+med = c22d.groupby("State").coverage.median() * 100
+d4.write_meta(OUT / "25-county-box-2022", title="SNAP coverage of the poverty population by county and state, 2022",
+              caption="Each dot is a county, sized by its number of people in poverty and colored by the state's party control. Boxes show the middle half of each state's counties; states are sorted by their median county.",
+              source="U.S. Census Bureau (SAIPE and SAIPE model inputs); Ballotpedia",
+              alt=(f"Box plot of county SNAP coverage of the poverty population within each state in 2022, sorted by the median county. "
+                   f"{order[0]} has the highest median county ({med[order[0]]:.1f}%) and {order[-1]} the lowest ({med[order[-1]]:.1f}%). "
+                   f"Most states have counties both above and below 100%."),
+              width="full", data_through="2022", cadence="yearly")
+
+for nm, focus, county in (("26-county-box-ohio", "Ohio", None), ("27-county-box-florida", "Florida", "12086")):
+    fig, ax = county_box(nm, focus)
+    i = order.index(focus); dd = c22d[c22d.State == focus]
+    q1, mdn, q3, lo, hi = boxstats(dd.coverage * 100)
+    if county is None:
+        txt = f"Ohio counties\nUpper whisker {hi:.1f}%\nUpper quartile {q3:.1f}%\nMedian {mdn:.1f}%\nLower quartile {q1:.1f}%\nLower whisker {lo:.1f}%"
+        ax.annotate(txt, (i, mdn), xytext=(i + 1.2, 215), fontsize=d4.NOTE_PT, color=d4.TEXT, va="top",
+                    bbox=dict(facecolor="white", edgecolor=d4.GRID, pad=6), arrowprops=dict(arrowstyle="-", color=d4.TEXT_MUTED))
+        alt_tail = (f"Ohio is picked out: its counties have a median of {mdn:.1f}%, a middle half from {q1:.1f}% to {q3:.1f}%, "
+                    f"and whiskers from {lo:.1f}% to {hi:.1f}%.")
+    else:
+        r = dd[dd.fips == county].iloc[0]
+        ax.annotate(f"Miami-Dade, {r.coverage*100:.1f}%", (i, r.coverage * 100), xytext=(i + 1.2, 215), fontsize=d4.LABEL_PT,
+                    fontweight="semibold", color=d4.TEXT, va="center", arrowprops=dict(arrowstyle="-", color=d4.TEXT_MUTED))
+        alt_tail = (f"Florida is picked out: its counties have a median of {mdn:.1f}%, and Miami-Dade, its largest dot, is "
+                    f"{r.coverage*100:.1f}%, well above every other Florida county.")
+    d4.save(fig, OUT / f"{nm}.png"); plt.close(fig)
+    write_csv(nm, [(2022, round(r_.coverage * 100, 1), f"{r_.county} ({r_.State})") for _, r_ in dd.iterrows()])
+    d4.write_meta(OUT / nm, title=f"SNAP coverage by county and state, 2022, {focus} highlighted",
+                  caption=f"The county chart above, with {focus}'s counties picked out.",
+                  source="U.S. Census Bureau (SAIPE and SAIPE model inputs); Ballotpedia",
+                  alt=f"Box plot of county SNAP coverage of the poverty population within each state in 2022. " + alt_tail,
+                  width="full", data_through="2022", cadence="yearly")
+
+# 28: every state by year, colored by party (the Tableau state box plot)
+fig, ax = d4.figure(1600, 1400)
+for y in YRS:
+    v = s23[s23.year == y]
+    draw_box(ax, y, v.coverage * 100)
+    ax.scatter(np.full(len(v), y), v.coverage * 100, s=55, color=[PC[p] for p in v.trifecta], alpha=0.8,
+               edgecolor="white", linewidth=0.6, zorder=4)
+year_axes(ax)
+party_key(ax, 0.0, 1.03)
+d4.save(fig, OUT / "28-state-box-all.png"); plt.close(fig)
+write_csv("28-state-box-all", [(int(r.year), round(r.coverage * 100, 1), f"{r.state} ({PNAME[r.trifecta]})") for _, r in s23.iterrows()])
+m03, m23 = s23[s23.year == 2003].coverage.median() * 100, s23[s23.year == 2023].coverage.median() * 100
+d4.write_meta(OUT / "28-state-box-all", title="State SNAP coverage of the poverty population, 2003 to 2023",
+              caption="Each dot is a state, colored by party control that year. Boxes show the middle half of states; the line in each box is the median.",
+              source=SRC + "; Ballotpedia",
+              alt=(f"Box plot by year of SNAP coverage of the poverty population in the 50 states, 2003 to 2023, with each state colored "
+                   f"by party control. The median state rose from {m03:.1f}% in 2003 to {m23:.1f}% in 2023."),
+              width="column", data_through="2023", cadence="yearly")
 print("charts written to", OUT)

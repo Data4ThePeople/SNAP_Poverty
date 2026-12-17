@@ -1,0 +1,11 @@
+{
+  "title": "Arkansas' SNAP coverage of the poverty population, 2003 to 2023",
+  "caption": "Arkansas (outlined dots, colored by party control that year) against every other state (faded dots).",
+  "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service; Ballotpedia",
+  "source_ids": [],
+  "alt": "Dot chart of every state's SNAP coverage of the poverty population by year, with Arkansas highlighted. Arkansas was 73.4% in 2003 and peaked at 90.3% in 2014, then fell to 53.9% in 2023, among the lowest of any state. It had a Republican trifecta from 2015.",
+  "width": "column",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Share of counties below each coverage level, by state party, 2022",
+  "caption": "Percent of counties whose SNAP coverage of the poverty population is under 125%, 100%, 75% and 50%, by the state's party control, 2022.",
+  "source": "U.S. Census Bureau (SAIPE and SAIPE model inputs); Ballotpedia",
+  "source_ids": [],
+  "alt": "Grouped bar chart of the share of counties below four SNAP coverage levels in 2022. Under 100%: 33% of counties in Democratic trifecta states, 53% in divided states, 76% in Republican trifecta states and 63% of all counties. Under 75%: 12%, 25%, 44% and 34%.",
+  "width": "wide",
+  "data_through": "2022",
+  "cadence": "yearly",
+  "method_link": null
+}

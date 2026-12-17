@@ -1,0 +1,11 @@
+{
+  "title": "SNAP coverage by county and state, 2022, Florida highlighted",
+  "caption": "The county chart above, with Florida's counties picked out.",
+  "source": "U.S. Census Bureau (SAIPE and SAIPE model inputs); Ballotpedia",
+  "source_ids": [],
+  "alt": "Box plot of county SNAP coverage of the poverty population within each state in 2022. Florida is picked out: its counties have a median of 97.8%, and Miami-Dade, its largest dot, is 158.4%, well above every other Florida county.",
+  "width": "full",
+  "data_through": "2022",
+  "cadence": "yearly",
+  "method_link": null
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Number of state government trifectas, by party, 2003 to 2023",
+  "caption": "States by party control each year: a trifecta when one party holds the governorship and both chambers. 50 states.",
+  "source": "Ballotpedia",
+  "source_ids": [],
+  "alt": "Stacked bar chart of the 50 states by party control, 2003 to 2023. Republican trifectas went from 13 in 2003 and 9 in 2010 to 22 in 2011 and 22 in 2023. Democratic trifectas went from 9 in 2003 to 17 in 2023. Divided governments fell from 28 to 11.",
+  "width": "wide",
+  "data_through": "2023",
+  "cadence": "yearly",
+  "method_link": null
+}
