@@ -6,8 +6,8 @@ Process: ~/.claude/d4tp-process/PROCESS.md
 ## Current
 
 Post: none yet (a new "one year later" post, plus the December 18, 2025 post's embeds swapped)
-Step: 1
-Since: 2026-12-15
+Step: 1 done; 2a next (waiting on Eric's draft and the new post's slug)
+Since: 2026-12-17
 
 ## Decisions (Eric, December 15, 2026)
 
@@ -26,7 +26,7 @@ Since: 2026-12-15
 
 | Step | What | Confirmed | Notes |
 |---|---|---|---|
-| 1  | Exploration and analysis | | |
+| 1  | Exploration and analysis | 2026-12-17 | tie-outs, why check, edits 1-6 applied |
 | 2a | Draft with brackets resolved | | |
 | 2b | Eric's edit, Claude's look-over | | |
 | 2c | Slice markup | | |
@@ -51,3 +51,4 @@ None.
 - 2026-12-15 Independent tie-out done: states, US, 2026, trifectas, BBCE, chart CSVs all matched. Fixed: county code changes in AK (2007, 2008, 2014, 2019) and SD 2014; January 2019 dropped with February; wording (sources, CT note, hover coverage sentence, AR/NY BBCE, DC in chart text, chart 01 alt). Why check next.
 - 2026-12-17 Why check researched; numbered edits 1-13 sent to Eric, waiting on his picks. Plan for the 2025 post and viz pages decided (above). 2025 Tableau extracts compared row by row with the rebuild (TIEOUT A2): states match except 2019 and 18 trifecta cells the 2025 table had wrong; counties differ by the July-to-annual scaling; scaling outliers (A22) open for Eric.
 - 2026-12-17 Eric: keep the county scaling (nine outlier state-years named in the notes); accepted why-check edits 1-6. Applied: chart 04 and C3 regrouped by the rule at the end of 2025 (FNS page, Dec 29, 2025; the Aug 2025 PDF omits New Hampshire); ID/IN hover line; chart 01 alt names the fall 2024 hurricanes; DATASETS shutdown sentence; 2004-2005 SAIPE break in the notes and chart 03 caption; 50 states and DC in chart 01 and 03 captions. Rebuilt; viz check and overlap check pass. Edits 7-13 are context for Eric's draft.
+- 2026-12-17 Step 1 confirmed by Eric.
