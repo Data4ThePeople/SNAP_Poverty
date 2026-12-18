@@ -19,7 +19,7 @@ dividers: false
 
 # SNAP Coverage of People in or Near Poverty, by State and County: An Interactive Map, 2003 to 2026
 
-<iframe src="https://data4thepeople.github.io/SNAP_Poverty/dist/?v=20261218b" width="100%" height="780" loading="lazy" style="border:0" title="SNAP coverage of people in or near poverty, by state and county: interactive map, 2003 to 2026"></iframe>
+<iframe src="https://data4thepeople.github.io/SNAP_Poverty/dist/?v=20261218c" width="100%" height="780" loading="lazy" style="border:0" title="SNAP coverage of people in or near poverty, by state and county: interactive map, 2003 to 2026"></iframe>
 
 ::: spacer 40px
 
@@ -76,14 +76,13 @@ First, look at the map. Each state or county is colored by its coverage for the 
 ::: spacer 30px
 
 ::: blurb Hover
-Next, hover over or tap any state or county. A card shows:
+Next, hover over or tap any state or county. The card follows the measure you pick:
 
-1. The percent of residents living in poverty and the percent receiving SNAP that year
-1. Coverage on the 130% measure and on the poverty-line measure
-1. Census's poverty count and its 90% range
+1. The value for that year, with the numbers behind it
+1. Where the place ranks among states, or among the counties in its state, and the figure for the United States
 1. Which party held the governor's office and both chambers of the legislature
 1. For a state, its broad eligibility rule
-1. A small chart of poverty and SNAP as a percent of residents, every year
+1. A small chart of that measure, every year
 
 Click a place to keep its card open. In the county map, clicking a county zooms to its state.
 :::
@@ -160,7 +159,7 @@ Census releases new poverty estimates each December, and USDA posts SNAP counts 
 These are the main limits. The full list is in [DATASETS.md](https://github.com/Data4ThePeople/SNAP_Poverty/blob/main/DATASETS.md) and under "Notes and disclaimers" at the bottom of the map.
 
 - **Coverage is not a participation rate.** See "Read this first" above. USDA publishes its own estimate of the share of eligible people who get SNAP, by state, most recently for 2022.
-- **County poverty figures are estimates.** In small counties the 90% range can be wide, and the card shows it.
+- **County poverty figures are estimates.** In small counties the 90% range can be wide, and the card shows it when you choose poverty as a percent of residents.
 - **County SNAP counts are for one month.** In most years, scaling them to the state's yearly average changes a county's coverage by a few points. In nine state-years it moves every county in the state by 15% or more: Louisiana 2005 and 2008 and Mississippi 2005, after hurricanes; and Missouri 2006 and 2007, Utah 2008, Idaho and Rhode Island 2009, and Alaska 2022.
 - **Census changed its poverty model in 2005** and advises against comparing 2004 with 2005.
 - **Some counties are blank.** Connecticut counties are blank in 2021, when the SNAP counts used the state's new planning regions and the poverty estimates still used the old counties. Kalawao County, Hawaii, has no poverty estimate.

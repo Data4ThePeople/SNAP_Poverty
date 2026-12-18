@@ -661,7 +661,8 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
     const y = effYear(), u = usCov(y, S.measure);
     const ny = S.year !== y ? ` County data end in ${y}.` : '';
     const py = y === PY ? ` ${PY} is the average of January to ${DATA.part.last}, preliminary, over ${PY - 1} population.` : '';
-    $('keynote').textContent = (S.view === 'map' ? `United States, ${y}: ${fmt(u)}. White: no data.`
+    const zoomed = S.geo === 'county' && S.focus && G.bb[S.focus.slice(0, 2)];   // Alaska and Hawaii are insets: said in the key line, off the map
+    $('keynote').textContent = (S.view === 'map' ? `United States, ${y}: ${fmt(u)}. White: no data.${zoomed ? '' : ' Alaska and Hawaii not to scale.'}`
       : `Each dot is a county; the dark bar is the state; the box holds the middle half of its counties. United States, ${y}: ${fmt(u)}.`) + ny + py;
   }
 
@@ -702,8 +703,6 @@ const DATA = {"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,20
       hit = CO.filter(c => G.co[c.f] && (!focusState || c.f.slice(0, 2) === focusState)).map(c => ({ f: c.f }));
     }
     if (S.focus && (G.st[S.focus] || G.co[S.focus])) el('path', { d: (S.focus.length === 2 ? G.st : G.co)[S.focus], class: 'hl' }, g);
-    // Hawaii and Alaska are insets: say so, once, at the bottom left
-    if (!focusState) { const sc = Math.max(vb[2] / W, vb[3] / H); const t = el('text', { x: vb[0] + 4, y: vb[1] + vb[3] - 4, fill: C('--d4-text-muted'), style: `font-size:${(13 * sc).toFixed(1)}px` }, svg); t.textContent = 'Alaska and Hawaii not to scale'; }
     geoBox = { vb, W, H };
   }
 
