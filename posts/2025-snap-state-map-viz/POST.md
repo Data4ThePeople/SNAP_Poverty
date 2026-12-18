@@ -7,9 +7,9 @@ date: 2026-12-18
 section: Visualization
 hero: images/snap-state-map-viz-hero-1680x1080.png
 hero_alt: "Interactive map: SNAP coverage of people in or near poverty, every state and county, 2003 to 2026. Beside the words, a map of the states in 2025, colored by people on SNAP as a percent of people under 130% of the poverty line. Most states are orange, under 95%. Seven, mostly in the Mountain West and the Plains, are under 50%. Oregon, Massachusetts and New Mexico are light blue, over 105%; Illinois and Pennsylvania are gray, near 100%."
-meta_title:
-description:
-keywords:
+meta_title: "SNAP by State and County: Interactive Map, 2003 to 2026"
+description: "Free interactive map comparing people on SNAP with people under 130% of the poverty line in every state and county, with SNAP counts through August 2026."
+keywords: SNAP by state, SNAP by county, food stamps by state, SNAP participation map, SNAP and poverty, SNAP coverage, SNAP 2026
 schema_type: dataset
 drop_cap: false
 heading_spacer: 20px
