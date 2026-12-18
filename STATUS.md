@@ -6,7 +6,7 @@ Process: ~/.claude/d4tp-process/PROCESS.md
 ## Current
 
 Post: snap-state-map-viz (the new viz page) and the refreshed 2025 post. No separate "one year later" post (Eric, December 18, 2026: the viz page carries that wording).
-Step: 2g done for the viz page. Waiting on Eric: publish the Migration Release; merge and deploy the redirect branch (fix/snap-viz-redirects, off production, in d4tp_website_design); then unpublish the three old pages. Step 3 (social) next if wanted.
+Step: 3 (social) drafted for the viz page. Also waiting on Eric: publish the Migration Release; merge and deploy the redirect branch (fix/snap-viz-redirects, off production, in d4tp_website_design); then unpublish the three old pages. Step 3 (social) next if wanted.
 Since: 2026-12-18
 
 ## Decisions (Eric, December 15, 2026)
