@@ -71,3 +71,4 @@ None.
 - 2026-12-18 Viz page: 2f confirmed; 2g EMAIL.md drafted from Eric's Purpose text.
 - 2026-12-18 Viz page: 2g confirmed (EMAIL.md approved).
 - 2026-12-18 Eric: no separate one-year-later post. Redirects for the three old viz pages committed on branch fix/snap-viz-redirects (off production) in d4tp_website_design, pushed; not merged or deployed.
+- 2026-12-18 Importer fixed for nested bold/italic and links inside bold; 2025 post re-pushed to its Prismic draft.
