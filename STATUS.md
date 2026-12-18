@@ -56,3 +56,4 @@ None.
 - 2026-12-17 2025 post rebuild started: 16 of 24 charts in posts/2025-snap-poverty-initiation/images/v2 (scripts/rebuild_2025_charts.py, numbers from the 2025 Tableau extracts, trimmed copies in data/processed/2025_*.csv); overlap check passes. Waiting on Eric: party colors, and whether to correct the 18 trifecta codes, before the 8 party charts.
 - 2026-12-18: 2025 post: edits 1-11 accepted and applied (correction and update notes, Tableau-era wording); charts approved; POST.md now points at images/v2 with #### titles and new alt text.
 - 2026-12-18: edit 12 (1,972 counties) applied; 2025 post pushed to Prismic as a draft (aThhYxIAACMAe19M, Migration Release).
+- 2026-12-18: explorer spread view fits short frames (780px embed): rows sized to the frame, postal codes, every other label under 9.5px rows. Viz check ok at 360-1100 in 780 and 1280 frames.
