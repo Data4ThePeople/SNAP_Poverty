@@ -61,3 +61,4 @@ None.
 - 2026-12-18 Viz page 2b: Eric edited Purpose and Read this first; look-over edits 1-6 accepted and applied.
 - 2026-12-18 Viz page: 2b confirmed by Eric; 2c opened.
 - 2026-12-18 Viz page: 2c confirmed; 2d hero made from the 2025 state map (charts/05), trimmed and padded to 1680x1080, alt text set.
+- 2026-12-18 Viz page hero: words added beside the map (scripts/hero_viz.py); hero rules for words on a chart hero added to PROCESS.md 2d.
