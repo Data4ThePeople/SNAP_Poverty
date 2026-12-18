@@ -19,7 +19,7 @@ dividers: false
 
 # SNAP Coverage of People in or Near Poverty, by State and County: An Interactive Map, 2003 to 2026
 
-<iframe src="https://data4thepeople.github.io/SNAP_Poverty/dist/?v=20261218" width="100%" height="1280" loading="lazy" style="border:0" title="SNAP coverage of people in or near poverty, by state and county: interactive map, 2003 to 2026"></iframe>
+<iframe src="https://data4thepeople.github.io/SNAP_Poverty/dist/?v=20261218" width="100%" height="780" loading="lazy" style="border:0" title="SNAP coverage of people in or near poverty, by state and county: interactive map, 2003 to 2026"></iframe>
 
 ::: spacer 40px
 

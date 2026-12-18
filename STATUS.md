@@ -65,3 +65,4 @@ None.
 - 2026-12-18 Viz page: 2d confirmed; 2e opened, draft meta title, description and keywords written.
 - 2026-12-18 Viz page: 2e confirmed; 2f opened.
 - 2026-12-18 Viz page: Eric split the second Purpose paragraph in two; re-pushed to the same Prismic draft.
+- 2026-12-18 Viz page embed 1280px -> 780px (Eric: play button and map not on screen together); all views pass at 780; re-pushed.
