@@ -127,7 +127,7 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     <p><strong>Counties.</strong> County SNAP counts are for July. We scale each
     state's counties so they add up to the state's yearly average. County
     poverty figures are model estimates with wide margins in small counties;
-    the hover card shows Census's 90% range. Connecticut counties are blank in
+    the hover card shows Census's 90% range when the measure is poverty. Connecticut counties are blank in
     2021: the SNAP counts that year use the state's new planning regions, while
     Census's poverty estimates still use the old counties. In years when a
     county in Alaska or South Dakota had been renamed or split in the SNAP file
@@ -403,34 +403,44 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
   }
 
   // ---- hover card ----
-  // Hover card: plain sentences, then poverty and SNAP as a share of residents over time
-  // (the layout of the 2025 Tableau card).
+  // Hover card: built around the measure chosen (coverage at 130% or at the poverty line, SNAP or poverty as a
+  // percent of residents): plain sentences, the rank and U.S. figure, then that measure every year.
   const share = (num_, den) => num_ != null && den ? num_ / den : null;
   const p1 = v => v == null || !isFinite(v) ? 'no data' : (v * 100).toFixed(1) + '%';
-  function spark(o, isState) {
-    const yrs = isState ? YRS : CYRS, w = 250, h = 92, l = 36, r = 8, t = 8, b = 18;
-    const pts = yrs.map((y, i) => ({ y, pov: share(o.p[i], o.n0[i]), snap: share(o.s[i], o.n0[i]) }));
-    if (isState) pts.push({ y: PY, pov: null, snap: share(DATA.part.s[o.f], o.n0[o.n0.length - 1]), part: true });
-    const vs = pts.flatMap(d => [d.pov, d.snap]).filter(v => v != null && isFinite(v));
+  // A small chart of one or two series for this place, every year; the year shown gets a dot.
+  // lines: [{ v: [value per year], col: '--d4-s1' }]; ref: a reference value drawn as a darker line (100% for coverage).
+  function spark(yrs, lines, ref, partial) {
+    const w = 250, h = 92, l = 36, r = 8, t = 8, b = 18;
+    const vs = lines.flatMap(L => L.v).concat(partial ? [partial.v, partial.from] : []).filter(v => v != null && isFinite(v));
     if (vs.length < 2) return null;
-    const stepv = Math.max(...vs) > 0.3 ? 0.1 : 0.05, hi = Math.ceil(Math.max(...vs) / stepv) * stepv;
-    const X = y => l + (y - pts[0].y) / (pts[pts.length - 1].y - pts[0].y) * (w - l - r), Y = v => t + (hi - v) / hi * (h - t - b);
+    const top = Math.max(...vs, ref || 0);
+    const stepv = top > 1.5 ? 0.5 : top > 0.6 ? 0.25 : top > 0.3 ? 0.1 : 0.05, hi = Math.ceil(top / stepv) * stepv;
+    const allY = partial ? yrs.concat([partial.y]) : yrs;
+    const X = y => l + (y - allY[0]) / (allY[allY.length - 1] - allY[0]) * (w - l - r), Y = v => t + (hi - v) / hi * (h - t - b);
     const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', w); s.setAttribute('height', h); s.setAttribute('class', 'spark');
     for (let v = 0; v <= hi + 1e-9; v += stepv) {
-      el('line', { x1: l, x2: w - r, y1: Y(v), y2: Y(v), stroke: C('--d4-grid') }, s);
+      el('line', { x1: l, x2: w - r, y1: Y(v), y2: Y(v), stroke: ref != null && Math.abs(v - ref) < 1e-9 ? C('--d4-text-muted') : C('--d4-grid') }, s);
       const tt = el('text', { x: l - 4, y: Y(v) + 4, 'text-anchor': 'end' }, s); tt.textContent = Math.round(v * 100) + '%';
     }
-    for (const yy of [pts[0].y, pts[pts.length - 1].y]) { const tt = el('text', { x: X(yy), y: h - 3, 'text-anchor': yy === pts[0].y ? 'start' : 'end' }, s); tt.textContent = yy; }
-    const path = (k, keep) => { let d = '', pen = false; for (const p of pts) { const v = p[k]; if (v == null || !isFinite(v) || !keep(p)) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(p.y).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; } return d; };
-    el('path', { d: path('pov', () => true), fill: 'none', stroke: C('--d4-s2'), 'stroke-width': 2 }, s);
-    el('path', { d: path('snap', p => !p.part), fill: 'none', stroke: C('--d4-s1'), 'stroke-width': 2 }, s);
-    const last = pts[pts.length - 1], prev = pts[pts.length - 2];
-    if (last.part && last.snap != null && prev.snap != null) {       // the partial year, dashed
-      el('path', { d: `M${X(prev.y)} ${Y(prev.snap)}L${X(last.y)} ${Y(last.snap)}`, fill: 'none', stroke: C('--d4-s1'), 'stroke-width': 2, 'stroke-dasharray': '3 3' }, s);
+    for (const yy of [allY[0], allY[allY.length - 1]]) { const tt = el('text', { x: X(yy), y: h - 3, 'text-anchor': yy === allY[0] ? 'start' : 'end' }, s); tt.textContent = yy; }
+    for (const L of lines) {
+      let d = '', pen = false;
+      yrs.forEach((y, i) => { const v = L.v[i]; if (v == null || !isFinite(v)) { pen = false; return; } d += (pen ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; });
+      el('path', { d, fill: 'none', stroke: C(L.col), 'stroke-width': 2 }, s);
     }
-    const y = effYear(), cur = pts.find(p => p.y === y);
-    if (cur) for (const [k, col] of [['pov', '--d4-s2'], ['snap', '--d4-s1']]) if (cur[k] != null) el('circle', { cx: X(y), cy: Y(cur[k]), r: 3, fill: C(col) }, s);
+    if (partial && partial.v != null && partial.from != null)       // the partial year, dashed
+      el('path', { d: `M${X(yrs[yrs.length - 1])} ${Y(partial.from)}L${X(partial.y)} ${Y(partial.v)}`, fill: 'none', stroke: C(lines[0].col), 'stroke-width': 2, 'stroke-dasharray': '3 3' }, s);
+    const y = effYear(), i = yrs.indexOf(y);
+    for (const L of lines) { const v = i >= 0 ? L.v[i] : (partial && y === partial.y ? partial.v : null); if (v != null && isFinite(v)) el('circle', { cx: X(y), cy: Y(v), r: 3, fill: C(L.col) }, s); }
     return s;
+  }
+  const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  // Rank of a place on the chosen measure, highest first: among states, or among the counties of its state.
+  function rankOf(o, y, meas) {
+    const pool = o.f.length === 2 ? ST : CO.filter(c => c.f.slice(0, 2) === o.f.slice(0, 2));
+    const vals = pool.map(q => cov(q, y, meas)).filter(v => v != null && isFinite(v)), v = cov(o, y, meas);
+    if (v == null || vals.length < 2) return null;
+    return { r: vals.filter(x => x > v).length + 1, n: vals.length };
   }
 
   function showPlace(f, pinned, px, py) {
@@ -442,25 +452,53 @@ html.embed .v-spread #search, html.embed .v-spread #reset { display: none; }
     const add = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; tip.appendChild(e); return e; };
     const B = v => `<strong>${v}</strong>`;
     add('div', 'big', o.n);
+    const m = S.measure, pool = isState ? 'states and DC' : `counties in ${stBy.get(f.slice(0, 2)).n}`;
+    // One line: rank among states (or the state's counties) on this measure, and the U.S. figure.
+    const rankUS = (us) => { const rk = rankOf(o, y, m), f_ = MEAS[m].kind === 'ratio' ? pct : p1;
+      const parts = []; if (rk) parts.push(`${ord(rk.r)} highest of ${rk.n} ${pool}`); if (us != null) parts.push(`United States: ${f_(us)}`);
+      if (parts.length) add('div', 'sub', parts.join('. ') + '.'); };
+    const change = (v, pv, yy) => { if (pv == null) return; add('div', 'sub', p1(v) === p1(pv) ? `About the same as in ${yy} (${p1(pv)}).` : `${v > pv ? 'Up' : 'Down'} from ${p1(pv)} in ${yy}.`); };
+    const p130 = (j) => o.p[j] != null && o.r[j] != null ? o.p[j] * o.r[j] / 1000 : null;
+    const snapNote = isState ? 'a monthly average' : 'a July count, scaled to the state\'s yearly average';
+    let sp = null, spLab = '';
     if (y === PY) {
       add('div', '', `From January to ${DATA.part.last}, ${B(p1(share(DATA.part.s[o.f], o.n0[o.n0.length - 1])))} of residents received SNAP (preliminary). Poverty figures for ${PY} are not out yet.`);
-    } else if (i >= 0) {
-      const pv = share(o.p[i], o.n0[i]), sn = share(o.s[i], o.n0[i]);
-      add('div', '', `In ${y}, ${B(p1(pv))} of residents lived in poverty, and ${B(p1(sn))} received SNAP.`);
-      const c130 = cov(o, y, '130'), c100 = cov(o, y, '100');
-      if (c130 != null) add('div', '', `The number on SNAP equaled ${B(pct(c130))} of the number of people under 130% of the poverty line (${pct(c100)} of the number in poverty).`);
-      else if (c100 != null) add('div', '', `The number on SNAP equaled ${B(pct(c100))} of the number of people in poverty.`);
-      if (o.lb && o.lb[i] != null) add('div', 'sub', `Census poverty count ${num(o.p[i])}, 90% range ${num(o.lb[i])} to ${num(o.ub[i])}.`);
+      sp = spark(yrs, [{ v: yrs.map((_, j) => share(o.s[j], o.n0[j])), col: '--d4-s1' }], null, isState ? { y: PY, v: share(DATA.part.s[o.f], o.n0[o.n0.length - 1]), from: share(o.s[o.s.length - 1], o.n0[o.s.length - 1]) } : null);
+      spLab = '<span class="pl">On SNAP</span>, percent of residents';
+    } else if (i >= 0 && (m === '130' || m === '100')) {
+      const c = cov(o, y, m), other = cov(o, y, m === '130' ? '100' : '130');
+      const den = m === '130' ? p130(i) : o.p[i], line = m === '130' ? 'under 130% of the poverty line' : 'in poverty';
+      if (c != null) {
+        add('div', '', `In ${y}, the number of people on SNAP equaled ${B(pct(c))} of the number of people ${line}.`);
+        add('div', '', `${B(num(o.s[i]))} on SNAP (${snapNote}); about ${B(num(den))} ${line}.`);
+        if (other != null) add('div', 'sub', m === '130' ? `Measured against people in poverty instead: ${pct(other)}.` : `Measured against people under 130% of the poverty line instead: ${pct(other)}.`);
+        rankUS(usCov(y, m));
+      } else add('div', '', `No ${m === '130' ? '130%' : 'poverty-line'} figure for ${y}.${m === '130' ? ' This measure starts in ' + firstYear() + '.' : ''}`);
+      const v = yrs.map(yy => cov(o, yy, m));
+      sp = spark(yrs, [{ v, col: '--d4-s1' }], 1);
+      spLab = `<span class="pl">Coverage, ${m === '130' ? '130% line' : 'poverty line'}</span>, every year; the dark line is 100%`;
+    } else if (i >= 0 && m === 'snap') {
+      const v = share(o.s[i], o.n0[i]), pv = i > 0 ? share(o.s[i - 1], o.n0[i - 1]) : null;
+      add('div', '', `In ${y}, ${B(p1(v))} of residents received SNAP: ${B(num(o.s[i]))} people, ${snapNote}.`);
+      change(v, pv, yrs[i - 1]); rankUS(usCov(y, 'snap'));
+      sp = spark(yrs, [{ v: yrs.map((_, j) => share(o.s[j], o.n0[j])), col: '--d4-s1' }], null, isState ? { y: PY, v: share(DATA.part.s[o.f], o.n0[o.n0.length - 1]), from: share(o.s[o.s.length - 1], o.n0[o.s.length - 1]) } : null);
+      spLab = '<span class="pl">On SNAP</span>, percent of residents' + (isState ? `; January to ${DATA.part.last} dashed` : '');
+    } else if (i >= 0 && m === 'pov') {
+      const v = share(o.p[i], o.n0[i]), pv = i > 0 ? share(o.p[i - 1], o.n0[i - 1]) : null;
+      add('div', '', `In ${y}, ${B(p1(v))} of residents lived in poverty: about ${B(num(o.p[i]))} people.`);
+      if (o.lb && o.lb[i] != null) add('div', 'sub', `Census's 90% range: ${num(o.lb[i])} to ${num(o.ub[i])}.`);
+      change(v, pv, yrs[i - 1]); rankUS(usCov(y, 'pov'));
+      sp = spark(yrs, [{ v: yrs.map((_, j) => share(o.p[j], o.n0[j])), col: '--d4-s2' }]);
+      spLab = '<span class="pv">In poverty</span>, percent of residents';
     }
     const stf = f.slice(0, 2), pt = partyOf(stf, y);
     if (pt) add('div', 'sub', (isState ? '' : stBy.get(stf).n + ': ') + PARTY[pt] + ` in ${Math.min(y, YRS[YRS.length - 1])}.`);
     const ENDED = 'No broad eligibility: 130% gross income limit; households with an elderly or disabled member have none (Nov 2026). Broad eligibility at a 130% limit ended July 1, 2026, by state law.';
     const BBNOTE = { '16': ENDED, '18': ENDED, '05': 'Broad eligibility: income limit 165% of poverty for elderly or disabled households, 130% for others (Nov 2026).',
                      '36': 'Broad eligibility: income limit 200% of poverty for households with dependent-care costs, 150% for households with earnings (Nov 2026).' };
-    if (isState) add('div', 'sub', BBNOTE[stf] || (stBy.get(stf).b ? `Broad eligibility, income limit ${stBy.get(stf).b}% of poverty (Nov 2026).`
+    if (isState && m !== 'pov') add('div', 'sub', BBNOTE[stf] || (stBy.get(stf).b ? `Broad eligibility, income limit ${stBy.get(stf).b}% of poverty (Nov 2026).`
       : 'No broad eligibility: 130% gross income limit; households with an elderly or disabled member have none (Nov 2026).'));
-    const sp = spark(o, isState);
-    if (sp) { add('div', 'sub', '<span class="pv">In poverty</span> and <span class="pl">on SNAP</span>, percent of residents'); tip.appendChild(sp); }
+    if (sp) { add('div', 'sub', spLab); tip.appendChild(sp); }
     tip.classList.add('on');
     // Position: beside the pointer (or the place), flipped and held inside the box.
     const bw = box.clientWidth, bh = box.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;

@@ -66,3 +66,4 @@ None.
 - 2026-12-18 Viz page: 2e confirmed; 2f opened.
 - 2026-12-18 Viz page: Eric split the second Purpose paragraph in two; re-pushed to the same Prismic draft.
 - 2026-12-18 Viz page embed 1280px -> 780px (Eric: play button and map not on screen together); all views pass at 780; re-pushed.
+- 2026-12-18 Explorer: hover card follows the chosen measure (130%, poverty line, SNAP %, poverty %), with rank and U.S. figure and that measure's history; viz check ok. Viz page text about the card goes to Eric as numbered edits.
