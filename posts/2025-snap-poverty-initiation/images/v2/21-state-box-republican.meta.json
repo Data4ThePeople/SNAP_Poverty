@@ -1,9 +1,9 @@
 {
-  "title": "State SNAP coverage of the poverty population, republican trifectas",
-  "caption": "Each dot is a state with a republican trifecta that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023.",
+  "title": "SNAP coverage by state, Republican trifectas, 2003 to 2023",
+  "caption": "Each dot is a state with a Republican trifecta that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023.",
   "source": "U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service; Ballotpedia",
   "source_ids": [],
-  "alt": "Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a republican trifecta. There were 13 such states in 2003, with a median of 56.1%, and 22 in 2023, with a median of 76.7%.",
+  "alt": "Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a Republican trifecta. There were 13 such states in 2003, with a median of 56.1%, and 22 in 2023, with a median of 76.7%.",
   "width": "column",
   "data_through": "2023",
   "cadence": "yearly",

@@ -185,7 +185,7 @@ def us_map(name, shapes, values, lw, state_lines):
 v23 = st[st.year == 2023].set_index("fips").coverage
 us_map("14-map-states-2023", geo["state"], v23, 0.8, False)
 write_csv("14-map-states-2023", [(2023, round(v * 100, 1), st.set_index("fips").state[f].iloc[0]) for f, v in v23.items()])
-d4.write_meta(OUT / "14-map-states-2023", title="SNAP coverage of the poverty population by state, 2023",
+d4.write_meta(OUT / "14-map-states-2023", title="Map of SNAP coverage of the poverty population, 2023",
               caption="People on SNAP as a percent of people in poverty, 2023. Orange is under 100%, blue is 100% or more.",
               source=SRC,
               alt=(f"Map of SNAP coverage of the poverty population by state in 2023. {int((v23 < 1).sum())} of 50 states are "
@@ -334,6 +334,7 @@ def year_axes(ax):
 
 # 19-21: state coverage by year, one chart per party
 for k, p in enumerate(["Democratic", "Divided", "Republican"]):
+    TN = {"Democratic": "Democratic trifecta", "Republican": "Republican trifecta", "Divided": "divided government"}
     name = f"{19 + k}-state-box-{p.lower()}"
     fig, ax = d4.figure(1600, 1400)
     rows = []
@@ -348,10 +349,10 @@ for k, p in enumerate(["Democratic", "Divided", "Republican"]):
     write_csv(name, rows)
     med = {y: np.median([r[1] for r in rows if r[0] == y]) for y in (2003, 2023) if any(r[0] == y for r in rows)}
     n03 = sum(r[0] == 2003 for r in rows); n23 = sum(r[0] == 2023 for r in rows)
-    d4.write_meta(OUT / name, title=f"State SNAP coverage of the poverty population, {PNAME[p].lower()}s",
-                  caption=f"Each dot is a state with a {PNAME[p].lower()} that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023.",
+    d4.write_meta(OUT / name, title=f"SNAP coverage by state, {TN[p]}s, 2003 to 2023",
+                  caption=f"Each dot is a state with a {TN[p]} that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023.",
                   source=SRC + "; Ballotpedia",
-                  alt=(f"Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a {PNAME[p].lower()}. "
+                  alt=(f"Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a {TN[p]}. "
                        f"There were {n03} such states in 2003, with a median of {med[2003]:.1f}%, and {n23} in 2023, with a median of {med[2023]:.1f}%."),
                   width="column", data_through="2023", cadence="yearly")
 
@@ -373,7 +374,7 @@ ax.annotate(f"{a23*100:.1f}%", (2023, a23 * 100), xytext=(0, -24), textcoords="o
 party_key(ax, 0.0, 1.03)
 d4.save(fig, OUT / "22-arkansas.png"); plt.close(fig)
 write_csv("22-arkansas", [(int(r.year), round(r.coverage * 100, 1), f"Arkansas ({PNAME[r.trifecta]})") for _, r in ar.iterrows()])
-d4.write_meta(OUT / "22-arkansas", title="Arkansas' SNAP coverage of the poverty population, 2003 to 2023",
+d4.write_meta(OUT / "22-arkansas", title="SNAP coverage in Arkansas and other states, 2003 to 2023",
               caption="Arkansas (outlined dots, colored by party control that year) against every other state (faded dots).",
               source=SRC + "; Ballotpedia",
               alt=(f"Dot chart of every state's SNAP coverage of the poverty population by year, with Arkansas highlighted. Arkansas "
@@ -428,7 +429,7 @@ party_key(ax, 0.0, 1.04, parties=[g for g, _ in groups], colors=GC)
 d4.save(fig, OUT / "24-counties-below-thresholds.png"); plt.close(fig)
 write_csv("24-counties-below-thresholds", rows)
 v = {(r[2], r[0]): r[1] for r in rows}
-d4.write_meta(OUT / "24-counties-below-thresholds", title="Share of counties below each coverage level, by state party, 2022",
+d4.write_meta(OUT / "24-counties-below-thresholds", title="Counties below each coverage level, by state party, 2022",
               caption="Percent of counties whose SNAP coverage of the poverty population is under 125%, 100%, 75% and 50%, by the state's party control, 2022.",
               source="U.S. Census Bureau (SAIPE and SAIPE model inputs); Ballotpedia",
               alt=(f"Grouped bar chart of the share of counties below four SNAP coverage levels in 2022. Under 100%: "
@@ -468,7 +469,7 @@ fig, ax = county_box("25-county-box-2022")
 d4.save(fig, OUT / "25-county-box-2022.png"); plt.close(fig)
 write_csv("25-county-box-2022", [(2022, round(r.coverage * 100, 1), f"{r.county} ({r.State})") for _, r in c22d.iterrows()])
 med = c22d.groupby("State").coverage.median() * 100
-d4.write_meta(OUT / "25-county-box-2022", title="SNAP coverage of the poverty population by county and state, 2022",
+d4.write_meta(OUT / "25-county-box-2022", title="SNAP coverage by county and state, 2022",
               caption="Each dot is a county, sized by its number of people in poverty and colored by the state's party control. Boxes show the middle half of each state's counties; states are sorted by their median county.",
               source="U.S. Census Bureau (SAIPE and SAIPE model inputs); Ballotpedia",
               alt=(f"Box plot of county SNAP coverage of the poverty population within each state in 2022, sorted by the median county. "
