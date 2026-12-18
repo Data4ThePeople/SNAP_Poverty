@@ -30,3 +30,10 @@ on the state map. Each view can still be linked directly on the explorer itself:
 After the redirects are live, unpublish the three Prismic documents (snap-state-box-whisker
 aTxxFxIAACMAgwta, snap-county-heat-map aTx1bRIAACIAgxOT, snap-county-box-whisker aTx6MxIAACIAgxuz) and
 take them out of the sitemap. None of the five SNAP pages in this repo links to them.
+
+## Pull requests (December 18, 2026)
+
+- #26: fix/snap-viz-redirects into production (live site). Merge, then deploy (Bitbucket pipeline pushes production to Heroku).
+- #27: fix/snap-viz-redirects-main into main (new design), so the redirects carry over at launch.
+
+After deploy: check the six old URLs return 301, then unpublish the three Prismic documents.
