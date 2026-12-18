@@ -6,7 +6,7 @@ Process: ~/.claude/d4tp-process/PROCESS.md
 ## Current
 
 Post: snap-state-map-viz (the new viz page) and the refreshed 2025 post. No separate "one year later" post (Eric, December 18, 2026: the viz page carries that wording).
-Step: 3 (social) drafted for the viz page. Also waiting on Eric: publish the Migration Release; merge and deploy the redirect branch (fix/snap-viz-redirects, off production, in d4tp_website_design); then unpublish the three old pages. Step 3 (social) next if wanted.
+Step: 3 done for the viz page. Step 4a (outreach list) next. Also waiting on Eric: publish the Migration Release; merge and deploy the redirect branch (fix/snap-viz-redirects, off production, in d4tp_website_design); then unpublish the three old pages.
 Since: 2026-12-18
 
 ## Decisions (Eric, December 15, 2026)
@@ -34,7 +34,7 @@ Since: 2026-12-18
 | 2e | SEO | 2026-12-18 | viz page; Claude's draft kept |
 | 2f | Pushed to Prismic (draft) | 2026-12-18 | viz page; 780px embed, card per measure |
 | 2g | Mailchimp teaser | 2026-12-18 | viz page; EMAIL.md approved |
-| 3  | Social posts | | |
+| 3  | Social posts | 2026-12-18 | viz page; X, Bluesky, LinkedIn |
 | 4a | Outreach list | | |
 | 4b | Outreach drafts in Gmail | | |
 
@@ -74,3 +74,4 @@ None.
 - 2026-12-18 Importer fixed for nested bold/italic and links inside bold; 2025 post re-pushed to its Prismic draft.
 - 2026-12-18 Publish date fix: the corrections block's date lines had overwritten the post's date in the importer (fixed: top-level keys only). 2025 post re-pushed with published 2025-12-18, updated 2026-12-18.
 - 2026-12-18 Carousel captions overlapped the charts (site draws them over the image bottom): carousel copies with bottom white space (*-carousel.png) and one-line captions; re-pushed.
+- 2026-12-18 Step 3 done for the viz page: SOCIAL.md (X, Bluesky, LinkedIn).
