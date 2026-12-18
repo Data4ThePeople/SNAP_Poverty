@@ -4,7 +4,14 @@ subtitle: Access to food assistance for people in poverty depends more on their 
 slug: snap-poverty-initiation
 prismic_id: aThhYxIAACMAe19M
 date: 2025-12-18
-updated: 2025-12-18
+updated: 2026-12-18
+corrections:
+  - type: update
+    date: 2026-12-18
+    text: "We redrew every chart in our new design and replaced the four interactive Tableau charts with still images. For the latest data, through 2025, see our [interactive map](https://www.data4thepeople.com/p/snap-state-map-viz)."
+  - type: correction
+    date: 2026-12-18
+    text: "The table of state party control behind this post had 18 state-years wrong. Iowa (2007 to 2010), Louisiana (2004 to 2007), Oklahoma (2003 to 2004), New Hampshire (2003 to 2004) and Nevada (2015 to 2016) had one-party trifectas, not divided governments. Kansas (2003 to 2006) had a divided government, not a Republican trifecta. We fixed the charts and the years of Arkansas's party control. In 2010, 21.3 million people on SNAP lived in divided states, not 21.6 million. Separately, 16 states were below 80% in 2023, not 17. Our 2019 figures for Washington, Michigan, Vermont and Delaware counted January and February 2019, which the shutdown distorted; they now use the other 10 months."
 meta_title: Has America given up fighting the War on Poverty?
 description: Access to food assistance for people in poverty depends more on their zip code than on their income
 keywords: SNAP, poverty, food assistance
@@ -12,6 +19,12 @@ hero: images/20251212_1130_1950sSNAPPersonification_simple_compose_01kc9p8vxbe0d
 ---
 
 # Has America given up fighting the War on Poverty?
+
+::: blurb-full
+**Update, December 18, 2026.** We redrew every chart in our new design and replaced the four interactive Tableau charts with still images. For the latest data, through 2025, see our [interactive map](https://www.data4thepeople.com/p/snap-state-map-viz).
+
+**Correction, December 18, 2026.** The table of state party control behind this post had 18 state-years wrong. Iowa (2007 to 2010), Louisiana (2004 to 2007), Oklahoma (2003 to 2004), New Hampshire (2003 to 2004) and Nevada (2015 to 2016) had one-party trifectas, not divided governments. Kansas (2003 to 2006) had a divided government, not a Republican trifecta. We fixed the charts and the years of Arkansas's party control. In 2010, 21.3 million people on SNAP lived in divided states, not 21.6 million. Separately, 16 states were below 80% in 2023, not 17. Our 2019 figures for Washington, Michigan, Vermont and Delaware counted January and February 2019, which the shutdown distorted; they now use the other 10 months.
+:::
 
 ::: blurb-full
 *This post includes several [interactive data visualizations](https://www.data4thepeople.com/blog/visualization), which are best viewed on a computer or tablet. However, if you must use your phone, at least turn it landscape.*
@@ -55,7 +68,7 @@ Unfortunately, when you zoom to the state level, we find that this isn't the cas
 
 It's a story of haves and have nots, based on state.
 
-My first interactive visualization shows that half the states had a SNAP Coverage Rate below 100% in 2023 with 17 states below 80% and 7 below 70%.
+My first interactive visualization shows that half the states had a SNAP Coverage Rate below 100% in 2023 with 16 states below 80% and 7 below 70%.
 
 ::: tableau State-levelSNAPParticipationHeatMap/Dashboard1
 
@@ -141,7 +154,7 @@ What went down 15 years ago was called “the 2010 Red Wave.” To get a sense o
 ![Number of state government trifectas by party 2003-2023](images/numberofstategovernmenttrifectasbyparty.png)
 *Source: Ballotpedia, Data 4 The People*
 
-The following chart shows how many lives on SNAP lived in trifecta states (by party) versus divided states. In 2010, 21.6 million out of 41.5 million people on SNAP lived in divided states. In 2011, that dropped to just 12.1 million out of 45.2 million people. Fast forward to 2023 and only 8.2 million people on SNAP live in divided states out of a total 41.7 million people on SNAP. 
+The following chart shows how many lives on SNAP lived in trifecta states (by party) versus divided states. In 2010, 21.3 million out of 41.5 million people on SNAP lived in divided states. In 2011, that dropped to just 12.1 million out of 45.2 million people. Fast forward to 2023 and only 8.2 million people on SNAP live in divided states out of a total 41.7 million people on SNAP. 
 
 ![Number of people on SNAP over time by state trifecta party](images/numberofpeopleonsnapbyparty.png)
 *Source: Ballotpedia, USDA, Data 4 The People*
@@ -168,7 +181,7 @@ I've extracted these views for you in the image carousel below, which show the g
 
 ::: spacer 5px
 
-One of the most fascinating states, in my view, is Arkansas. This is because Arkansas went from a divided government (2003-2006) to a Democratic trifecta (2007-2011) back to a divided government (2012-2015) then to a Republican trifecta (2015-Present). It’s striking to see how precipitously the SNAP Coverage Rate fell since Republicans gained full control of Arkansas' state government in 2015 - its SNAP Coverage Rate dropped from 90.3% in 2014 to 53.9% in 2023. 
+One of the most fascinating states, in my view, is Arkansas. This is because Arkansas went from a divided government (2003-2006) to a Democratic trifecta (2007-2012) back to a divided government (2013-2014) then to a Republican trifecta (2015-present). It’s striking to see how precipitously the SNAP Coverage Rate fell since Republicans gained full control of Arkansas' state government in 2015 - its SNAP Coverage Rate dropped from 90.3% in 2014 to 53.9% in 2023. 
 
 ![Arkansas' SNAP Coverage of Poverty Population over time](images/Arkansasboxwhisker.png)
 *Source: Ballotpedia, Census.gov, USDA, Data 4 The People*

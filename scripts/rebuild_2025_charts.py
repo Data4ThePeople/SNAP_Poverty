@@ -1,8 +1,10 @@
 """Rebuild the December 18, 2025 post's charts in the house design (CHARTS.md, "Rebuilding an older chart").
 
-Only the look changes. Every number comes from the 2025 Tableau extracts (data/raw/old_tableau/, the data
-the 2025 charts were drawn from; trimmed copies in data/processed/2025_*.csv), so each value matches the
-old chart. The poverty-line measure, years and chart types stay as they were.
+Only the look changes, plus the corrections noted at the top of the post (December 18, 2026). Every number
+comes from the 2025 Tableau extracts (data/raw/old_tableau/, the data the 2025 charts were drawn from; trimmed
+copies in data/processed/2025_*.csv), except: party control comes from the corrected table in
+coverage_state.csv, and the 2019 figures for Washington, Michigan, Vermont and Delaware use the rebuild's
+10-month average, because the 2019 shutdown distorted their January and February counts. The poverty-line measure, years and chart types stay as they were.
 
 Output: posts/2025-snap-poverty-initiation/images/v2/<name>.png, .csv and .meta.json.
 Run from scripts/: PYTHONPATH=. ../.venv/bin/python rebuild_2025_charts.py
@@ -43,6 +45,12 @@ if RAW.exists():
         .sort_values(["year", "fips"]).to_csv(PROC / "2025_county.csv", index=False)
 st = pd.read_csv(PROC / "2025_state.csv", dtype={"fips": str})
 co = pd.read_csv(PROC / "2025_county.csv", dtype={"fips": str})
+# Correction, December 18, 2026: 2019 SNAP counts for four states, from the rebuild (10 months, no Jan-Feb).
+_new = pd.read_csv(PROC / "coverage_state.csv", dtype={"fips": str}).set_index(["fips", "year"])
+for f in ["53", "26", "50", "10"]:
+    i = (st.fips == f) & (st.year == 2019); n = _new.loc[(f, 2019)]
+    st.loc[i, "snap_pct"] = st.loc[i, "snap_pct"] * n.snap / st.loc[i, "snap"]
+    st.loc[i, "snap"] = n.snap; st.loc[i, "coverage"] = st.loc[i, "snap"] / st.loc[i, "poverty"]
 geo = json.loads((PROC / "geo.json").read_text())
 
 # The 2025 color scale: 25-point steps from 25% to 150%, new colors (orange under 100%, blue over).
