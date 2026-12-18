@@ -6,7 +6,7 @@ prismic_id: aTwh_BIAACQAgmoN
 date: 2026-12-18
 section: Visualization
 hero: images/snap-state-map-viz-hero-1680x1080.png
-hero_alt:
+hero_alt: "Map of the United States colored by SNAP coverage in 2025: people on SNAP as a percent of people under 130% of the poverty line. Most states are shades of orange, meaning under 95%. Seven states, mostly in the Mountain West and the Plains, are under 50%, with Wyoming lowest at 36%. Oregon, Massachusetts and New Mexico are light blue, over 105%. Illinois and Pennsylvania are gray, near 100%."
 meta_title:
 description:
 keywords:
