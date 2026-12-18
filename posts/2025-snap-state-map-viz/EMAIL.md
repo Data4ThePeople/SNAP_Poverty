@@ -19,7 +19,9 @@ Interactive map: SNAP coverage of people in or near poverty, every state and cou
 
 ## 2. Headline
 
+```
 SNAP Coverage of People in or Near Poverty, by State and County: An Interactive Map, 2003 to 2026
+```
 
 ## 3. Body, part one
 
