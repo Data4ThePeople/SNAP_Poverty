@@ -105,35 +105,35 @@ Here’s the pattern: in the 2000s, essentially all states - liberal and conserv
 #### Poverty and SNAP as a percent of population, 10 states
 
 ::: carousel
-![Line chart for Florida, 2003 to 2023. The share of people in poverty went from 13.0% to 12.4%, and the share on SNAP from 6.2% to 13.8%. SNAP first matched or passed poverty in 2012.](images/v2/04-pov-snap-florida.png)
-*Florida, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for Florida, 2003 to 2023. The share of people in poverty went from 13.0% to 12.4%, and the share on SNAP from 6.2% to 13.8%. SNAP first matched or passed poverty in 2012.](images/v2/04-pov-snap-florida-carousel.png)
+*Florida, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for Mississippi, 2003 to 2023. The share of people in poverty went from 18.3% to 18.3%, and the share on SNAP from 12.8% to 14.0%. SNAP first matched or passed poverty in 2014.](images/v2/05-pov-snap-mississippi.png)
-*Mississippi, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for Mississippi, 2003 to 2023. The share of people in poverty went from 18.3% to 18.3%, and the share on SNAP from 12.8% to 14.0%. SNAP first matched or passed poverty in 2014.](images/v2/05-pov-snap-mississippi-carousel.png)
+*Mississippi, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for Kansas, 2003 to 2023. The share of people in poverty went from 10.4% to 11.2%, and the share on SNAP from 6.1% to 6.5%. SNAP stays below poverty in every year.](images/v2/06-pov-snap-kansas.png)
-*Kansas, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for Kansas, 2003 to 2023. The share of people in poverty went from 10.4% to 11.2%, and the share on SNAP from 6.1% to 6.5%. SNAP stays below poverty in every year.](images/v2/06-pov-snap-kansas-carousel.png)
+*Kansas, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for Indiana, 2003 to 2023. The share of people in poverty went from 10.0% to 12.2%, and the share on SNAP from 8.0% to 9.0%. SNAP stays below poverty in every year.](images/v2/07-pov-snap-indiana.png)
-*Indiana, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for Indiana, 2003 to 2023. The share of people in poverty went from 10.0% to 12.2%, and the share on SNAP from 8.0% to 9.0%. SNAP stays below poverty in every year.](images/v2/07-pov-snap-indiana-carousel.png)
+*Indiana, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for Georgia, 2003 to 2023. The share of people in poverty went from 13.4% to 13.7%, and the share on SNAP from 9.1% to 13.8%. SNAP first matched or passed poverty in 2012.](images/v2/08-pov-snap-georgia.png)
-*Georgia, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for Georgia, 2003 to 2023. The share of people in poverty went from 13.4% to 13.7%, and the share on SNAP from 9.1% to 13.8%. SNAP first matched or passed poverty in 2012.](images/v2/08-pov-snap-georgia-carousel.png)
+*Georgia, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for Illinois, 2003 to 2023. The share of people in poverty went from 11.4% to 11.6%, and the share on SNAP from 7.8% to 16.3%. SNAP first matched or passed poverty in 2012.](images/v2/09-pov-snap-illinois.png)
-*Illinois, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for Illinois, 2003 to 2023. The share of people in poverty went from 11.4% to 11.6%, and the share on SNAP from 7.8% to 16.3%. SNAP first matched or passed poverty in 2012.](images/v2/09-pov-snap-illinois-carousel.png)
+*Illinois, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for New York, 2003 to 2023. The share of people in poverty went from 14.3% to 14.1%, and the share on SNAP from 7.8% to 15.1%. SNAP first matched or passed poverty in 2012.](images/v2/10-pov-snap-new-york.png)
-*New York, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for New York, 2003 to 2023. The share of people in poverty went from 14.3% to 14.1%, and the share on SNAP from 7.8% to 15.1%. SNAP first matched or passed poverty in 2012.](images/v2/10-pov-snap-new-york-carousel.png)
+*New York, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for New Mexico, 2003 to 2023. The share of people in poverty went from 17.7% to 16.9%, and the share on SNAP from 10.7% to 22.5%. SNAP first matched or passed poverty in 2012.](images/v2/11-pov-snap-new-mexico.png)
-*New Mexico, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for New Mexico, 2003 to 2023. The share of people in poverty went from 17.7% to 16.9%, and the share on SNAP from 10.7% to 22.5%. SNAP first matched or passed poverty in 2012.](images/v2/11-pov-snap-new-mexico-carousel.png)
+*New Mexico, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for Massachusetts, 2003 to 2023. The share of people in poverty went from 9.5% to 10.5%, and the share on SNAP from 4.9% to 16.1%. SNAP first matched or passed poverty in 2009.](images/v2/12-pov-snap-massachusetts.png)
-*Massachusetts, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for Massachusetts, 2003 to 2023. The share of people in poverty went from 9.5% to 10.5%, and the share on SNAP from 4.9% to 16.1%. SNAP first matched or passed poverty in 2009.](images/v2/12-pov-snap-massachusetts-carousel.png)
+*Massachusetts, 2003 to 2023. Source: Census Bureau; USDA.*
 
-![Line chart for Pennsylvania, 2003 to 2023. The share of people in poverty went from 10.6% to 11.9%, and the share on SNAP from 7.1% to 15.5%. SNAP first matched or passed poverty in 2011.](images/v2/13-pov-snap-pennsylvania.png)
-*Pennsylvania, 2003 to 2023. People in poverty and people on SNAP, each as a percent of the population. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service.*
+![Line chart for Pennsylvania, 2003 to 2023. The share of people in poverty went from 10.6% to 11.9%, and the share on SNAP from 7.1% to 15.5%. SNAP first matched or passed poverty in 2011.](images/v2/13-pov-snap-pennsylvania-carousel.png)
+*Pennsylvania, 2003 to 2023. Source: Census Bureau; USDA.*
 :::
 
 But pay attention to what happens in the early 2010s in these charts. SNAP Coverage Rates of states started to diverge between liberal and conservative states. Some states, like Massachusetts, kept expanding SNAP well beyond its poverty level. Other states, like Kansas, slashed SNAP Coverage Rates back to 2003 levels. 
@@ -182,14 +182,14 @@ I've extracted these views for you in the image carousel below, which show the g
 #### SNAP coverage by state and party control, 2003 to 2023
 
 ::: carousel
-![Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a Democratic trifecta. There were 9 such states in 2003, with a median of 70.1%, and 17 in 2023, with a median of 112.9%.](images/v2/19-state-box-democratic.png)
-*Each dot is a state with a Democratic trifecta that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service; Ballotpedia.*
+![Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a Democratic trifecta. There were 9 such states in 2003, with a median of 70.1%, and 17 in 2023, with a median of 112.9%.](images/v2/19-state-box-democratic-carousel.png)
+*Democratic trifectas, 2003 to 2023. Source: Census Bureau; USDA; Ballotpedia.*
 
-![Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a divided government. There were 28 such states in 2003, with a median of 64.1%, and 11 in 2023, with a median of 106.0%.](images/v2/20-state-box-divided.png)
-*Each dot is a state with a divided government that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service; Ballotpedia.*
+![Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a divided government. There were 28 such states in 2003, with a median of 64.1%, and 11 in 2023, with a median of 106.0%.](images/v2/20-state-box-divided-carousel.png)
+*Divided governments, 2003 to 2023. Source: Census Bureau; USDA; Ballotpedia.*
 
-![Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a Republican trifecta. There were 13 such states in 2003, with a median of 56.1%, and 22 in 2023, with a median of 76.7%.](images/v2/21-state-box-republican.png)
-*Each dot is a state with a Republican trifecta that year. Boxes show the middle half of states; the line in each box is the median. 2003 to 2023. Source: U.S. Census Bureau (SAIPE); USDA Food and Nutrition Service; Ballotpedia.*
+![Box plot by year, 2003 to 2023, of SNAP coverage of the poverty population in states with a Republican trifecta. There were 13 such states in 2003, with a median of 56.1%, and 22 in 2023, with a median of 76.7%.](images/v2/21-state-box-republican-carousel.png)
+*Republican trifectas, 2003 to 2023. Source: Census Bureau; USDA; Ballotpedia.*
 :::
 
 ## An Arkansas case study

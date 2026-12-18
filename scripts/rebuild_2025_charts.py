@@ -520,3 +520,15 @@ d4.write_meta(OUT / "28-state-box-all", title="State SNAP coverage of the povert
                    f"by party control. The median state rose from {m03:.1f}% in 2003 to {m23:.1f}% in 2023."),
               width="column", data_through="2023", cadence="yearly")
 print("charts written to", OUT)
+
+
+# ---------- carousel copies: the site draws a carousel slide's caption over the bottom of the picture
+# (public/scss/_carousel.scss, .slide-source: position absolute, bottom 0), so each carousel chart gets
+# white space at the bottom for its one-line caption.
+from PIL import Image as _Im
+for _p in sorted(OUT.glob("*.png")):
+    if _p.stem.endswith("-carousel") or not (_p.stem[:2].isdigit() and (4 <= int(_p.stem[:2]) <= 13 or 19 <= int(_p.stem[:2]) <= 21)):
+        continue
+    _im = _Im.open(_p).convert("RGB"); _pad = round(_im.height * 0.11)
+    _out = _Im.new("RGB", (_im.width, _im.height + _pad), "white"); _out.paste(_im, (0, 0))
+    _out.save(OUT / f"{_p.stem}-carousel.png")
