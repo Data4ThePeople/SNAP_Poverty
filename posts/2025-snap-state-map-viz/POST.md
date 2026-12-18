@@ -33,14 +33,25 @@ dividers: false
 
 ::: spacer 5px
 
-In December 2025, we published [Has America given up fighting the War on Poverty?](https://www.data4thepeople.com/p/snap-poverty-initiation) with four separate interactive maps and charts. They compared the number of people on SNAP with the number of people living in poverty, state by state and county by county. This page replaces all four with one map, built from newer data.
+In December 2025, we published [Has America given up fighting the War on Poverty?](https://www.data4thepeople.com/p/snap-poverty-initiation) with four separate interactive maps and charts. They compared the number of people on SNAP with the number of people living in poverty, state by state and county by county. 
 
-The new map changes what it compares against. SNAP's gross income limit for most households is 130% of the poverty line, not 100%. So the map now divides the number of people on SNAP by the number of people under 130% of the poverty line. The earlier measure, people under the poverty line itself, is still one click away, so you can compare the two.
+This visualization has a special place in our hearts, as it is the first visualization we created at Data 4 The People. If you recall what was going on a year ago, the government was just coming out of its longest shutdown - one which stopped SNAP benefits on November 1, something no earlier shutdown had done, putting about 42 million Americans at risk of going without help buying food. This was the impetus for digging into SNAP. By the time our work was ready to publish, funding had been restored. But we had come across a bigger question that the shutdown had not raised. The program had been launched to help fight the war on poverty. So if we simply counted the number of people with SNAP benefits - by state and county - shouldn't it at least equal the number of people in poverty?
+
+Far too many places failed this simple test. And so we showed you that using four different data visualizations.
+
+Exactly one year later, we are now updating this work, replacing all four visualizations with one map, built from newer data.
+
+The new map also changes the benchmark. SNAP's gross income limit for most households is 130% of the poverty line, not 100%. A year ago, when we did this work with "sticks and stones" (that is, without the help of our trained team of data journalism AI agents), the poverty line itself was the only benchmark we could reliably calculate. With the tools we have built over the past year, we can now compare SNAP counts with the number of people under 130% of the federal poverty line. The earlier measure, people under the poverty line itself, is still one click away, so you can compare the two.
 
 The map covers every state from 2005 to 2025 and every county from 2009 to 2024 on the 130% measure, and back to 2003 on the poverty-line measure. It also shows SNAP and poverty as a percent of all residents, with SNAP counts for states through August 2026. It is free to use and needs no sign-in, and the data and code are on [GitHub](https://github.com/Data4ThePeople/SNAP_Poverty).
 
 ::: blurb Read this first
-This is not the share of eligible people who get SNAP. SNAP serves some people above 130% of the poverty line: 43 states and DC used broad eligibility rules at the end of 2025, with income limits up to 200%. Some people under 130% cannot get SNAP, because of asset limits, rules for many noncitizens, and rules for most college students. A state above 100% is not necessarily serving everyone in need, and a state below 100% is not necessarily turning eligible people away. County poverty figures are model estimates with wide margins in small counties.
+This map divides one number by another: the number of people on SNAP by the number of people under 130% of the poverty line. It is a rough guide to whether a place reaches the people who would qualify on income alone. It is not the share of eligible people who get SNAP, because getting SNAP is more complicated than an income test, as we explain in our [main research post](https://www.data4thepeople.com/p/snap-poverty-initiation).
+
+- Some people above 130% get SNAP. At the end of 2025, 43 states and DC used broad eligibility rules, with income limits up to 200%.
+- Some people under 130% cannot get SNAP, because of asset limits and rules for many noncitizens and most college students.
+
+So a high number does not mean everyone under the line gets SNAP. A number under 100% does mean fewer people got SNAP than lived under the line, so some people under the line were not on SNAP, though some of them may not have qualified. County poverty figures are model estimates, with wide margins in small counties.
 :::
 
 ::: spacer

@@ -58,3 +58,4 @@ None.
 - 2026-12-18: edit 12 (1,972 counties) applied; 2025 post pushed to Prismic as a draft (aThhYxIAACMAe19M, Migration Release).
 - 2026-12-18: explorer spread view fits short frames (780px embed): rows sized to the frame, postal codes, every other label under 9.5px rows. Viz check ok at 360-1100 in 780 and 1280 frames.
 - 2026-12-18 Viz page (snap-state-map-viz) moved to Step 2b by Eric; he edits POST.md directly. The 2025 post is pushed; the new post has not started.
+- 2026-12-18 Viz page 2b: Eric edited Purpose and Read this first; look-over edits 1-6 accepted and applied.
