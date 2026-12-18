@@ -35,7 +35,9 @@ dividers: false
 
 In December 2025, we published [Has America given up fighting the War on Poverty?](https://www.data4thepeople.com/p/snap-poverty-initiation) with four separate interactive maps and charts. They compared the number of people on SNAP with the number of people living in poverty, state by state and county by county. 
 
-This visualization has a special place in our hearts, as it is the first visualization we created at Data 4 The People. If you recall what was going on a year ago, the government was just coming out of its longest shutdown - one which stopped SNAP benefits on November 1, something no earlier shutdown had done, putting about 42 million Americans at risk of going without help buying food. This was the impetus for digging into SNAP. By the time our work was ready to publish, funding had been restored. But we had come across a bigger question that the shutdown had not raised. The program had been launched to help fight the war on poverty. So if we simply counted the number of people with SNAP benefits - by state and county - shouldn't it at least equal the number of people in poverty?
+This visualization has a special place in our hearts, as it is the first visualization we created at Data 4 The People. If you recall what was going on a year ago, the government was just coming out of its longest shutdown - one which stopped SNAP benefits on November 1, something no earlier shutdown had done, putting about 42 million Americans at risk of going without help buying food. This was the impetus for digging into SNAP.
+
+By the time our work was ready to publish, funding had been restored. But we had come across a bigger question that the shutdown had not raised. The program had been launched to help fight the war on poverty. So if we simply counted the number of people with SNAP benefits - by state and county - shouldn't it at least equal the number of people in poverty?
 
 Far too many places failed this simple test. And so we showed you that using four different data visualizations.
 

@@ -64,3 +64,4 @@ None.
 - 2026-12-18 Viz page hero: words added beside the map (scripts/hero_viz.py); hero rules for words on a chart hero added to PROCESS.md 2d.
 - 2026-12-18 Viz page: 2d confirmed; 2e opened, draft meta title, description and keywords written.
 - 2026-12-18 Viz page: 2e confirmed; 2f opened.
+- 2026-12-18 Viz page: Eric split the second Purpose paragraph in two; re-pushed to the same Prismic draft.
