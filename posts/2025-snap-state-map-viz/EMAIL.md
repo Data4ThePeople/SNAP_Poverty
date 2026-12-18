@@ -54,3 +54,9 @@ In 2025, the number of people on SNAP equaled 77.7% of the number of people unde
 ## 6. Call to action
 
 **[Explore SNAP coverage in every state and county](https://www.data4thepeople.com/p/snap-state-map-viz/)**
+
+## 7. Closing note
+
+```
+This is our last email of the year, and we've come full circle. On behalf of Amanda and the many volunteers who have come out of the woodwork and inspired us to keep going, we wish you a happy and relaxing holiday season and new year. We'll see you in 2027, ready to hit the gas on our goal: helping people discover the truth hidden in public data.
+```
