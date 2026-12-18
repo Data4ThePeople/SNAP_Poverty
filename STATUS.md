@@ -5,8 +5,8 @@ Process: ~/.claude/d4tp-process/PROCESS.md
 
 ## Current
 
-Post: snap-state-map-viz (the new viz page, posts/2025-snap-state-map-viz/POST.md). The new "one year later" post has not started (2a).
-Step: 2g done for the viz page; next: redirects for the three old viz pages, then the new post (2a)
+Post: snap-state-map-viz (the new viz page) and the refreshed 2025 post. No separate "one year later" post (Eric, December 18, 2026: the viz page carries that wording).
+Step: 2g done for the viz page. Waiting on Eric: publish the Migration Release; merge and deploy the redirect branch (fix/snap-viz-redirects, off production, in d4tp_website_design); then unpublish the three old pages. Step 3 (social) next if wanted.
 Since: 2026-12-18
 
 ## Decisions (Eric, December 15, 2026)
@@ -70,3 +70,4 @@ None.
 - 2026-12-18 Viz page: card edits 1-2 accepted and applied; Alaska and Hawaii note moved off the map into the key line; re-pushed.
 - 2026-12-18 Viz page: 2f confirmed; 2g EMAIL.md drafted from Eric's Purpose text.
 - 2026-12-18 Viz page: 2g confirmed (EMAIL.md approved).
+- 2026-12-18 Eric: no separate one-year-later post. Redirects for the three old viz pages committed on branch fix/snap-viz-redirects (off production) in d4tp_website_design, pushed; not merged or deployed.

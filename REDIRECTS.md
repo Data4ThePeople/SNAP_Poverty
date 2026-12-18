@@ -5,7 +5,7 @@ redirect to it (301). The site matches redirect paths exactly (`server/middlewar
 d4tp_website_design: `redirectUrls.find(route => route.path === url)`), so each page needs an entry with and
 without the trailing slash.
 
-Add to the `redirectUrls` array:
+Added to the `redirectUrls` array on branch `fix/snap-viz-redirects` (off `production`) in d4tp_website_design, December 18, 2026; not yet merged or deployed. The six entries:
 
 ```js
         // SNAP viz pages retired December 2026: one explorer replaces them
