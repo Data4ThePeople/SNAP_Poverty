@@ -101,7 +101,9 @@ Last, use the controls above the map.
 
 ::: spacer
 
-### What it shows right now
+## What it shows right now
+
+::: spacer 5px
 
 In 2025, an average of 41.3 million people were on SNAP each month in the 50 states and DC, and 53.1 million people lived under 130% of the poverty line. That puts national coverage at 77.7%, the highest since the 130% measure starts in 2005. Coverage on the poverty-line measure was 105.2%.
 

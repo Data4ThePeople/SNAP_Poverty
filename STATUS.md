@@ -6,7 +6,7 @@ Process: ~/.claude/d4tp-process/PROCESS.md
 ## Current
 
 Post: snap-state-map-viz (the new viz page, posts/2025-snap-state-map-viz/POST.md). The new "one year later" post has not started (2a).
-Step: 2b (Eric edits POST.md directly; Claude looks it over when asked)
+Step: 2c (slice markup)
 Since: 2026-12-18
 
 ## Decisions (Eric, December 15, 2026)
@@ -28,7 +28,7 @@ Since: 2026-12-18
 |---|---|---|---|
 | 1  | Exploration and analysis | 2026-12-17 | tie-outs, why check, edits 1-6 applied |
 | 2a | Draft with brackets resolved | 2026-12-18 | viz page: Claude's draft from the 2025 viz pages; Eric moved it to 2b |
-| 2b | Eric's edit, Claude's look-over | | |
+| 2b | Eric's edit, Claude's look-over | 2026-12-18 | viz page; edits 1-6 |
 | 2c | Slice markup | | |
 | 2d | Hero 1680x1080 + alt text | | |
 | 2e | SEO | | |
@@ -59,3 +59,4 @@ None.
 - 2026-12-18: explorer spread view fits short frames (780px embed): rows sized to the frame, postal codes, every other label under 9.5px rows. Viz check ok at 360-1100 in 780 and 1280 frames.
 - 2026-12-18 Viz page (snap-state-map-viz) moved to Step 2b by Eric; he edits POST.md directly. The 2025 post is pushed; the new post has not started.
 - 2026-12-18 Viz page 2b: Eric edited Purpose and Read this first; look-over edits 1-6 accepted and applied.
+- 2026-12-18 Viz page: 2b confirmed by Eric; 2c opened.
