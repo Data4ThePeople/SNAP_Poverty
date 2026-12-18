@@ -529,6 +529,6 @@ from PIL import Image as _Im
 for _p in sorted(OUT.glob("*.png")):
     if _p.stem.endswith("-carousel") or not (_p.stem[:2].isdigit() and (4 <= int(_p.stem[:2]) <= 13 or 19 <= int(_p.stem[:2]) <= 21)):
         continue
-    _im = _Im.open(_p).convert("RGB"); _pad = round(_im.height * 0.11)
+    _im = _Im.open(_p).convert("RGB"); _pad = round(_im.height * 0.06)
     _out = _Im.new("RGB", (_im.width, _im.height + _pad), "white"); _out.paste(_im, (0, 0))
     _out.save(OUT / f"{_p.stem}-carousel.png")
