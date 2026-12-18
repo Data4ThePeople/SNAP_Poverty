@@ -5,9 +5,9 @@ Process: ~/.claude/d4tp-process/PROCESS.md
 
 ## Current
 
-Post: none yet (a new "one year later" post, plus the December 18, 2025 post's embeds swapped)
-Step: 1 done; 2a next (waiting on Eric's draft and the new post's slug)
-Since: 2026-12-17
+Post: snap-state-map-viz (the new viz page, posts/2025-snap-state-map-viz/POST.md). The new "one year later" post has not started (2a).
+Step: 2b (Eric edits POST.md directly; Claude looks it over when asked)
+Since: 2026-12-18
 
 ## Decisions (Eric, December 15, 2026)
 
@@ -27,7 +27,7 @@ Since: 2026-12-17
 | Step | What | Confirmed | Notes |
 |---|---|---|---|
 | 1  | Exploration and analysis | 2026-12-17 | tie-outs, why check, edits 1-6 applied |
-| 2a | Draft with brackets resolved | | |
+| 2a | Draft with brackets resolved | 2026-12-18 | viz page: Claude's draft from the 2025 viz pages; Eric moved it to 2b |
 | 2b | Eric's edit, Claude's look-over | | |
 | 2c | Slice markup | | |
 | 2d | Hero 1680x1080 + alt text | | |
@@ -57,3 +57,4 @@ None.
 - 2026-12-18: 2025 post: edits 1-11 accepted and applied (correction and update notes, Tableau-era wording); charts approved; POST.md now points at images/v2 with #### titles and new alt text.
 - 2026-12-18: edit 12 (1,972 counties) applied; 2025 post pushed to Prismic as a draft (aThhYxIAACMAe19M, Migration Release).
 - 2026-12-18: explorer spread view fits short frames (780px embed): rows sized to the frame, postal codes, every other label under 9.5px rows. Viz check ok at 360-1100 in 780 and 1280 frames.
+- 2026-12-18 Viz page (snap-state-map-viz) moved to Step 2b by Eric; he edits POST.md directly. The 2025 post is pushed; the new post has not started.
