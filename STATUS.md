@@ -6,7 +6,7 @@ Process: ~/.claude/d4tp-process/PROCESS.md
 ## Current
 
 Post: snap-state-map-viz (the new viz page, posts/2025-snap-state-map-viz/POST.md). The new "one year later" post has not started (2a).
-Step: 2e (SEO)
+Step: 2f (push to Prismic)
 Since: 2026-12-18
 
 ## Decisions (Eric, December 15, 2026)
@@ -31,7 +31,7 @@ Since: 2026-12-18
 | 2b | Eric's edit, Claude's look-over | 2026-12-18 | viz page; edits 1-6 |
 | 2c | Slice markup | 2026-12-18 | viz page |
 | 2d | Hero 1680x1080 + alt text | 2026-12-18 | viz page; words beside the 2025 state map |
-| 2e | SEO | | |
+| 2e | SEO | 2026-12-18 | viz page; Claude's draft kept |
 | 2f | Pushed to Prismic (draft) | | |
 | 2g | Mailchimp teaser | | |
 | 3  | Social posts | | |
@@ -63,3 +63,4 @@ None.
 - 2026-12-18 Viz page: 2c confirmed; 2d hero made from the 2025 state map (charts/05), trimmed and padded to 1680x1080, alt text set.
 - 2026-12-18 Viz page hero: words added beside the map (scripts/hero_viz.py); hero rules for words on a chart hero added to PROCESS.md 2d.
 - 2026-12-18 Viz page: 2d confirmed; 2e opened, draft meta title, description and keywords written.
+- 2026-12-18 Viz page: 2e confirmed; 2f opened.
