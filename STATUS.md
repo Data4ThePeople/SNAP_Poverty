@@ -6,7 +6,7 @@ Process: ~/.claude/d4tp-process/PROCESS.md
 ## Current
 
 Post: snap-state-map-viz (the new viz page, posts/2025-snap-state-map-viz/POST.md). The new "one year later" post has not started (2a).
-Step: 2g (Mailchimp teaser)
+Step: 2g done for the viz page; next: redirects for the three old viz pages, then the new post (2a)
 Since: 2026-12-18
 
 ## Decisions (Eric, December 15, 2026)
@@ -33,7 +33,7 @@ Since: 2026-12-18
 | 2d | Hero 1680x1080 + alt text | 2026-12-18 | viz page; words beside the 2025 state map |
 | 2e | SEO | 2026-12-18 | viz page; Claude's draft kept |
 | 2f | Pushed to Prismic (draft) | 2026-12-18 | viz page; 780px embed, card per measure |
-| 2g | Mailchimp teaser | | |
+| 2g | Mailchimp teaser | 2026-12-18 | viz page; EMAIL.md approved |
 | 3  | Social posts | | |
 | 4a | Outreach list | | |
 | 4b | Outreach drafts in Gmail | | |
@@ -69,3 +69,4 @@ None.
 - 2026-12-18 Explorer: hover card follows the chosen measure (130%, poverty line, SNAP %, poverty %), with rank and U.S. figure and that measure's history; viz check ok. Viz page text about the card goes to Eric as numbered edits.
 - 2026-12-18 Viz page: card edits 1-2 accepted and applied; Alaska and Hawaii note moved off the map into the key line; re-pushed.
 - 2026-12-18 Viz page: 2f confirmed; 2g EMAIL.md drafted from Eric's Purpose text.
+- 2026-12-18 Viz page: 2g confirmed (EMAIL.md approved).
