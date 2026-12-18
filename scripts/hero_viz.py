@@ -17,15 +17,15 @@ f = lambda name, size: ImageFont.truetype(str(FONTS / name), size)
 
 # The map, trimmed of its margins (hero-source), on the right.
 m = Image.open(D / "snap-state-map-viz-hero-source.png").convert("RGB")
-mw = 960; m = m.resize((mw, round(m.height * mw / m.width)), Image.LANCZOS)
-img.paste(m, (W - mw - 40, (H - m.height) // 2))
+mw = 860; m = m.resize((mw, round(m.height * mw / m.width)), Image.LANCZOS)
+img.paste(m, (W - mw - 130, (H - m.height) // 2))
 
 # The words on the left.
-x, y = 90, 300
+x, y = 140, 300
 d.rectangle([x, y, x + 64, y + 8], fill=BLUE); y += 40
 d.text((x, y), "INTERACTIVE MAP", font=f("Inter-SemiBold.ttf", 30), fill=BLUE); y += 62
 for line in ["SNAP coverage", "of people in or", "near poverty"]:
-    d.text((x, y), line, font=f("SchibstedGrotesk-Bold.ttf", 68), fill=TEXT); y += 80
+    d.text((x, y), line, font=f("SchibstedGrotesk-Bold.ttf", 64), fill=TEXT); y += 76
 y += 26
 for line in ["Every state and county,", "2003 to 2026"]:
     d.text((x, y), line, font=f("Inter-Regular.ttf", 36), fill=MUTED); y += 48
